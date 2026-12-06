@@ -13,7 +13,7 @@ const Footer = () => {
               <img src="/logo.png" alt="Global Robotics Academy" className="logo-image" />
             </Link>
           </div>
-          <p className="footer-tag" style={{ fontSize: 'var(--font-size-sm)', lineHeight: '1.4', color: '#5a6067' }}>Build. Innovate. Compete. Go Global.</p>
+          <p className="footer-tag" style={{ lineHeight: '1.6', color: '#5a6067' }}>Build. Innovate. Compete. Go Global.</p>
           <div className="footer-contact">
             <p className="contact-item"><a href="tel:+919922552891">+91 9922552891</a></p>
             <p className="contact-item"><a href="mailto:gra.stemsage@gmail.com">gra.stemsage@gmail.com</a></p>

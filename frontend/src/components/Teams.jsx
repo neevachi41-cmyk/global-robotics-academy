@@ -196,12 +196,11 @@ const Teams = ({ showAll = false }) => {
         <div className="teams-text">
           <h2 style={{ 
             color: '#12181c',
-            fontSize: 'var(--font-size-2xl)',
             fontWeight: '800',
-            lineHeight: '1.1',
+            lineHeight: '1.15',
             marginBottom: 'clamp(16px, 2.5vw, 24px)'
           }}>We Don't<br/>Just Train<br/>Students.<br/><span className="orange" style={{ color: '#0096B9' }}>We Build<br/>Teams.</span></h2>
-          <p className="lede" style={{ fontSize: 'var(--font-size-base)', lineHeight: '1.6', color: '#5a6067' }}>Global Robotics Academy provides the training ecosystem behind student-led robotics teams participating in different technology competitions.</p>
+          <p className="lede" style={{ lineHeight: '1.6', color: '#5a6067' }}>Global Robotics Academy provides the training ecosystem behind student-led robotics teams participating in different technology competitions.</p>
           <Link className="btn outline" to="/contact">Build Your Team ↗</Link>
         </div>
         <div className={`teams-cards-grid ${isTeamsPage ? 'three-columns' : ''}`}>

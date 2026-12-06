@@ -490,7 +490,7 @@ function IoTModel({ isActive, type, color }) {
 function Loader() {
   return (
     <Html center>
-      <div style={{ color: 'var(--orange)', fontFamily: 'IBM Plex Mono', fontSize: '10px' }}>
+      <div style={{ color: 'var(--orange)', fontFamily: 'var(--font-site)', fontSize: '10px' }}>
         Loading 3D Model...
       </div>
     </Html>

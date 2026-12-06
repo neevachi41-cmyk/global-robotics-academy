@@ -46,12 +46,11 @@ const TeamAchievements = () => {
         <div className="achievements-header">
           <h2 style={{ 
             color: '#12181c',
-            fontSize: 'var(--font-size-2xl)',
             fontWeight: '800',
-            lineHeight: '1.1',
+            lineHeight: '1.15',
             marginBottom: 'clamp(16px, 2.5vw, 24px)'
           }}>Our Track Record Speaks for Itself</h2>
-          <p className="lede" style={{ fontSize: 'var(--font-size-base)', lineHeight: '1.6', color: '#5a6067' }}>From local competitions to international stages, our teams consistently deliver excellence and innovation in robotics.</p>
+          <p className="lede" style={{ lineHeight: '1.6', color: '#5a6067' }}>From local competitions to international stages, our teams consistently deliver excellence and innovation in robotics.</p>
         </div>
         <div className="achievements-grid">
           {achievements.map((achievement, index) => (

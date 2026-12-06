@@ -3,6 +3,8 @@ const Competition = require('../models/Competition');
 const Program = require('../models/Program');
 const Team = require('../models/Team');
 const Gallery = require('../models/Gallery');
+const Pathway = require('../models/Pathway');
+const DEFAULT_PATHWAY_STEPS = require('../data/defaultPathway');
 require('dotenv').config();
 
 // Sample data
@@ -205,6 +207,9 @@ async function up() {
     await Gallery.insertMany(galleryItems);
     console.log('Inserted gallery items');
 
+    await Pathway.insertMany(DEFAULT_PATHWAY_STEPS);
+    console.log('Inserted pathway boxes');
+
     console.log('Migration completed successfully!');
   } catch (error) {
     console.error('Migration failed:', error);
@@ -220,6 +225,7 @@ async function down() {
     await Program.deleteMany({});
     await Team.deleteMany({});
     await Gallery.deleteMany({});
+    await Pathway.deleteMany({});
     
     console.log('Rollback completed successfully!');
   } catch (error) {

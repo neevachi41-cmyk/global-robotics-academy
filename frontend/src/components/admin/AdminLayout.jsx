@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import './AdminLayout.css';
 
-const AdminLayout = () => {
+const AdminLayout = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const location = useLocation();
   const navigate = useNavigate();
@@ -24,6 +24,7 @@ const AdminLayout = () => {
     { path: '/admin', label: 'Dashboard', icon: '📊' },
     { path: '/admin/competitions', label: 'Competitions', icon: '🏆' },
     { path: '/admin/programs', label: 'Programs', icon: '📚' },
+    { path: '/admin/pathway', label: 'Pathway Boxes', icon: '🧭' },
     { path: '/admin/teams', label: 'Teams', icon: '👥' },
     { path: '/admin/gallery', label: 'Gallery', icon: '🖼️' },
     { path: '/admin/contact', label: 'Contact Submissions', icon: '📧' },
@@ -69,7 +70,7 @@ const AdminLayout = () => {
           </div>
         </header>
         <div className="admin-content">
-          <Outlet />
+          {children || <Outlet />}
         </div>
       </main>
     </div>

@@ -1,11 +1,30 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
 import { galleryAPI } from '../services/api';
 
+const DEFAULT_GALLERY_ITEMS = [
+  {
+    title: 'ROBOTICS ARENA',
+    description: 'Students practicing on competition-grade robotics arenas with real challenges.',
+    category: 'TRAINING',
+    imageUrl: '/20261004_184340.jpg.jpeg',
+  },
+  {
+    title: 'TEAM WORK',
+    description: 'Collaborative problem-solving and team building during robotics training sessions.',
+    category: 'TEAM ACTIVITIES',
+    imageUrl: '/ChatGPT Image Sep 9, 2026, 11_51_14 PM.png',
+  },
+  {
+    title: 'TEST & OPTIMIZE',
+    description: 'Systematic testing and optimization of robots for competition performance.',
+    category: 'ROBOT TESTING',
+    imageUrl: '/WhatsApp Image 2026-10-04 at 21.44.33.jpeg',
+  },
+];
+
 const Gallery = () => {
-  const [galleryItems, setGalleryItems] = useState([]);
+  const [galleryItems, setGalleryItems] = useState(DEFAULT_GALLERY_ITEMS);
   const [visibleCards, setVisibleCards] = useState(new Set());
-  const galleryRef = useRef(null);
 
   useEffect(() => {
     fetchGalleryItems();
@@ -13,7 +32,7 @@ const Gallery = () => {
 
   useEffect(() => {
     if (galleryItems.length > 0) {
-      setupScrollAnimation();
+      return setupScrollAnimation();
     }
   }, [galleryItems]);
 
@@ -22,7 +41,7 @@ const Gallery = () => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = parseInt(entry.target.dataset.index);
+            const index = parseInt(entry.target.dataset.index, 10);
             setTimeout(() => {
               setVisibleCards((prev) => new Set([...prev, index]));
             }, index * 100);
@@ -40,30 +59,20 @@ const Gallery = () => {
     return () => observer.disconnect();
   };
 
-  const scrollLeft = () => {
-    if (galleryRef.current) {
-      galleryRef.current.scrollBy({ left: -350, behavior: 'smooth' });
-    }
-  };
-
-  const scrollRight = () => {
-    if (galleryRef.current) {
-      galleryRef.current.scrollBy({ left: 350, behavior: 'smooth' });
-    }
-  };
-
   const fetchGalleryItems = async () => {
     try {
       const response = await galleryAPI.getAll();
-      setGalleryItems(response.data);
+      if (Array.isArray(response.data) && response.data.length > 0) {
+        setGalleryItems(
+          response.data.map((item, idx) => ({
+            ...item,
+            imageUrl: item.imageUrl || DEFAULT_GALLERY_ITEMS[idx % DEFAULT_GALLERY_ITEMS.length].imageUrl,
+          }))
+        );
+      }
     } catch (error) {
       console.error('Error fetching gallery items:', error);
-      // Fallback to static data if API fails
-      setGalleryItems([
-        { title: 'ROBOTICS ARENA', description: 'Students practicing on competition-grade robotics arenas with real challenges.', category: 'TRAINING', imageUrl: '/20261004_184340.jpg.jpeg' },
-        { title: 'TEAM WORK', description: 'Collaborative problem-solving and team building during robotics training sessions.', category: 'TEAM ACTIVITIES', imageUrl: '/ChatGPT Image Sep 9, 2026, 11_51_14 PM.png' },
-        { title: 'TEST & OPTIMIZE', description: 'Systematic testing and optimization of robots for competition performance.', category: 'ROBOT TESTING', imageUrl: '/WhatsApp Image 2026-10-04 at 21.44.33.jpeg' },
-      ]);
+      setGalleryItems(DEFAULT_GALLERY_ITEMS);
     }
   };
 
@@ -72,58 +81,50 @@ const Gallery = () => {
       <div className="wrap">
         <div className="gallery-top" style={{ textAlign: 'left' }}>
           <div>
-            <h2 style={{ 
-              color: '#12181c',
-              fontSize: 'var(--font-size-4xl)',
-              fontWeight: '800',
-              lineHeight: '1.1',
-              marginBottom: 'clamp(16px, 2.5vw, 24px)'
-            }}>See the Teams in Action.</h2>
-            <p className="lede" style={{ fontSize: 'var(--font-size-base)', lineHeight: '1.6', color: '#5a6067' }}>Training, robot building, testing and competition stories from the academy ecosystem.</p>
+            <h2
+              style={{
+                color: '#12181c',
+                fontWeight: '800',
+                lineHeight: '1.15',
+                marginBottom: 'clamp(16px, 2.5vw, 24px)',
+              }}
+            >
+              See the Teams in Action.
+            </h2>
+            <p className="lede" style={{ lineHeight: '1.6', color: '#5a6067' }}>
+              Training, robot building, testing and competition stories from the academy ecosystem.
+            </p>
           </div>
         </div>
-        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '16px', width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
-          <button
-            onClick={scrollLeft}
-            style={{
-              flex: '0 0 auto',
-              width: '48px',
-              height: '48px',
-              borderRadius: '50%',
-              backgroundColor: '#0096B9',
-              color: '#fff',
-              border: 'none',
-              cursor: 'pointer',
-              display: 'none',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '20px',
-              fontWeight: 'bold',
-              transition: 'all 0.3s ease',
-              boxShadow: '0 2px 8px rgba(0, 150, 185, 0.3)'
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#007A9E'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0096B9'}
-          >
-            ←
-          </button>
 
-          <div
-            ref={galleryRef}
-            className="gallery-grid"
-          >
-            {galleryItems.map((item, index) => (
-              <div className={`gallery-card ${visibleCards.has(index) ? 'visible' : ''}`} key={index} data-index={index}>
-                <div className="gallery-thumb" style={{
-                  height: '200px',
-                  backgroundImage: item.imageUrl ? `url(${item.imageUrl})` : 'linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%)',
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
+        <div className="gallery-grid">
+          {galleryItems.map((item, index) => (
+            <div className={`gallery-card ${visibleCards.has(index) ? 'visible' : ''}`} key={item._id || index} data-index={index}>
+              <div
+                className="gallery-thumb"
+                style={{
+                  height: 'clamp(180px, 24vh, 220px)',
+                  background: 'linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%)',
                   position: 'relative',
                   borderRadius: '12px 12px 0 0',
-                  overflow: 'hidden'
-                }}>
-                  <span className="tag" style={{
+                  overflow: 'hidden',
+                }}
+              >
+                {item.imageUrl && (
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      display: 'block',
+                    }}
+                  />
+                )}
+                <span
+                  className="tag"
+                  style={{
                     position: 'absolute',
                     top: '12px',
                     left: '12px',
@@ -133,52 +134,36 @@ const Gallery = () => {
                     borderRadius: '20px',
                     fontSize: '12px',
                     fontWeight: '600',
-                    letterSpacing: '0.05em'
-                  }}>GRA / 0{index + 1}</span>
-                </div>
-                <div className="gallery-body">
-                  <h4 style={{
-                    color: '#12181c',
-                    fontSize: 'var(--font-size-sm)',
-                    fontWeight: '800',
-                    lineHeight: '1.2',
-                    marginBottom: '8px'
-                  }}>{item.title}</h4>
-                  <p style={{
-                    color: '#5a6067',
-                    fontSize: 'var(--font-size-xs)',
-                    lineHeight: '1.5'
-                  }}>{item.description}</p>
-                  <span className="cat">{item.category}</span>
-                </div>
+                    letterSpacing: '0.05em',
+                    zIndex: 2,
+                  }}
+                >
+                  GRA / 0{index + 1}
+                </span>
               </div>
-            ))}
-          </div>
-
-          <button
-            onClick={scrollRight}
-            style={{
-              flex: '0 0 auto',
-              width: '48px',
-              height: '48px',
-              borderRadius: '50%',
-              backgroundColor: '#0096B9',
-              color: '#fff',
-              border: 'none',
-              cursor: 'pointer',
-              display: 'none',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '20px',
-              fontWeight: 'bold',
-              transition: 'all 0.3s ease',
-              boxShadow: '0 2px 8px rgba(0, 150, 185, 0.3)'
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#007A9E'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0096B9'}
-          >
-            →
-          </button>
+              <div className="gallery-body">
+                <h4
+                  style={{
+                    color: '#12181c',
+                    fontWeight: '800',
+                    lineHeight: '1.25',
+                    marginBottom: '8px',
+                  }}
+                >
+                  {item.title}
+                </h4>
+                <p
+                  style={{
+                    color: '#5a6067',
+                    lineHeight: '1.6',
+                  }}
+                >
+                  {item.description}
+                </p>
+                <span className="cat">{item.category}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

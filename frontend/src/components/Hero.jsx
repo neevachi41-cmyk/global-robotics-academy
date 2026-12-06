@@ -15,8 +15,8 @@ const Hero = () => {
             NATIONAL & INTERNATIONAL COMPETITION PREPARATION
             <span></span>
           </div>
-          <h1 style={{ fontSize: 'var(--font-size-4xl)', fontWeight: '800', lineHeight: '1.08', marginBottom: 'clamp(14px, 2vw, 24px)', color: '#12181c' }}>From<br/>Classroom<br/><span className="orange" style={{ color: '#0096B9' }}>to<br/>Competition.</span></h1>
-          <p className="lede" style={{ fontSize: 'var(--font-size-base)', lineHeight: '1.6', marginBottom: 'clamp(18px, 2.5vw, 32px)', color: '#5a6067' }}>Global Robotics Academy prepares students for national and international robotics, STEM, AI, coding, innovation and technology competitions.</p>
+          <h1 style={{ fontWeight: '800', lineHeight: '1.15', marginBottom: 'clamp(14px, 2vw, 24px)', color: '#12181c' }}>From<br/>Classroom<br/><span className="orange" style={{ color: '#0096B9' }}>to<br/>Competition.</span></h1>
+          <p className="lede" style={{ lineHeight: '1.6', marginBottom: 'clamp(18px, 2.5vw, 32px)', color: '#5a6067' }}>Global Robotics Academy prepares students for national and international robotics, STEM, AI, coding, innovation and technology competitions.</p>
           <div className="hero-ctas">
             <Link className="btn" to="/login" style={{whiteSpace: 'nowrap'}}>Start Your Competition Journey↗</Link>
             <Link className="btn outline" to="/competitions" style={{whiteSpace: 'nowrap'}}>Explore Competitions</Link>

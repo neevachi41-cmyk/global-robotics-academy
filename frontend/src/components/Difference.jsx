@@ -8,12 +8,11 @@ const Difference = () => {
         <div style={{ textAlign: 'left' }}>
           <h2 style={{ 
             color: '#12181c',
-            fontSize: 'var(--font-size-4xl)',
             fontWeight: '800',
-            lineHeight: '1.1',
+            lineHeight: '1.15',
             marginBottom: 'clamp(16px, 2.5vw, 24px)'
           }}>Train<br/>With<br/><span className="orange" style={{ color: '#0096B9' }}>Intent.</span></h2>
-          <p className="lede" style={{ fontSize: 'var(--font-size-base)', lineHeight: '1.6', color: '#5a6067' }}>Don't just learn robotics. Train to compete.</p>
+          <p className="lede" style={{ lineHeight: '1.6', color: '#5a6067' }}>Don't just learn robotics. Train to compete.</p>
         </div>
         <div className="diff-cards">
           <div className="diff-card">

@@ -53,6 +53,16 @@ export const programsAPI = {
   delete: (id) => api.delete(`/programs/${id}`),
 };
 
+// Pathway Boxes API
+export const pathwayAPI = {
+  getAll: () => api.get('/pathway'),
+  getAdminAll: () => api.get('/pathway/admin'),
+  getById: (id) => api.get(`/pathway/${id}`),
+  create: (data) => api.post('/pathway', data),
+  update: (id, data) => api.put(`/pathway/${id}`, data),
+  delete: (id) => api.delete(`/pathway/${id}`),
+};
+
 // Teams API
 export const teamsAPI = {
   getAll: () => api.get('/teams'),

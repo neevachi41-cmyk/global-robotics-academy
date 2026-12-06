@@ -21,6 +21,7 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/robotics-
 // Routes
 app.use('/api/competitions', require('./routes/competitions'));
 app.use('/api/programs', require('./routes/programs'));
+app.use('/api/pathway', require('./routes/pathway'));
 app.use('/api/teams', require('./routes/teams'));
 app.use('/api/gallery', require('./routes/gallery'));
 app.use('/api/contact', require('./routes/contact'));

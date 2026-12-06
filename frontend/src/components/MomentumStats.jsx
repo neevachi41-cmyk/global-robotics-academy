@@ -51,10 +51,9 @@ const MomentumStats = () => {
             <div className="momentum-header" style={{ marginBottom: 'clamp(20px, 3vw, 36px)' }}>
               <h2 style={{ 
                 color: '#12181c', 
-                fontSize: 'var(--font-size-4xl)', 
                 fontWeight: '800', 
                 margin: '0', 
-                lineHeight: '1.1',
+                lineHeight: '1.15',
                 textTransform: 'uppercase',
                 letterSpacing: '0.02em'
               }}>WHERE STUDENTS<br/>BECOME COMPETITORS.</h2>

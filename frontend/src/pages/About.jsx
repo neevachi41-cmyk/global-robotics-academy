@@ -5,6 +5,7 @@ import Slideshow from '../components/Slideshow.jsx';
 import PartnerBand from '../components/PartnerBand.jsx';
 import Gallery from '../components/Gallery.jsx';
 import TeamSection from '../components/TeamSection.jsx';
+import Pathway from '../components/Pathway.jsx';
 
 const About = () => {
   const [visibleSections, setVisibleSections] = useState(new Set());
@@ -34,21 +35,6 @@ const About = () => {
     });
 
     return () => observer.disconnect();
-  };
-
-  const milestones = [
-    { number: '01', phase: 'FOUNDATION', title: 'LEARN', description: 'Learn the fundamentals of electronics, mechanics, sensors & motors.', icon: 'chip' },
-    { number: '02', phase: 'MAKER', title: 'BUILD', description: 'Turn ideas into a working robot/model with their own hands.', icon: 'robot' },
-    { number: '03', phase: 'CONTROL', title: 'PROGRAM', description: 'Program the robot/model to move, sense, think and react.', icon: 'code' },
-    { number: '04', phase: 'DEBUG', title: 'TEST', description: 'Test, find failures, debug and make the robot/model work reliably.', icon: 'search' },
-    { number: '05', phase: 'REFINE', title: 'IMPROVE', description: 'Upgrade every version to become faster, stronger and smarter.', icon: 'upgrade' },
-    { number: '06', phase: 'CHALLENGE', title: 'COMPETE', description: 'Train through challenges and compete on real competition arenas.', icon: 'trophy' },
-    { number: '07', phase: 'PROGRESS', title: 'QUALIFY', description: 'Build strategy, teamwork and performance to qualify for competitions.', icon: 'team' },
-    { number: '08', phase: 'REPRESENT', title: 'REPRESENT', description: 'Represent the academy at national and international competitions.', icon: 'medal' },
-  ];
-
-  const getIcon = (iconType) => {
-    return null;
   };
 
   return (
@@ -143,35 +129,7 @@ const About = () => {
       </section>
 
       {/* Our Approach Section */}
-      <section className="roadmap-section" data-section="approach">
-        <div className="roadmap-container">
-          <div className="hero">
-            <h1>From First Build<br/>to Competition Day.</h1>
-            <p className="hero-copy">
-              At Global Robotics Academy, the goal is simple —
-              <strong>build students who can actually build and operate robots,
-              not just follow a project manual.</strong>
-            </p>
-          </div>
-
-          <div className="timeline">
-            <div className="timeline-line">
-              <div className="timeline-progress"></div>
-            </div>
-
-            {milestones.map((milestone, index) => (
-              <div className="milestone" key={index}>
-                <div className="connector"></div>
-                <div className="node"></div>
-                <div className="card">
-                  <h2>{milestone.title}</h2>
-                  <p>{milestone.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Pathway dataSection="approach" />
 
       {/* Programs Section */}
       <section className="momentum-stats-section about-programs-section" data-section="programs">

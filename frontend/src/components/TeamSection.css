@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap");
-
 * {
   box-sizing: border-box;
 }
@@ -14,7 +12,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-site);
 }
 
 /* ================================
@@ -102,7 +100,7 @@
 
   color: #009bc5;
 
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-weight: 700;
   font-size: var(--font-size-sm);
   letter-spacing: 2px;
@@ -121,13 +119,13 @@
 
   color: #101820;
 
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: var(--font-size-3xl);
+  font-family: var(--font-site);
+  font-size: var(--heading-size);
 
-  line-height: 0.95;
+  line-height: 1.15;
   font-weight: 800;
 
-  letter-spacing: -1px;
+  letter-spacing: -0.01em;
 }
 
 .teams-intro h2 span {
@@ -162,8 +160,8 @@
 
   color: #526579;
 
-  font-size: var(--font-size-base);
-  line-height: 1.65;
+  font-size: var(--paragraph-size);
+  line-height: 1.6;
 }
 
 /* ================================
@@ -181,7 +179,7 @@
 
   color: #101820;
 
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-weight: 700;
 
   letter-spacing: 1px;
@@ -424,7 +422,7 @@
 }
 
 .team-number {
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
 
   font-size: var(--font-size-xs);
 
@@ -440,13 +438,13 @@
 .team-content h3 {
   margin: 0 0 8px;
 
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
 
-  font-size: var(--font-size-sm);
+  font-size: var(--subheading-size);
 
   color: #101820;
 
-  line-height: 1.1;
+  line-height: 1.25;
 
   font-weight: 800;
 }
@@ -454,13 +452,11 @@
 .team-content p {
   margin: 0;
 
-  max-width: 220px;
-
   color: #617083;
 
-  font-size: var(--font-size-xs);
+  font-size: var(--paragraph-size);
 
-  line-height: 1.4;
+  line-height: 1.6;
 }
 
 /* ================================
@@ -500,7 +496,7 @@
 
   margin-top: 8px;
 
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
 
   font-size: var(--font-size-xs);
 
@@ -532,7 +528,7 @@
   background: #ffffff;
   border: 1px solid #e3e5e6;
   border-radius: 12px;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-weight: 700;
   color: #101820;
   text-decoration: none;

@@ -3,6 +3,8 @@ const Competition = require('./models/Competition');
 const Program = require('./models/Program');
 const Team = require('./models/Team');
 const Gallery = require('./models/Gallery');
+const Pathway = require('./models/Pathway');
+const DEFAULT_PATHWAY_STEPS = require('./data/defaultPathway');
 require('dotenv').config();
 
 // Sample data
@@ -192,6 +194,7 @@ async function seedDatabase() {
     await Program.deleteMany({});
     await Team.deleteMany({});
     await Gallery.deleteMany({});
+    await Pathway.deleteMany({});
     console.log('Cleared existing data');
 
     // Insert sample data
@@ -206,6 +209,9 @@ async function seedDatabase() {
 
     await Gallery.insertMany(galleryItems);
     console.log('Inserted gallery items');
+
+    await Pathway.insertMany(DEFAULT_PATHWAY_STEPS);
+    console.log('Inserted pathway boxes');
 
     console.log('Database seeded successfully!');
     process.exit(0);

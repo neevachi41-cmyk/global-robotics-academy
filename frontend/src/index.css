@@ -20,13 +20,16 @@
 
   
 
-  /* Font Family Variables */
+  /* Font Family Variables (single unified website font) */
+  --font-site:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading:var(--font-site);
+  --font-body:var(--font-site);
+  --font-mono:var(--font-site);
 
-  --font-heading:'Barlow Condensed', sans-serif;
-
-  --font-body:'IBM Plex Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
-  --font-mono:'IBM Plex Mono', 'Courier New', monospace;
+  /* Constant Aspect-Ratio Responsive Typography Scale */
+  --heading-size: clamp(1.625rem, 1.15rem + 1.85vmin, 2.5rem);
+  --subheading-size: clamp(1.125rem, 0.9rem + 0.85vmin, 1.5rem);
+  --paragraph-size: clamp(0.875rem, 0.78rem + 0.35vmin, 1.0625rem);
 
   /* Responsive spacing variables */
   --spacing-xs: 0.5rem;
@@ -37,16 +40,16 @@
   --spacing-2xl: 4rem;
   --spacing-3xl: 6rem;
 
-  /* Responsive font sizes */
-  --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
-  --font-size-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
-  --font-size-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
-  --font-size-lg: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
-  --font-size-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
-  --font-size-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
-  --font-size-3xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
-  --font-size-4xl: clamp(2.5rem, 2rem + 2.5vw, 4rem);
-  --font-size-5xl: clamp(3rem, 2.5rem + 2.5vw, 5rem);
+  /* Responsive font sizes (screen-ratio aware via vmin) */
+  --font-size-xs: clamp(0.75rem, 0.68rem + 0.25vmin, 0.875rem);
+  --font-size-sm: clamp(0.875rem, 0.78rem + 0.35vmin, 1rem);
+  --font-size-base: var(--paragraph-size);
+  --font-size-lg: clamp(1rem, 0.88rem + 0.5vmin, 1.25rem);
+  --font-size-xl: clamp(1.125rem, 0.95rem + 0.75vmin, 1.5rem);
+  --font-size-2xl: clamp(1.375rem, 1.1rem + 1.1vmin, 2rem);
+  --font-size-3xl: var(--heading-size);
+  --font-size-4xl: var(--heading-size);
+  --font-size-5xl: clamp(2rem, 1.4rem + 2.4vmin, 3.25rem);
 
   /* Container max widths */
   --container-sm: 640px;
@@ -305,19 +308,19 @@ video, iframe {
 
 h1,h2,h3,h4,h5,h6{
 
-  font-family:var(--font-heading);
+  font-family:var(--font-site);
 
   letter-spacing:-0.01em;
 
-  line-height:1.2;
+  line-height:1.15;
 
   margin:0;
 
   text-transform:uppercase;
 
-  font-size:var(--font-size-xl);
+  font-size:var(--heading-size);
 
-  font-weight:700;
+  font-weight:800;
 
 }
 
@@ -407,10 +410,6 @@ section{position:relative;width:100%;min-height:auto;box-sizing:border-box;overf
     min-height: auto;
     max-height: none;
     padding: clamp(36px, 7vw, 56px) 0;
-  }
-
-  .gallery-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1526,7 +1525,7 @@ nav.links .special-link::after{background:var(--teal);}
   position: relative;
   width: 100%;
   max-width: 1500px;
-  height: clamp(410px, 56vh, 540px);
+  height: clamp(490px, 60vh, 580px);
   margin: 0 auto;
 }
 
@@ -1565,6 +1564,7 @@ nav.links .special-link::after{background:var(--teal);}
 .milestone {
   position: absolute;
   top: 50%;
+  left: var(--milestone-left, 50%);
   width: 12.5%;
   transform: translate(-50%, -50%);
 }
@@ -1624,10 +1624,10 @@ nav.links .special-link::after{background:var(--teal);}
 .card {
   position: absolute;
   left: 50%;
-  width: clamp(140px, 13vw, 205px);
-  height: auto;
-  min-height: clamp(130px, 18vh, 185px);
-  padding: clamp(12px, 1.3vw, 20px);
+  width: clamp(152px, 13.8vw, 210px);
+  height: clamp(188px, 23vh, 230px);
+  min-height: 0;
+  padding: clamp(12px, 1.3vw, 18px);
   transform: translateX(-50%);
   background: rgba(255,255,255,.96);
   border: 1px solid #d8e5e7;
@@ -1640,6 +1640,7 @@ nav.links .special-link::after{background:var(--teal);}
   justify-content: center;
   align-items: center;
   text-align: center;
+  overflow: hidden;
 }
 
 .card:hover {
@@ -1650,31 +1651,35 @@ nav.links .special-link::after{background:var(--teal);}
 .milestone:nth-child(2) .card:hover,
 .milestone:nth-child(4) .card:hover,
 .milestone:nth-child(6) .card:hover,
-.milestone:nth-child(8) .card:hover {
-  bottom: 48px;
+.milestone:nth-child(8) .card:hover,
+.milestone.milestone-above .card:hover {
+  bottom: 52px;
 }
 
 .milestone:nth-child(3) .card:hover,
 .milestone:nth-child(5) .card:hover,
 .milestone:nth-child(7) .card:hover,
-.milestone:nth-child(9) .card:hover {
-  top: 48px;
+.milestone:nth-child(9) .card:hover,
+.milestone.milestone-below .card:hover {
+  top: 52px;
 }
 
 /* Cards above line */
 .milestone:nth-child(2) .card,
 .milestone:nth-child(4) .card,
 .milestone:nth-child(6) .card,
-.milestone:nth-child(8) .card {
-  bottom: 46px;
+.milestone:nth-child(8) .card,
+.milestone.milestone-above .card {
+  bottom: 48px;
 }
 
 /* Cards below line */
 .milestone:nth-child(3) .card,
 .milestone:nth-child(5) .card,
 .milestone:nth-child(7) .card,
-.milestone:nth-child(9) .card {
-  top: 46px;
+.milestone:nth-child(9) .card,
+.milestone.milestone-below .card {
+  top: 48px;
 }
 
 
@@ -1684,7 +1689,7 @@ nav.links .special-link::after{background:var(--teal);}
   position: absolute;
   left: 50%;
   width: 1px;
-  height: 26px;
+  height: 28px;
   background: #a9cdd3;
   transform: translateX(-50%);
   z-index: 1;
@@ -1693,14 +1698,16 @@ nav.links .special-link::after{background:var(--teal);}
 .milestone:nth-child(2) .connector,
 .milestone:nth-child(4) .connector,
 .milestone:nth-child(6) .connector,
-.milestone:nth-child(8) .connector {
+.milestone:nth-child(8) .connector,
+.milestone.milestone-above .connector {
   bottom: 0;
 }
 
 .milestone:nth-child(3) .connector,
 .milestone:nth-child(5) .connector,
 .milestone:nth-child(7) .connector,
-.milestone:nth-child(9) .connector {
+.milestone:nth-child(9) .connector,
+.milestone.milestone-below .connector {
   top: 0;
 }
 
@@ -1722,7 +1729,7 @@ nav.links .special-link::after{background:var(--teal);}
 }
 
 .card h2 {
-  font-size: clamp(0.95rem, 1.25vw, 1.35rem);
+  font-size: clamp(1.05rem, 1.35vw, 1.45rem);
   line-height: 1.2;
   letter-spacing: -.5px;
   color: #102c52;
@@ -1734,11 +1741,15 @@ nav.links .special-link::after{background:var(--teal);}
 }
 
 .card p {
-  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
+  font-size: clamp(0.75rem, 0.85vw, 0.88rem);
   line-height: 1.4;
   color: #3e5c7a;
   margin: 0;
   text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Animation */
@@ -1874,10 +1885,16 @@ nav.links .special-link::after{background:var(--teal);}
     width: 100%;
     max-width: 100%;
     height: auto;
-    min-height: auto;
+    min-height: 120px;
     padding: 20px;
     transform: none;
     animation: mobileReveal .8s ease forwards;
+  }
+
+  .card p {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
   }
 
   .milestone:nth-child(2) .card { animation-delay: .1s; }
@@ -2295,19 +2312,36 @@ nav.links .special-link::after{background:var(--teal);}
 }
 
 .gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:clamp(16px, 2.5vw, 24px);
+  margin-top:clamp(20px, 3vh, 36px);
+  padding-bottom:16px;
+  width: 100%;
+}
 
-  display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr));gap:clamp(16px, 3vw, 24px);margin-top:40px;padding-bottom:20px;
-
+@media (max-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Gallery grid mobile responsive */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .gallery-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.gallery-card{background:#fff;border:1px solid var(--line);overflow:hidden;border-radius:clamp(8px, 1.5vw, 12px);}
+.gallery-card{
+  background:#fff;
+  border:1px solid var(--line);
+  overflow:hidden;
+  border-radius:clamp(8px, 1.5vw, 12px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
 
 .gallery-thumb{
 
@@ -2329,7 +2363,12 @@ nav.links .special-link::after{background:var(--teal);}
 
 }
 
-.gallery-body{padding:24px;}
+.gallery-body{
+  padding:clamp(16px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
 
 .gallery-body h4{font-family:var(--font-heading);font-size:27px;text-transform:uppercase;margin:0 0 8px;line-height:1.2;font-weight:700;}
 
@@ -2339,9 +2378,11 @@ nav.links .special-link::after{background:var(--teal);}
 
   display:inline-block;background:var(--mint);color:var(--orange);
 
-  font-family:var(--font-mono);font-size:18px;padding:4px 8px;
+  font-family:var(--font-mono);font-size:14px;padding:4px 10px;border-radius:4px;
 
-  text-transform:uppercase;letter-spacing:.06em;font-weight:400;
+  text-transform:uppercase;letter-spacing:.06em;font-weight:500;
+  margin-top: auto;
+  align-self: flex-start;
 
 }
 
@@ -2404,7 +2445,7 @@ nav.links .special-link::after{background:var(--teal);}
 
 .form-eyebrow{
   color:#009bc5;
-  font-family:"Space Mono", monospace;
+  font-family:var(--font-site);
   font-weight:700;
   font-size:14px;
   letter-spacing:2px;
@@ -2413,7 +2454,7 @@ nav.links .special-link::after{background:var(--teal);}
 
 .form-header h2{
   color:#101820;
-  font-family:"Barlow Condensed", sans-serif;
+  font-family:var(--font-site);
   font-size:clamp(36px, 4vw, 48px);
   line-height:1.1;
   font-weight:800;
@@ -2434,7 +2475,7 @@ nav.links .special-link::after{background:var(--teal);}
 
 .form-group label{
   color:#526579;
-  font-family:"Space Mono", monospace;
+  font-family:var(--font-site);
   font-size:12px;
   font-weight:600;
   letter-spacing:1px;
@@ -2482,7 +2523,7 @@ nav.links .special-link::after{background:var(--teal);}
   color:#ffffff;
   border:none;
   border-radius:8px;
-  font-family:"Space Mono", monospace;
+  font-family:var(--font-site);
   font-size:14px;
   font-weight:700;
   letter-spacing:1px;
@@ -3010,10 +3051,6 @@ h1, h2, h3, h4, h5, h6 {
     height: auto !important;
     aspect-ratio: 16/9 !important;
   }
-  
-  .momentum-stats-section h2 {
-    font-size: 36px !important;
-  }
 }
 
 @media (max-width: 768px) {
@@ -3021,10 +3058,6 @@ h1, h2, h3, h4, h5, h6 {
     padding: 40px 16px !important;
     min-height: auto !important;
     max-height: none !important;
-  }
-  
-  .momentum-stats-section h2 {
-    font-size: 28px !important;
   }
   
   .momentum-stats-section .stat-item {
@@ -3037,7 +3070,7 @@ h1, h2, h3, h4, h5, h6 {
   }
   
   .momentum-stats-section .stat-label {
-    font-size: 10px !important;
+    font-size: 12px !important;
   }
 }
 
@@ -3059,27 +3092,11 @@ h1, h2, h3, h4, h5, h6 {
     order: -1;
     height: clamp(260px, 38vh, 380px) !important;
   }
-  
-  .hero h1 {
-    font-size: 48px !important;
-  }
-  
-  .hero .lede {
-    font-size: 18px !important;
-  }
 }
 
 @media (max-width: 768px) {
   .hero {
     padding: 36px 0 !important;
-  }
-  
-  .hero h1 {
-    font-size: 36px !important;
-  }
-  
-  .hero .lede {
-    font-size: 16px !important;
   }
   
   .hero-grid .hero-card {
@@ -3098,19 +3115,11 @@ h1, h2, h3, h4, h5, h6 {
   .roadmap-container {
     height: auto !important;
   }
-  
-  .roadmap-section h1 {
-    font-size: 36px !important;
-  }
 }
 
 @media (max-width: 768px) {
   .roadmap-section {
     padding: 36px 12px !important;
-  }
-  
-  .roadmap-section h1 {
-    font-size: 28px !important;
   }
 }
 
@@ -3562,7 +3571,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .about-hero-content .eyebrow {
   color: #009bc5;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 2px;
@@ -3571,7 +3580,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .about-hero-content h1 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: clamp(42px, 5vw, 72px);
   line-height: 1.1;
   font-weight: 800;
@@ -3607,7 +3616,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .mission-text .eyebrow {
   color: #009bc5;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 2px;
@@ -3616,7 +3625,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .mission-text h2 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: clamp(36px, 4vw, 52px);
   line-height: 1.1;
   font-weight: 800;
@@ -3647,7 +3656,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .stat-number {
   color: #069fc8;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: 36px;
   font-weight: 800;
   margin-bottom: 10px;
@@ -3673,7 +3682,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .section-header .eyebrow {
   color: #009bc5;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 2px;
@@ -3682,7 +3691,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .section-header h2 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: clamp(36px, 4vw, 52px);
   line-height: 1.1;
   font-weight: 800;
@@ -3725,7 +3734,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .do-card h3 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: 22px;
   font-weight: 700;
   margin-bottom: 15px;
@@ -3751,7 +3760,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .approach-text .eyebrow {
   color: #009bc5;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 2px;
@@ -3760,7 +3769,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .approach-text h2 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: clamp(36px, 4vw, 52px);
   line-height: 1.1;
   font-weight: 800;
@@ -3792,7 +3801,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .step-number {
   color: #069fc8;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-size: 24px;
   font-weight: 700;
   min-width: 50px;
@@ -3800,7 +3809,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .step-content h4 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: 20px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -3842,7 +3851,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .program-category {
   color: #069fc8;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -3851,7 +3860,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .program-item h3 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: 24px;
   font-weight: 700;
   margin-bottom: 15px;
@@ -3885,7 +3894,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .teams-text .eyebrow {
   color: #009bc5;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 2px;
@@ -3894,7 +3903,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .teams-text h2 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: clamp(36px, 4vw, 52px);
   line-height: 1.1;
   font-weight: 800;
@@ -3930,7 +3939,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .team-highlight-card h4 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: 18px;
   font-weight: 700;
   margin-bottom: 10px;
@@ -3972,7 +3981,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .why-number {
   color: #069fc8;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-site);
   font-size: 32px;
   font-weight: 700;
   margin-bottom: 15px;
@@ -3980,7 +3989,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .why-card h4 {
   color: #101820;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: 20px;
   font-weight: 700;
   margin-bottom: 12px;
@@ -4007,7 +4016,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .cta-content h2 {
   color: #ffffff;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--font-site);
   font-size: clamp(36px, 4vw, 52px);
   line-height: 1.1;
   font-weight: 800;
@@ -4787,4 +4796,47 @@ h1, h2, h3, h4, h5, h6 {
   .about-what-we-do-section .diff-cards {
     grid-template-columns: 1fr;
   }
+}
+
+/* Unified Website Font & Constant Heading / Paragraph Scale */
+html, body, button, input, textarea, select, a, label {
+  font-family: var(--font-site);
+}
+
+.main-content section h1,
+.main-content section h2 {
+  font-family: var(--font-site);
+  font-size: var(--heading-size);
+  font-weight: 800;
+  line-height: 1.15;
+  hyphens: none;
+}
+
+.main-content section h3,
+.main-content section h4,
+.main-content section.roadmap-section .card h2,
+.roadmap-section .card h2,
+.main-content section .about-programs-section .loop-step .t,
+.main-content section .about-why-us-section .loop-step .t,
+.about-programs-section .loop-step .t,
+.about-why-us-section .loop-step .t {
+  font-family: var(--font-site);
+  font-size: var(--subheading-size);
+  font-weight: 800;
+  line-height: 1.25;
+  hyphens: none;
+}
+
+.main-content section p,
+.main-content footer p,
+footer p,
+.main-content section .lede,
+.main-content section .hero-copy,
+.roadmap-section .card p,
+.diff-card p,
+.gallery-body p {
+  font-family: var(--font-site);
+  font-size: var(--paragraph-size);
+  font-weight: 400;
+  line-height: 1.6;
 }

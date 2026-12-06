@@ -19,7 +19,7 @@ const NotFound = () => {
           }}>
             404
           </div>
-          <h1 style={{ fontSize: 'clamp(1.5rem, 4vw, 2.5rem)', marginBottom: 'clamp(1rem, 2vw, 1.5rem)' }}>
+          <h1 style={{ marginBottom: 'clamp(1rem, 2vw, 1.5rem)' }}>
             Page Not Found
           </h1>
           <p className="lede" style={{ marginBottom: 'clamp(2rem, 4vw, 3rem)', maxWidth: '600px', margin: '0 auto clamp(2rem, 4vw, 3rem)' }}>

@@ -67,14 +67,13 @@ const Competitions = ({ showAllCompetitions = false }) => {
           <div className="competitions-text">
             <h2 style={{ 
               color: '#12181c',
-              fontSize: 'var(--font-size-4xl)',
               fontWeight: '800',
-              lineHeight: '1.1',
+              lineHeight: '1.15',
               marginBottom: 'clamp(16px, 2.5vw, 24px)'
             }}>Prepare for the Competitions That Matter.</h2>
             {showAllCompetitions && (
               <>
-                <p className="lede" style={{ fontSize: 'var(--font-size-base)', lineHeight: '1.6', color: '#5a6067' }}>Competition availability, eligibility and participation depend on the respective competition's rules, age categories, selection process and registration requirements.</p>
+                <p className="lede" style={{ lineHeight: '1.6', color: '#5a6067' }}>Competition availability, eligibility and participation depend on the respective competition's rules, age categories, selection process and registration requirements.</p>
               </>
             )}
           </div>

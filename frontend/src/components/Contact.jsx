@@ -60,9 +60,8 @@ const Contact = () => {
           <div className="form-header">
             <h2 style={{ 
               color: '#12181c',
-              fontSize: 'var(--font-size-4xl)',
               fontWeight: '800',
-              lineHeight: '1.1',
+              lineHeight: '1.15',
               marginBottom: 'clamp(16px, 2.5vw, 24px)'
             }}>START A CONVERSATION</h2>
           </div>

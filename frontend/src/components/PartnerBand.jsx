@@ -52,9 +52,8 @@ const PartnerBand = () => {
         <div style={{ textAlign: 'left', marginBottom: 'clamp(24px, 4vw, 44px)' }}>
           <h2 style={{ 
             color: '#12181c',
-            fontSize: 'var(--font-size-4xl)',
             fontWeight: '800',
-            lineHeight: '1.1',
+            lineHeight: '1.15',
             marginBottom: 'clamp(16px, 2.5vw, 24px)'
           }}>Build a Competition-Ready<br/><span className="teal" style={{ color: '#0096B9' }}>Robotics Culture.</span></h2>
           <Link className="btn" to="/contact" style={{ backgroundColor: '#0096B9', color: '#FFFFFF', display: 'inline-block', marginTop: 'clamp(16px, 2.5vw, 20px)' }}>Partner With Us ↗</Link>

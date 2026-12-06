@@ -7,6 +7,7 @@ const Dashboard = () => {
   const [stats, setStats] = useState({
     competitions: 0,
     programs: 0,
+    pathway: 0,
     teams: 0,
     gallery: 0,
     contact: 0,
@@ -31,6 +32,7 @@ const Dashboard = () => {
   const statCards = [
     { title: 'Competitions', value: stats.competitions, icon: '🏆', color: '#e94560' },
     { title: 'Programs', value: stats.programs, icon: '📚', color: '#0f3460' },
+    { title: 'Pathway Boxes', value: stats.pathway, icon: '🧭', color: '#0096b9' },
     { title: 'Teams', value: stats.teams, icon: '👥', color: '#16c79a' },
     { title: 'Gallery Items', value: stats.gallery, icon: '🖼️', color: '#f39c12' },
     { title: 'Contact Messages', value: stats.contact, icon: '📧', color: '#9b59b6' },
@@ -68,6 +70,9 @@ const Dashboard = () => {
           </Link>
           <Link to="/admin/programs" className="action-btn">
             <span>➕</span> Add Program
+          </Link>
+          <Link to="/admin/pathway" className="action-btn">
+            <span>🧭</span> Edit Pathway Boxes
           </Link>
           <Link to="/admin/teams" className="action-btn">
             <span>➕</span> Add Team
