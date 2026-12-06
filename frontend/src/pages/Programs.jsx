@@ -42,7 +42,7 @@ const Programs = () => {
       ageGroup: '10-18 years',
       skillLevel: 'Beginner to Advanced',
       features: ['Mechanical Design', 'Electronics & Circuits', 'Programming & Logic', 'Competition Strategy', 'Team Building'],
-      icon: '🤖'
+      icon: 'fa-solid fa-robot'
     },
     {
       id: 2,
@@ -53,7 +53,7 @@ const Programs = () => {
       ageGroup: '12-18 years',
       skillLevel: 'Intermediate',
       features: ['Aerodynamics', 'Flight Control Systems', 'Precision Piloting', 'Payload Management', 'Safety Protocols'],
-      icon: '🚁'
+      icon: 'fa-solid fa-helicopter'
     },
     {
       id: 3,
@@ -64,7 +64,7 @@ const Programs = () => {
       ageGroup: '13-18 years',
       skillLevel: 'Intermediate to Advanced',
       features: ['Algorithms & Data Structures', 'Machine Learning', 'Software Development', 'Problem Solving', 'Hackathon Strategy'],
-      icon: '💻'
+      icon: 'fa-solid fa-laptop-code'
     },
     {
       id: 4,
@@ -75,7 +75,7 @@ const Programs = () => {
       ageGroup: '11-18 years',
       skillLevel: 'All Levels',
       features: ['Design Thinking', 'Prototyping', 'Creative Problem Solving', 'Presentation Skills', 'Project Management'],
-      icon: '💡'
+      icon: 'fa-solid fa-lightbulb'
     },
     {
       id: 5,
@@ -86,7 +86,7 @@ const Programs = () => {
       ageGroup: '14-18 years',
       skillLevel: 'Advanced',
       features: ['Computer Vision', 'Autonomous Systems', 'Industrial Automation', 'Advanced Sensors', 'ROS Programming'],
-      icon: '⚙️'
+      icon: 'fa-solid fa-gears'
     },
     {
       id: 6,
@@ -97,7 +97,7 @@ const Programs = () => {
       ageGroup: '12-18 years',
       skillLevel: 'All Levels',
       features: ['Team Formation', 'Role Definition', 'Collaborative Skills', 'Leadership Training', 'Competition Simulation'],
-      icon: '👥'
+      icon: 'fa-solid fa-users'
     }
   ];
 
@@ -141,7 +141,9 @@ const Programs = () => {
             {programs.map((program, index) => (
               <div className={`program-card ${visibleSections.has('programs') ? 'visible' : ''}`} key={program.id} style={{ animationDelay: `${index * 100}ms` }}>
                 <div className="program-card-header">
-                  <div className="program-icon">{program.icon}</div>
+                  <div className="program-icon" aria-hidden="true">
+                    <i className={program.icon}></i>
+                  </div>
                   <span className="program-category">{program.category}</span>
                 </div>
                 <h3>{program.title}</h3>
@@ -244,32 +246,32 @@ const Programs = () => {
           
           <div className="why-grid">
             <div className={`why-card ${visibleSections.has('why') ? 'visible' : ''}`}>
-              <div className="why-icon">🎯</div>
+              <div className="why-icon" aria-hidden="true"><i className="fa-solid fa-bullseye"></i></div>
               <h4>Competition-Focused</h4>
               <p>Every module is designed with real competition challenges and success metrics in mind.</p>
             </div>
             <div className={`why-card ${visibleSections.has('why') ? 'visible' : ''}`}>
-              <div className="why-icon">🔧</div>
+              <div className="why-icon" aria-hidden="true"><i className="fa-solid fa-wrench"></i></div>
               <h4>Hands-On Learning</h4>
               <p>Build real robots, write actual code, and solve genuine problems—no simulations.</p>
             </div>
             <div className={`why-card ${visibleSections.has('why') ? 'visible' : ''}`}>
-              <div className="why-icon">👨‍🏫</div>
+              <div className="why-icon" aria-hidden="true"><i className="fa-solid fa-chalkboard-user"></i></div>
               <h4>Expert Mentorship</h4>
               <p>Learn from mentors with actual competition experience and technical expertise.</p>
             </div>
             <div className={`why-card ${visibleSections.has('why') ? 'visible' : ''}`}>
-              <div className="why-icon">🏆</div>
+              <div className="why-icon" aria-hidden="true"><i className="fa-solid fa-trophy"></i></div>
               <h4>Proven Results</h4>
               <p>Our students consistently perform well in national and international competitions.</p>
             </div>
             <div className={`why-card ${visibleSections.has('why') ? 'visible' : ''}`}>
-              <div className="why-icon">📊</div>
+              <div className="why-icon" aria-hidden="true"><i className="fa-solid fa-chart-line"></i></div>
               <h4>Progress Tracking</h4>
               <p>Regular assessments and feedback to ensure continuous improvement.</p>
             </div>
             <div className={`why-card ${visibleSections.has('why') ? 'visible' : ''}`}>
-              <div className="why-icon">🌐</div>
+              <div className="why-icon" aria-hidden="true"><i className="fa-solid fa-globe"></i></div>
               <h4>Industry Exposure</h4>
               <p>Connect with industry partners and understand real-world applications.</p>
             </div>
