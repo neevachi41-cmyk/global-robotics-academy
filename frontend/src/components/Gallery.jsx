@@ -1,20 +1,24 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { galleryAPI } from '../services/api';
 import { DEFAULT_GALLERY_ITEMS } from '../data/defaultGallery';
 
-const Gallery = () => {
+const Gallery = ({ showAll = true }) => {
+  const navigate = useNavigate();
   const [galleryItems, setGalleryItems] = useState(DEFAULT_GALLERY_ITEMS);
   const [visibleCards, setVisibleCards] = useState(new Set());
+
+  const displayedItems = showAll ? galleryItems : galleryItems.slice(0, 3);
 
   useEffect(() => {
     fetchGalleryItems();
   }, []);
 
   useEffect(() => {
-    if (galleryItems.length > 0) {
+    if (displayedItems.length > 0) {
       return setupScrollAnimation();
     }
-  }, [galleryItems]);
+  }, [galleryItems, showAll]);
 
   const setupScrollAnimation = () => {
     const observer = new IntersectionObserver(
@@ -24,12 +28,12 @@ const Gallery = () => {
             const index = parseInt(entry.target.dataset.index, 10);
             setTimeout(() => {
               setVisibleCards((prev) => new Set([...prev, index]));
-            }, index * 100);
+            }, (index % 3) * 70);
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     document.querySelectorAll('.gallery-card').forEach((card) => {
@@ -78,7 +82,7 @@ const Gallery = () => {
         </div>
 
         <div className="gallery-grid">
-          {galleryItems.map((item, index) => (
+          {displayedItems.map((item, index) => (
             <div className={`gallery-card ${visibleCards.has(index) ? 'visible' : ''}`} key={item._id || index} data-index={index}>
               <div
                 className="gallery-thumb"
@@ -88,6 +92,7 @@ const Gallery = () => {
                   position: 'relative',
                   borderRadius: '12px 12px 0 0',
                   overflow: 'hidden',
+                  flexShrink: 0,
                 }}
               >
                 {item.imageUrl && (
@@ -145,6 +150,14 @@ const Gallery = () => {
             </div>
           ))}
         </div>
+
+        {!showAll && galleryItems.length > 3 && (
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '8px' }}>
+            <button className="see-more-btn" onClick={() => navigate('/impact')}>
+              See More
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

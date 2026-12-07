@@ -175,7 +175,7 @@ function App() {
                 <MomentumStats />
                 <PartnerBand />
                 <Competitions showAllCompetitions={false} />
-                <Gallery />
+                <Gallery showAll={false} />
                 <Footer />
               </>
             } />

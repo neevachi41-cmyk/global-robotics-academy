@@ -3,15 +3,27 @@ import { galleryAPI } from '../../services/api';
 import ImageInput from '../../components/admin/ImageInput';
 import './shared.css';
 
+const GALLERY_CATEGORIES = [
+  'Team Activities',
+  'Robot Testing',
+  'Achievements',
+  'Event Management',
+  'Online Workshop',
+  'Training',
+  'Competition',
+  'Other',
+];
+
 const Gallery = () => {
   const [galleryItems, setGalleryItems] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   const [formData, setFormData] = useState({
     title: '',
     description: '',
-    category: 'Training',
+    category: 'Team Activities',
     imageUrl: '',
     videoUrl: '',
     type: 'image',
@@ -52,7 +64,7 @@ const Gallery = () => {
       setFormData({
         title: '',
         description: '',
-        category: 'Training',
+        category: selectedCategory !== 'All' ? selectedCategory : 'Team Activities',
         imageUrl: '',
         videoUrl: '',
         type: 'image',
@@ -113,13 +125,32 @@ const Gallery = () => {
     return <div className="admin-loading">Loading gallery...</div>;
   }
 
+  const filteredItems = selectedCategory === 'All'
+    ? galleryItems
+    : galleryItems.filter((item) => item.category === selectedCategory);
+
   return (
     <div className="admin-page">
       <div className="admin-page-header">
-        <h2>Our Impact & Gallery Boxes</h2>
-        <button className="btn-primary" onClick={() => handleOpenModal()}>
-          ➕ Add Impact Box
-        </button>
+        <h2>Our Impact & Gallery Boxes ({filteredItems.length})</h2>
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            aria-label="Filter by category"
+            style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+          >
+            <option value="All">All Categories ({galleryItems.length})</option>
+            {GALLERY_CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat} ({galleryItems.filter((item) => item.category === cat).length})
+              </option>
+            ))}
+          </select>
+          <button className="btn-primary" onClick={() => handleOpenModal()}>
+            ➕ Add Impact Box
+          </button>
+        </div>
       </div>
 
       <div className="admin-table-container">
@@ -136,7 +167,7 @@ const Gallery = () => {
             </tr>
           </thead>
           <tbody>
-            {galleryItems.map((item) => (
+            {filteredItems.map((item) => (
               <tr key={item._id}>
                 <td>
                   {item.type === 'image' && item.imageUrl ? (
@@ -214,11 +245,9 @@ const Gallery = () => {
                   onChange={handleChange}
                   required
                 >
-                  <option value="Training">Training</option>
-                  <option value="Team Activities">Team Activities</option>
-                  <option value="Robot Testing">Robot Testing</option>
-                  <option value="Competition">Competition</option>
-                  <option value="Other">Other</option>
+                  {GALLERY_CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
                 </select>
               </div>
               <div className="form-group">

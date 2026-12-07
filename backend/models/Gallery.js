@@ -11,7 +11,16 @@ const gallerySchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ['Training', 'Team Activities', 'Robot Testing', 'Competition', 'Other'],
+    enum: [
+      'Team Activities',
+      'Robot Testing',
+      'Achievements',
+      'Event Management',
+      'Online Workshop',
+      'Training',
+      'Competition',
+      'Other',
+    ],
     required: true
   },
   imageUrl: {

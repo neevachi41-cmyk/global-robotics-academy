@@ -4,24 +4,6 @@ import Footer from '../components/Footer.jsx';
 import TeamSection from '../components/TeamSection.jsx';
 import FlowchartGrid from '../components/FlowchartGrid.jsx';
 
-const MISSION_HIGHLIGHTS = [
-  {
-    icon: 'fa-solid fa-compass',
-    title: 'Classroom to Arena',
-    description: 'Bridging school STEM foundations directly into real national and international competition stages.',
-  },
-  {
-    icon: 'fa-solid fa-screwdriver-wrench',
-    title: 'Hands-On Engineering',
-    description: 'Students design, wire, code, debug, and iterate on physical robots instead of following kits.',
-  },
-  {
-    icon: 'fa-solid fa-award',
-    title: 'Global Mentorship',
-    description: 'Guided by competition mentors covering technical execution, teamwork, and arena strategy.',
-  },
-];
-
 const ECOSYSTEM_PILLARS = [
   {
     number: '01',
@@ -126,33 +108,21 @@ const About = () => {
         </div>
       </section>
 
-      {/* Our Story & Mission */}
+      {/* Know GRA First */}
       <section className="about-story-section" data-section="mission">
         <div className="wrap">
-          <div className={`about-story-grid ${visibleSections.has('mission') ? 'visible' : ''}`}>
+          <div className={`about-story-grid about-know-gra ${visibleSections.has('mission') ? 'visible' : ''}`}>
             <div className="about-story-copy">
-              <span className="about-eyebrow">OUR MISSION</span>
-              <h2>Transforming Students into Competition-Ready Innovators</h2>
+              <h2>Know GRA First</h2>
               <p>
-                Global Robotics Academy exists to bridge the gap between classroom learning and real-world competition success. We believe every student has the potential to excel in robotics, STEM, AI, coding, and innovation when given the right training, mentorship, and opportunities.
+                Global Robotics Academy (GRA) is a complete ecosystem for Robotics, STEM, and Competitive Innovation, empowering students to move beyond learning and become creators, builders, and competitors. We believe robotics is not just about assembling machines or learning to code; it is about exploring possibilities, solving real-world challenges, experimenting with ideas, and developing the confidence to innovate. GRA brings together a community of 5,000+ students, 20+ professional robotics teams, and 11+ schools and institutes, creating a platform where aspiring innovators learn, collaborate, and compete at national and international levels.
               </p>
               <p>
-                Our academy provides a complete ecosystem where students don't just learn concepts—they apply them in real competition scenarios. From building their first robot to representing their schools and countries on international stages, we guide them through every step of their competitive journey.
+                Through our interactive and gamified online learning platform, DIY Plug-and-Play Robotics and Electronics Kits, and guided hands-on learning experiences, we enable students to explore technology both inside and outside the classroom. Our Robo Guides empower students to build, experiment, break, rebuild, and innovate independently, transforming learning into an exciting journey of discovery. We also provide structured, yearlong STEM, Robotics, and Innovation programs for schools and educational institutions, nurturing practical skills, creativity, problem-solving abilities, and engineering mindsets through continuous hands-on learning.
               </p>
-            </div>
-
-            <div className="about-highlight-list">
-              {MISSION_HIGHLIGHTS.map((item) => (
-                <div className="about-highlight-card" key={item.title}>
-                  <div className="about-highlight-icon" aria-hidden="true">
-                    <i className={item.icon}></i>
-                  </div>
-                  <div>
-                    <h4>{item.title}</h4>
-                    <p>{item.description}</p>
-                  </div>
-                </div>
-              ))}
+              <p>
+                Beyond education, GRA partners with schools, colleges, and organisations to organise professional robotics competitions on their campuses, providing expert jury members, professional competition arenas, technical infrastructure, and complete event execution support. We aim to create opportunities where students can showcase their engineering capabilities, experience real competitive challenges, and connect with the larger robotics community. At GRA, we don't just teach robotics; we build the ecosystem where young innovators learn, create, compete, and shape the future.
+              </p>
             </div>
           </div>
         </div>

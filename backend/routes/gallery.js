@@ -6,34 +6,47 @@ const DEFAULT_GALLERY = require('../data/defaultGallery');
 
 let seedPromise = null;
 
+const SEED_KEY = 'gallery_v3_30_boxes';
+
 /**
- * Seed default gallery items once (including upgrading initial 3-box collections to 6 boxes)
- * so subsequent admin additions and deletions persist.
+ * Seed the 30 default Impact/Gallery boxes once (6 boxes per category across 5 categories)
+ * while preserving any existing custom images or future admin edits/deletions.
  */
 async function ensureDefaultGallery() {
-  const existingMeta = await SeedMeta.findOne({ key: 'gallery_v2_6_boxes' });
+  const existingMeta = await SeedMeta.findOne({ key: SEED_KEY });
   if (existingMeta) return;
 
   if (!seedPromise) {
     seedPromise = (async () => {
-      const existingItems = await Gallery.find({}, 'title');
+      const existingItems = await Gallery.find().sort({ order: 1, createdAt: 1 });
       if (existingItems.length === 0) {
         await Gallery.insertMany(DEFAULT_GALLERY);
-      } else if (existingItems.length <= 3) {
-        const existingTitles = new Set(
-          existingItems.map((item) => String(item.title || '').trim().toLowerCase())
+      } else if (existingItems.length <= 6) {
+        const byTitle = new Map(
+          existingItems.map((item) => [String(item.title || '').trim().toUpperCase(), item])
         );
-        const missingDefaults = DEFAULT_GALLERY.slice(3).filter(
-          (item) => !existingTitles.has(item.title.trim().toLowerCase())
-        );
-        if (missingDefaults.length > 0) {
-          await Gallery.insertMany(missingDefaults);
+
+        const toInsert = [];
+        for (const def of DEFAULT_GALLERY) {
+          const match = byTitle.get(def.title.toUpperCase());
+          if (match) {
+            await Gallery.updateOne(
+              { _id: match._id },
+              { $set: { category: def.category, order: def.order, updatedAt: Date.now() } }
+            );
+          } else {
+            toInsert.push(def);
+          }
+        }
+
+        if (toInsert.length > 0) {
+          await Gallery.insertMany(toInsert);
         }
       }
 
       await SeedMeta.updateOne(
-        { key: 'gallery_v2_6_boxes' },
-        { $setOnInsert: { key: 'gallery_v2_6_boxes', initializedAt: new Date() } },
+        { key: SEED_KEY },
+        { $setOnInsert: { key: SEED_KEY, initializedAt: new Date() } },
         { upsert: true }
       );
     })().finally(() => {
