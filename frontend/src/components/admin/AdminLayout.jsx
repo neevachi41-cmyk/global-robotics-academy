@@ -28,7 +28,7 @@ const AdminLayout = ({ children }) => {
     { path: '/admin/stats', label: 'Impact Stats', icon: '📈' },
     { path: '/admin/slideshows', label: 'Slideshow Boxes', icon: '🎞️' },
     { path: '/admin/teams', label: 'Teams', icon: '👥' },
-    { path: '/admin/gallery', label: 'Gallery', icon: '🖼️' },
+    { path: '/admin/gallery', label: 'Our Impact / Gallery', icon: '🖼️' },
     { path: '/admin/contact', label: 'Contact Submissions', icon: '📧' },
     { path: '/admin/users', label: 'Admin Users', icon: '👤' },
   ];

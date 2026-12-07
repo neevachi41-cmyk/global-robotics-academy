@@ -38,13 +38,6 @@ const Pathway = ({ dataSection }) => {
           <h1 style={{ fontWeight: '800', lineHeight: '1.15', color: '#12181c' }}>
             FROM FIRST BUILD<br />TO COMPETITION DAY.
           </h1>
-          <p className="hero-copy" style={{ lineHeight: '1.6', color: '#5a6067' }}>
-            At Global Robotics Academy, the goal is simple —{' '}
-            <strong>
-              build students who can actually build and operate robots,
-              not just follow a project manual.
-            </strong>
-          </p>
         </div>
 
         <div className="timeline">

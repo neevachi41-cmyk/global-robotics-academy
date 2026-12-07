@@ -31,7 +31,7 @@ const MomentumStats = () => {
       className="momentum-stats-section"
       id="momentum"
       style={{
-        backgroundColor: '#E3F2FD',
+        backgroundColor: 'var(--cream)',
         position: 'relative',
         overflow: 'hidden'
       }}

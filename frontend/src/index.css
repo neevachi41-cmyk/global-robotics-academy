@@ -1448,9 +1448,9 @@ nav.links .special-link::after{background:var(--teal);}
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  background: var(--cream);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  background: #E3F2FD;
+  border-top: 1px solid var(--mint-line);
+  border-bottom: 1px solid var(--mint-line);
 }
 
 .roadmap-section::before {
@@ -1500,7 +1500,7 @@ nav.links .special-link::after{background:var(--teal);}
 
 .roadmap-section .hero h1 {
   margin: 0;
-  max-width: 500px;
+  max-width: 100%;
   font-family: var(--font-heading);
   font-size: 48px;
   line-height: 1.2;
@@ -2302,11 +2302,11 @@ nav.links .special-link::after{background:var(--teal);}
   justify-content: center;
 }
 
-.gallery-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:40px;}
+.gallery-top{display:flex;justify-content:center;align-items:center;text-align:center;margin-bottom:clamp(24px, 3.5vh, 40px);}
 
-.gallery h2{font-size:clamp(2rem, 4vw, 3rem);max-width:clamp(400px, 80%, 680px);font-weight:700;}
+.gallery h2{font-size:clamp(2rem, 4vw, 3rem);max-width:760px;margin-left:auto;margin-right:auto;font-weight:700;}
 
-.gallery .lede{max-width:clamp(300px, 80%, 520px);color:#4b5157;font-size:clamp(1rem, 1.2vw, 1.125rem);line-height:1.6;margin-top:clamp(1rem, 2vw, 1.375rem);font-family:var(--font-body);}
+.gallery .lede{max-width:640px;margin-left:auto;margin-right:auto;color:#4b5157;font-size:clamp(1rem, 1.2vw, 1.125rem);line-height:1.6;margin-top:0;font-family:var(--font-body);}
 
 .gallery-link{
 

@@ -5,7 +5,6 @@ import './index.css';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import MomentumStats from './components/MomentumStats.jsx';
-import Difference from './components/Difference.jsx';
 import PartnerBand from './components/PartnerBand.jsx';
 import Pathway from './components/Pathway.jsx';
 import Competitions from './components/Competitions.jsx';
@@ -174,7 +173,6 @@ function App() {
                 <Hero />
                 <Pathway />
                 <MomentumStats />
-                <Difference />
                 <PartnerBand />
                 <Competitions showAllCompetitions={false} />
                 <Gallery />

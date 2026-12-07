@@ -1,26 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { galleryAPI } from '../services/api';
-
-const DEFAULT_GALLERY_ITEMS = [
-  {
-    title: 'ROBOTICS ARENA',
-    description: 'Students practicing on competition-grade robotics arenas with real challenges.',
-    category: 'TRAINING',
-    imageUrl: '/20261004_184340.jpg.jpeg',
-  },
-  {
-    title: 'TEAM WORK',
-    description: 'Collaborative problem-solving and team building during robotics training sessions.',
-    category: 'TEAM ACTIVITIES',
-    imageUrl: '/ChatGPT Image Sep 9, 2026, 11_51_14 PM.png',
-  },
-  {
-    title: 'TEST & OPTIMIZE',
-    description: 'Systematic testing and optimization of robots for competition performance.',
-    category: 'ROBOT TESTING',
-    imageUrl: '/WhatsApp Image 2026-10-04 at 21.44.33.jpeg',
-  },
-];
+import { DEFAULT_GALLERY_ITEMS } from '../data/defaultGallery';
 
 const Gallery = () => {
   const [galleryItems, setGalleryItems] = useState(DEFAULT_GALLERY_ITEMS);
@@ -79,7 +59,7 @@ const Gallery = () => {
   return (
     <section className="gallery" id="gallery">
       <div className="wrap">
-        <div className="gallery-top" style={{ textAlign: 'left' }}>
+        <div className="gallery-top">
           <div>
             <h2
               style={{
@@ -138,7 +118,7 @@ const Gallery = () => {
                     zIndex: 2,
                   }}
                 >
-                  GRA / 0{index + 1}
+                  GRA / {String(index + 1).padStart(2, '0')}
                 </span>
               </div>
               <div className="gallery-body">

@@ -1,7 +1,6 @@
 import React from 'react';
 import Hero from '../components/Hero.jsx';
 import Momentum from '../components/Momentum.jsx';
-import Difference from '../components/Difference.jsx';
 import Footer from '../components/Footer.jsx';
 
 const Partners = () => {
@@ -9,7 +8,6 @@ const Partners = () => {
     <div className="page">
       <Hero />
       <Momentum />
-      <Difference />
       <Footer />
     </div>
   );

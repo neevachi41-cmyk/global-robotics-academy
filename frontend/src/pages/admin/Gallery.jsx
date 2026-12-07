@@ -56,7 +56,7 @@ const Gallery = () => {
         imageUrl: '',
         videoUrl: '',
         type: 'image',
-        order: 0,
+        order: galleryItems.length + 1,
         isActive: true,
       });
     }
@@ -71,10 +71,14 @@ const Gallery = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      const payload = {
+        ...formData,
+        order: Number(formData.order) || 0,
+      };
       if (editingItem) {
-        await galleryAPI.update(editingItem._id, formData);
+        await galleryAPI.update(editingItem._id, payload);
       } else {
-        await galleryAPI.create(formData);
+        await galleryAPI.create(payload);
       }
 
       handleCloseModal();
@@ -112,9 +116,9 @@ const Gallery = () => {
   return (
     <div className="admin-page">
       <div className="admin-page-header">
-        <h2>Gallery Management</h2>
+        <h2>Our Impact & Gallery Boxes</h2>
         <button className="btn-primary" onClick={() => handleOpenModal()}>
-          ➕ Add Gallery Item
+          ➕ Add Impact Box
         </button>
       </div>
 

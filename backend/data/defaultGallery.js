@@ -23,6 +23,30 @@ const DEFAULT_GALLERY = [
     imageUrl: '/WhatsApp Image 2026-10-04 at 21.44.33.jpeg',
     order: 3,
   },
+  {
+    title: 'COMPETITION READY',
+    description: 'Students competing with custom-built robots at national and international arenas.',
+    category: 'Competition',
+    type: 'image',
+    imageUrl: '/robot_image_1.webp',
+    order: 4,
+  },
+  {
+    title: 'HANDS-ON BUILDING',
+    description: 'Designing, wiring, and assembling mechanical and electronic systems from scratch.',
+    category: 'Training',
+    type: 'image',
+    imageUrl: '/robot_image_2.webp',
+    order: 5,
+  },
+  {
+    title: 'INNOVATION & STRATEGY',
+    description: 'Refining game strategy, autonomous routines, and precision control for peak results.',
+    category: 'Competition',
+    type: 'image',
+    imageUrl: '/robot_image_3.webp',
+    order: 6,
+  },
 ];
 
 module.exports = DEFAULT_GALLERY;

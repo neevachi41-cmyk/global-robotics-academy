@@ -1,19 +1,42 @@
 const express = require('express');
 const router = express.Router();
 const Gallery = require('../models/Gallery');
+const SeedMeta = require('../models/SeedMeta');
 const DEFAULT_GALLERY = require('../data/defaultGallery');
 
 let seedPromise = null;
 
 /**
- * Seed default gallery items once when the collection is empty.
+ * Seed default gallery items once (including upgrading initial 3-box collections to 6 boxes)
+ * so subsequent admin additions and deletions persist.
  */
 async function ensureDefaultGallery() {
-  const count = await Gallery.countDocuments();
-  if (count > 0) return;
+  const existingMeta = await SeedMeta.findOne({ key: 'gallery_v2_6_boxes' });
+  if (existingMeta) return;
 
   if (!seedPromise) {
-    seedPromise = Gallery.insertMany(DEFAULT_GALLERY).finally(() => {
+    seedPromise = (async () => {
+      const existingItems = await Gallery.find({}, 'title');
+      if (existingItems.length === 0) {
+        await Gallery.insertMany(DEFAULT_GALLERY);
+      } else if (existingItems.length <= 3) {
+        const existingTitles = new Set(
+          existingItems.map((item) => String(item.title || '').trim().toLowerCase())
+        );
+        const missingDefaults = DEFAULT_GALLERY.slice(3).filter(
+          (item) => !existingTitles.has(item.title.trim().toLowerCase())
+        );
+        if (missingDefaults.length > 0) {
+          await Gallery.insertMany(missingDefaults);
+        }
+      }
+
+      await SeedMeta.updateOne(
+        { key: 'gallery_v2_6_boxes' },
+        { $setOnInsert: { key: 'gallery_v2_6_boxes', initializedAt: new Date() } },
+        { upsert: true }
+      );
+    })().finally(() => {
       seedPromise = null;
     });
   }
@@ -83,14 +106,10 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// Delete gallery item (admin only)
+// Delete gallery item permanently (admin only)
 router.delete('/:id', async (req, res) => {
   try {
-    const item = await Gallery.findByIdAndUpdate(
-      req.params.id,
-      { isActive: false, updatedAt: Date.now() },
-      { new: true }
-    );
+    const item = await Gallery.findByIdAndDelete(req.params.id);
     if (!item) {
       return res.status(404).json({ message: 'Gallery item not found' });
     }

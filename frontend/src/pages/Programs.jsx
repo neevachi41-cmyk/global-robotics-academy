@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
+import FlowchartGrid from '../components/FlowchartGrid.jsx';
 import { programsAPI } from '../services/api';
 import { DEFAULT_PROGRAMS } from '../data/defaultPrograms';
 
@@ -145,55 +146,7 @@ const Programs = () => {
                 Our programs follow a structured approach designed to build comprehensive skills and prepare students for real competition scenarios.
               </p>
               
-              <div className="flowchart-wrapper">
-                <div className="structure-steps structure-row">
-                  {structureSteps.slice(0, 3).map((step, index) => (
-                    <div className={`structure-step ${index < 2 ? 'has-next-arrow' : 'is-row-end'}`} key={step.number}>
-                      <div className="step-header">
-                        <span className="step-number">{step.number}</span>
-                        <span className="step-icon" aria-hidden="true">
-                          <i className={step.icon}></i>
-                        </span>
-                      </div>
-                      <div className="step-content">
-                        <h4>{step.title}</h4>
-                        <p>{step.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flowchart-connector" aria-hidden="true">
-                  <svg viewBox="0 0 1000 56" preserveAspectRatio="none">
-                    <path
-                      d="M 845 0 L 845 28 L 155 28 L 155 48"
-                      fill="none"
-                      stroke="#0096B9"
-                      strokeWidth="2.5"
-                      strokeDasharray="6 5"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                    <polygon points="155,56 148,44 162,44" fill="#0096B9" />
-                  </svg>
-                </div>
-
-                <div className="structure-steps structure-row">
-                  {structureSteps.slice(3, 6).map((step, index) => (
-                    <div className={`structure-step ${index < 2 ? 'has-next-arrow' : ''}`} key={step.number}>
-                      <div className="step-header">
-                        <span className="step-number">{step.number}</span>
-                        <span className="step-icon" aria-hidden="true">
-                          <i className={step.icon}></i>
-                        </span>
-                      </div>
-                      <div className="step-content">
-                        <h4>{step.title}</h4>
-                        <p>{step.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <FlowchartGrid steps={structureSteps} />
             </div>
           </div>
         </div>

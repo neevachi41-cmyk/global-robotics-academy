@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
 import TeamSection from '../components/TeamSection.jsx';
+import FlowchartGrid from '../components/FlowchartGrid.jsx';
 
 const MISSION_HIGHLIGHTS = [
   {
@@ -56,12 +57,12 @@ const PATHWAY_TRACKS = [
 ];
 
 const GRA_DIFFERENCES = [
-  { number: '01', title: 'Competition-Focused Training', description: 'Real competition challenges, rules, strategy, and performance metrics—not just theoretical concepts.' },
-  { number: '02', title: 'Real Robot Building', description: 'Design, assemble, program, test, and improve actual robots—no simulations or pre-built kits.' },
-  { number: '03', title: 'Team Development', description: 'Form and develop competition-ready teams with proper structure, roles, and collaboration.' },
-  { number: '04', title: 'National & International Exposure', description: 'Prepare for opportunities beyond the classroom with access to prestigious competitions.' },
-  { number: '05', title: 'Experienced Mentorship', description: 'Guidance from mentors with competition experience and technical expertise.' },
-  { number: '06', title: 'Complete Ecosystem', description: 'From training to team formation to competition participation—we handle the entire journey.' },
+  { number: '01', icon: 'fa-solid fa-bullseye', title: 'Competition-Focused Training', description: 'Real competition challenges, rules, strategy, and performance metrics—not just theoretical concepts.' },
+  { number: '02', icon: 'fa-solid fa-robot', title: 'Real Robot Building', description: 'Design, assemble, program, test, and improve actual robots—no simulations or pre-built kits.' },
+  { number: '03', icon: 'fa-solid fa-users', title: 'Team Development', description: 'Form and develop competition-ready teams with proper structure, roles, and collaboration.' },
+  { number: '04', icon: 'fa-solid fa-globe', title: 'National & International Exposure', description: 'Prepare for opportunities beyond the classroom with access to prestigious competitions.' },
+  { number: '05', icon: 'fa-solid fa-chalkboard-user', title: 'Experienced Mentorship', description: 'Guidance from mentors with competition experience and technical expertise.' },
+  { number: '06', icon: 'fa-solid fa-layer-group', title: 'Complete Ecosystem', description: 'From training to team formation to competition participation—we handle the entire journey.' },
 ];
 
 const About = () => {
@@ -225,15 +226,7 @@ const About = () => {
             <p>What sets us apart from traditional robotics training programs.</p>
           </div>
 
-          <div className="about-diff-grid">
-            {GRA_DIFFERENCES.map((item) => (
-              <div className={`about-diff-card ${visibleSections.has('why-us') ? 'visible' : ''}`} key={item.number}>
-                <span className="about-diff-num">{item.number}</span>
-                <h4>{item.title}</h4>
-                <p>{item.description}</p>
-              </div>
-            ))}
-          </div>
+          <FlowchartGrid steps={GRA_DIFFERENCES} />
         </div>
       </section>
 

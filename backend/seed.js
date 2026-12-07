@@ -226,6 +226,12 @@ async function seedDatabase() {
     await Gallery.insertMany(DEFAULT_GALLERY);
     console.log('Inserted gallery items');
 
+    await SeedMeta.updateOne(
+      { key: 'gallery_v2_6_boxes' },
+      { $set: { key: 'gallery_v2_6_boxes', initializedAt: new Date() } },
+      { upsert: true }
+    );
+
     await Pathway.insertMany(DEFAULT_PATHWAY_STEPS);
     console.log('Inserted pathway boxes');
 
