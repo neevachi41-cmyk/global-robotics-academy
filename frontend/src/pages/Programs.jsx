@@ -101,6 +101,15 @@ const Programs = () => {
     }
   ];
 
+  const structureSteps = [
+    { number: '01', title: 'Assessment', description: 'Evaluate current skill level and recommend appropriate program pathway.', icon: 'fa-solid fa-clipboard-check' },
+    { number: '02', title: 'Foundation Training', description: 'Build core concepts through hands-on projects and experiments.', icon: 'fa-solid fa-cubes' },
+    { number: '03', title: 'Advanced Skills', description: 'Develop specialized skills relevant to your chosen competition category.', icon: 'fa-solid fa-microchip' },
+    { number: '04', title: 'Competition Prep', description: 'Train on actual competition challenges, rules, and strategies.', icon: 'fa-solid fa-flag-checkered' },
+    { number: '05', title: 'Team Integration', description: 'Join or form a team and practice collaborative competition scenarios.', icon: 'fa-solid fa-people-group' },
+    { number: '06', title: 'Competition Ready', description: 'Participate in competitions with mentor support and guidance.', icon: 'fa-solid fa-trophy' },
+  ];
+
   return (
     <div className="page">
       {/* Hero Section */}
@@ -187,48 +196,53 @@ const Programs = () => {
                 Our programs follow a structured approach designed to build comprehensive skills and prepare students for real competition scenarios.
               </p>
               
-              <div className="structure-steps">
-                <div className="structure-step">
-                  <div className="step-number">01</div>
-                  <div className="step-content">
-                    <h4>Assessment</h4>
-                    <p>Evaluate current skill level and recommend appropriate program pathway.</p>
-                  </div>
+              <div className="flowchart-wrapper">
+                <div className="structure-steps structure-row">
+                  {structureSteps.slice(0, 3).map((step, index) => (
+                    <div className={`structure-step ${index < 2 ? 'has-next-arrow' : 'is-row-end'}`} key={step.number}>
+                      <div className="step-header">
+                        <span className="step-number">{step.number}</span>
+                        <span className="step-icon" aria-hidden="true">
+                          <i className={step.icon}></i>
+                        </span>
+                      </div>
+                      <div className="step-content">
+                        <h4>{step.title}</h4>
+                        <p>{step.description}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="structure-step">
-                  <div className="step-number">02</div>
-                  <div className="step-content">
-                    <h4>Foundation Training</h4>
-                    <p>Build core concepts through hands-on projects and experiments.</p>
-                  </div>
+
+                <div className="flowchart-connector" aria-hidden="true">
+                  <svg viewBox="0 0 1000 56" preserveAspectRatio="none">
+                    <path
+                      d="M 845 0 L 845 28 L 155 28 L 155 48"
+                      fill="none"
+                      stroke="#0096B9"
+                      strokeWidth="2.5"
+                      strokeDasharray="6 5"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                    <polygon points="155,56 148,44 162,44" fill="#0096B9" />
+                  </svg>
                 </div>
-                <div className="structure-step">
-                  <div className="step-number">03</div>
-                  <div className="step-content">
-                    <h4>Advanced Skills</h4>
-                    <p>Develop specialized skills relevant to your chosen competition category.</p>
-                  </div>
-                </div>
-                <div className="structure-step">
-                  <div className="step-number">04</div>
-                  <div className="step-content">
-                    <h4>Competition Prep</h4>
-                    <p>Train on actual competition challenges, rules, and strategies.</p>
-                  </div>
-                </div>
-                <div className="structure-step">
-                  <div className="step-number">05</div>
-                  <div className="step-content">
-                    <h4>Team Integration</h4>
-                    <p>Join or form a team and practice collaborative competition scenarios.</p>
-                  </div>
-                </div>
-                <div className="structure-step">
-                  <div className="step-number">06</div>
-                  <div className="step-content">
-                    <h4>Competition Ready</h4>
-                    <p>Participate in competitions with mentor support and guidance.</p>
-                  </div>
+
+                <div className="structure-steps structure-row">
+                  {structureSteps.slice(3, 6).map((step, index) => (
+                    <div className={`structure-step ${index < 2 ? 'has-next-arrow' : ''}`} key={step.number}>
+                      <div className="step-header">
+                        <span className="step-number">{step.number}</span>
+                        <span className="step-icon" aria-hidden="true">
+                          <i className={step.icon}></i>
+                        </span>
+                      </div>
+                      <div className="step-content">
+                        <h4>{step.title}</h4>
+                        <p>{step.description}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -274,29 +288,6 @@ const Programs = () => {
               <div className="why-icon" aria-hidden="true"><i className="fa-solid fa-globe"></i></div>
               <h4>Industry Exposure</h4>
               <p>Connect with industry partners and understand real-world applications.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="programs-cta-section" data-section="cta">
-        <div className="wrap">
-          <div className={`cta-content ${visibleSections.has('cta') ? 'visible' : ''}`} style={{
-            textAlign: 'left',
-            border: '2px solid #0096B9',
-            borderRadius: '12px',
-            padding: 'clamp(24px, 4vw, 40px)',
-            backgroundColor: '#fff',
-            marginLeft: '0',
-            marginRight: 'auto',
-            maxWidth: '100%'
-          }}>
-            <h2>From<br/>Classroom<br/>to<br/>Competition.</h2>
-            <p>Global Robotics Academy prepares students for national and international robotics, STEM, AI, coding, innovation and technology competitions.</p>
-            <div className="cta-buttons" style={{ justifyContent: 'flex-start' }}>
-              <Link className="btn" to="/login">Start Your Competition Journey ↗</Link>
-              <Link className="btn outline" to="/competitions">Explore Competitions</Link>
             </div>
           </div>
         </div>

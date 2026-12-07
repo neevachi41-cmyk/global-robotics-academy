@@ -148,7 +148,7 @@ const TeamSection = ({ showAll = false }) => {
       <div className="bg-circle circle-one"></div>
       <div className="bg-circle circle-two"></div>
 
-      <div className="teams-container">
+      <div className="wrap teams-container">
 
         {/* LEFT CONTENT */}
         <div className="teams-intro">
@@ -159,16 +159,8 @@ const TeamSection = ({ showAll = false }) => {
           </div>
 
           <h2>
-            WE DON'T
-            <br />
-            JUST TRAIN
-            <br />
-            STUDENTS.
-            <br />
-
-            <span>WE BUILD</span>
-            <br />
-            <span>TEAMS.</span>
+            WE DON'T JUST TRAIN STUDENTS.{' '}
+            <span>WE BUILD TEAMS.</span>
           </h2>
 
           <p>
@@ -177,16 +169,9 @@ const TeamSection = ({ showAll = false }) => {
             technology competitions.
           </p>
 
-          <Link to="/contact" className="build-btn">
-            BUILD YOUR TEAM
-            <span>↗</span>
+          <Link to="/contact" className="btn outline">
+            BUILD YOUR TEAM ↗
           </Link>
-
-          {/* Decorative dotted path */}
-          <div className="dotted-path">
-            <div className="path-dot"></div>
-            <div className="path-arrow">➜</div>
-          </div>
 
         </div>
 
@@ -245,17 +230,6 @@ const TeamSection = ({ showAll = false }) => {
             </div>
           )}
 
-        </div>
-      </div>
-
-      {/* SCROLL INDICATOR */}
-      <div className="scroll-indicator">
-        <div className="scroll-arrow">⌄</div>
-
-        <div className="scroll-text">
-          <span></span>
-          SCROLL TO EXPLORE
-          <span></span>
         </div>
       </div>
 

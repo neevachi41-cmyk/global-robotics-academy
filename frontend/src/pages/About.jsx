@@ -1,28 +1,79 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
-import Slideshow from '../components/Slideshow.jsx';
-import PartnerBand from '../components/PartnerBand.jsx';
-import Gallery from '../components/Gallery.jsx';
 import TeamSection from '../components/TeamSection.jsx';
-import Pathway from '../components/Pathway.jsx';
+
+const MISSION_HIGHLIGHTS = [
+  {
+    icon: 'fa-solid fa-compass',
+    title: 'Classroom to Arena',
+    description: 'Bridging school STEM foundations directly into real national and international competition stages.',
+  },
+  {
+    icon: 'fa-solid fa-screwdriver-wrench',
+    title: 'Hands-On Engineering',
+    description: 'Students design, wire, code, debug, and iterate on physical robots instead of following kits.',
+  },
+  {
+    icon: 'fa-solid fa-award',
+    title: 'Global Mentorship',
+    description: 'Guided by competition mentors covering technical execution, teamwork, and arena strategy.',
+  },
+];
+
+const ECOSYSTEM_PILLARS = [
+  {
+    number: '01',
+    icon: 'fa-solid fa-trophy',
+    title: 'Competition Training',
+    description: 'Specialized preparation for national and international robotics, STEM, AI, coding, and innovation competitions with real scenarios and strategies.',
+  },
+  {
+    number: '02',
+    icon: 'fa-solid fa-robot',
+    title: 'Robot Building',
+    description: 'Hands-on experience designing, assembling, programming, testing, and optimizing robots for specific competition challenges.',
+  },
+  {
+    number: '03',
+    icon: 'fa-solid fa-users',
+    title: 'Team Development',
+    description: 'Forming and nurturing student-led robotics teams with focus on teamwork, leadership, communication, and collaboration.',
+  },
+  {
+    number: '04',
+    icon: 'fa-solid fa-layer-group',
+    title: 'Structured Learning',
+    description: 'Progressive curriculum from foundations to advanced concepts, covering electronics, mechanics, sensors, motors, and coding.',
+  },
+];
+
+const PATHWAY_TRACKS = [
+  { tag: 'Robotics', icon: 'fa-solid fa-robot', title: 'Robotics Competition Preparation', description: 'Comprehensive training for school and national robotics championships.' },
+  { tag: 'Drones', icon: 'fa-solid fa-helicopter', title: 'Drone Competition Preparation', description: 'Specialized program for drone racing, surveillance, and payload competitions.' },
+  { tag: 'AI & Coding', icon: 'fa-solid fa-laptop-code', title: 'AI & Coding Competition Preparation', description: 'Training for hackathons, AI challenges, and coding competitions.' },
+  { tag: 'Innovation', icon: 'fa-solid fa-lightbulb', title: 'Innovation Challenge Preparation', description: 'Program focused on creative problem-solving and prototyping skills.' },
+];
+
+const GRA_DIFFERENCES = [
+  { number: '01', title: 'Competition-Focused Training', description: 'Real competition challenges, rules, strategy, and performance metrics—not just theoretical concepts.' },
+  { number: '02', title: 'Real Robot Building', description: 'Design, assemble, program, test, and improve actual robots—no simulations or pre-built kits.' },
+  { number: '03', title: 'Team Development', description: 'Form and develop competition-ready teams with proper structure, roles, and collaboration.' },
+  { number: '04', title: 'National & International Exposure', description: 'Prepare for opportunities beyond the classroom with access to prestigious competitions.' },
+  { number: '05', title: 'Experienced Mentorship', description: 'Guidance from mentors with competition experience and technical expertise.' },
+  { number: '06', title: 'Complete Ecosystem', description: 'From training to team formation to competition participation—we handle the entire journey.' },
+];
 
 const About = () => {
-  const [visibleSections, setVisibleSections] = useState(new Set());
+  const [visibleSections, setVisibleSections] = useState(new Set(['hero']));
 
   useEffect(() => {
-    setupScrollAnimation();
-  }, []);
-
-  const setupScrollAnimation = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const sectionId = entry.target.dataset.section;
-            setTimeout(() => {
-              setVisibleSections((prev) => new Set([...prev, sectionId]));
-            }, 100);
+            setVisibleSections((prev) => new Set([...prev, sectionId]));
             observer.unobserve(entry.target);
           }
         });
@@ -35,209 +86,153 @@ const About = () => {
     });
 
     return () => observer.disconnect();
-  };
+  }, []);
 
   return (
-    <div className="page">
-      {/* Hero Section */}
-      <section className="hero" data-section="hero">
-        {/* Background decoration */}
-        <div className="bg-circle hero-circle-one"></div>
-        <div className="bg-circle hero-circle-two"></div>
-        
-        <div className="wrap hero-grid">
-          <div className="hero-content hero-intro">
-            <div className="section-label">
-              ABOUT GLOBAL ROBOTICS ACADEMY
-              <span></span>
-            </div>
-            <h1>Building the Next<br/>Generation of<br/><span className="orange">Robotics Champions</span></h1>
-            <p className="lede">We don't just teach robotics—we prepare students to compete, win, and lead in national and international technology competitions.</p>
-            <div className="hero-ctas">
+    <div className="page about-page">
+      {/* Editorial About Banner */}
+      <section className="about-banner" data-section="hero">
+        <div className="wrap">
+          <div className={`about-banner-inner ${visibleSections.has('hero') ? 'visible' : ''}`}>
+            <span className="about-eyebrow">ABOUT GLOBAL ROBOTICS ACADEMY</span>
+            <h1>
+              Building the Next Generation of{' '}
+              <span className="orange">Robotics Champions</span>
+            </h1>
+            <p className="lede">
+              We don't just teach robotics—we prepare students to compete, win, and lead in national and international technology competitions.
+            </p>
+            <div className="about-banner-actions">
               <Link className="btn" to="/contact">Get Started ↗</Link>
-              <Link className="btn outline" to="/programs">View Programs</Link>
+              <Link className="btn outline" to="/programs">Explore Programs</Link>
             </div>
-          </div>
-          <div className="hero-card">
-            <Slideshow />
+
+            <div className="about-metrics-bar">
+              <div className="about-metric">
+                <div className="about-metric-value">5,000+</div>
+                <div className="about-metric-label">Students Trained</div>
+              </div>
+              <div className="about-metric">
+                <div className="about-metric-value">Multiple</div>
+                <div className="about-metric-label">Robotics Teams</div>
+              </div>
+              <div className="about-metric">
+                <div className="about-metric-value">National</div>
+                <div className="about-metric-label">&amp; International Competitions</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Mission Section */}
-      <section className="momentum-stats-section about-mission-section" data-section="mission">
+      {/* Our Story & Mission */}
+      <section className="about-story-section" data-section="mission">
         <div className="wrap">
-          <div className={`mission-content ${visibleSections.has('mission') ? 'visible' : ''}`}>
-            <div className="mission-text">
+          <div className={`about-story-grid ${visibleSections.has('mission') ? 'visible' : ''}`}>
+            <div className="about-story-copy">
+              <span className="about-eyebrow">OUR MISSION</span>
               <h2>Transforming Students into Competition-Ready Innovators</h2>
-              <p className="mission-description">
+              <p>
                 Global Robotics Academy exists to bridge the gap between classroom learning and real-world competition success. We believe every student has the potential to excel in robotics, STEM, AI, coding, and innovation when given the right training, mentorship, and opportunities.
               </p>
-              <p className="mission-description">
+              <p>
                 Our academy provides a complete ecosystem where students don't just learn concepts—they apply them in real competition scenarios. From building their first robot to representing their schools and countries on international stages, we guide them through every step of their competitive journey.
               </p>
             </div>
-            <div className="mission-stats">
-              <div className="stat-item">
-                <div className="stat-number">5,000+</div>
-                <div className="stat-label">Students Trained</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">Multiple</div>
-                <div className="stat-label">Robotics Teams</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">National</div>
-                <div className="stat-label">& International Competitions</div>
-              </div>
+
+            <div className="about-highlight-list">
+              {MISSION_HIGHLIGHTS.map((item) => (
+                <div className="about-highlight-card" key={item.title}>
+                  <div className="about-highlight-icon" aria-hidden="true">
+                    <i className={item.icon}></i>
+                  </div>
+                  <div>
+                    <h4>{item.title}</h4>
+                    <p>{item.description}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* What We Do Section */}
-      <section className="difference about-what-we-do-section" data-section="what-we-do">
+      {/* What We Do - 4-Column Ecosystem */}
+      <section className="about-ecosystem-section" data-section="what-we-do">
         <div className="wrap">
-          <div className={`section-header ${visibleSections.has('what-we-do') ? 'visible' : ''}`}>
+          <div className={`about-section-head ${visibleSections.has('what-we-do') ? 'visible' : ''}`}>
+            <span className="about-eyebrow">WHAT WE DO</span>
             <h2>Comprehensive Competition Preparation Ecosystem</h2>
-            <p className="lede">We provide end-to-end training and support for students aspiring to excel in technology competitions.</p>
+            <p>We provide end-to-end training and support for students aspiring to excel in technology competitions.</p>
           </div>
-          
-          <div className="diff-cards">
-            <div className={`diff-card ${visibleSections.has('what-we-do') ? 'visible' : ''}`}>
-              <div className="n">01</div>
-              <h4>Competition Training</h4>
-              <p>Specialized preparation for national and international robotics, STEM, AI, coding, and innovation competitions with real competition scenarios and strategies.</p>
-            </div>
-            <div className={`diff-card ${visibleSections.has('what-we-do') ? 'visible' : ''}`}>
-              <div className="n">02</div>
-              <h4>Robot Building</h4>
-              <p>Hands-on experience designing, assembling, programming, testing, and optimizing robots for specific competition challenges and requirements.</p>
-            </div>
-            <div className={`diff-card ${visibleSections.has('what-we-do') ? 'visible' : ''}`}>
-              <div className="n">03</div>
-              <h4>Team Development</h4>
-              <p>Forming and nurturing student-led robotics teams with focus on teamwork, leadership, communication, and collaborative problem-solving skills.</p>
-            </div>
-            <div className={`diff-card ${visibleSections.has('what-we-do') ? 'visible' : ''}`}>
-              <div className="n">04</div>
-              <h4>Structured Learning</h4>
-              <p>Progressive curriculum from foundations to advanced concepts, covering electronics, mechanics, sensors, motors, programming, and competition strategy.</p>
-            </div>
+
+          <div className="about-ecosystem-grid">
+            {ECOSYSTEM_PILLARS.map((item) => (
+              <div className={`about-ecosystem-card ${visibleSections.has('what-we-do') ? 'visible' : ''}`} key={item.number}>
+                <div className="about-ecosystem-top">
+                  <span className="about-card-num">{item.number}</span>
+                  <span className="about-card-icon" aria-hidden="true">
+                    <i className={item.icon}></i>
+                  </span>
+                </div>
+                <h4>{item.title}</h4>
+                <p>{item.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Our Approach Section */}
-      <Pathway dataSection="approach" />
-
-      {/* Programs Section */}
-      <section className="momentum-stats-section about-programs-section" data-section="programs">
+      {/* Specialized Competition Pathways */}
+      <section className="about-programs-section" data-section="programs">
         <div className="wrap">
-          <div className={`section-header ${visibleSections.has('programs') ? 'visible' : ''}`}>
+          <div className={`about-section-head ${visibleSections.has('programs') ? 'visible' : ''}`}>
+            <span className="about-eyebrow">TRAINING TRACKS</span>
             <h2>Specialized Competition Pathways</h2>
-            <p className="lede">We offer focused training programs for different competition categories and skill levels.</p>
+            <p>We offer focused training programs for different competition categories and skill levels.</p>
           </div>
-          
-          <div className="loop-steps">
-            <div className={`loop-step ${visibleSections.has('programs') ? 'visible' : ''}`}>
-              <div className="n">Robotics</div>
-              <div className="t">Robotics Competition Preparation</div>
-              <p>Comprehensive training for school and national robotics championships.</p>
-            </div>
-            
-            <div className={`loop-step ${visibleSections.has('programs') ? 'visible' : ''}`}>
-              <div className="n">Drones</div>
-              <div className="t">Drone Competition Preparation</div>
-              <p>Specialized program for drone racing, surveillance, and payload competitions.</p>
-            </div>
-            
-            <div className={`loop-step ${visibleSections.has('programs') ? 'visible' : ''}`}>
-              <div className="n">AI & Coding</div>
-              <div className="t">AI & Coding Competition Preparation</div>
-              <p>Training for hackathons, AI challenges, and coding competitions.</p>
-            </div>
-            
-            <div className={`loop-step ${visibleSections.has('programs') ? 'visible' : ''}`}>
-              <div className="n">Innovation</div>
-              <div className="t">Innovation Challenge Preparation</div>
-              <p>Program focused on creative problem-solving and prototyping skills.</p>
-            </div>
+
+          <div className="about-tracks-grid">
+            {PATHWAY_TRACKS.map((track) => (
+              <div className={`about-track-card ${visibleSections.has('programs') ? 'visible' : ''}`} key={track.tag}>
+                <div className="about-track-head">
+                  <span className="about-track-tag">{track.tag}</span>
+                  <span className="about-card-icon" aria-hidden="true">
+                    <i className={track.icon}></i>
+                  </span>
+                </div>
+                <h4>{track.title}</h4>
+                <p>{track.description}</p>
+              </div>
+            ))}
           </div>
-          
-          <div className="programs-cta">
+
+          <div className="about-tracks-cta">
             <Link className="btn" to="/programs">Explore All Programs ↗</Link>
           </div>
         </div>
       </section>
 
-      {/* Team Ecosystem Section */}
+      {/* Team Ecosystem Section (unique to About & Teams) */}
       <TeamSection showAll={false} />
 
-      {/* Partner Band Section */}
-      <PartnerBand />
-
-      {/* Gallery Section */}
-      <Gallery />
-
-      {/* Why Choose Us Section */}
-      <section className="momentum-stats-section about-why-us-section" data-section="why-us">
+      {/* The GRA Difference */}
+      <section className="about-why-us-section" data-section="why-us">
         <div className="wrap">
-          <div className={`section-header ${visibleSections.has('why-us') ? 'visible' : ''}`}>
+          <div className={`about-section-head ${visibleSections.has('why-us') ? 'visible' : ''}`}>
+            <span className="about-eyebrow">WHY CHOOSE US</span>
             <h2>The GRA Difference</h2>
-            <p className="lede">What sets us apart from traditional robotics training programs.</p>
+            <p>What sets us apart from traditional robotics training programs.</p>
           </div>
-          
-          <div className="loop-steps">
-            <div className={`loop-step ${visibleSections.has('why-us') ? 'visible' : ''}`}>
-              <div className="n">01</div>
-              <div className="t">Competition-Focused Training</div>
-              <p>Real competition challenges, rules, strategy, and performance metrics—not just theoretical concepts.</p>
-            </div>
-            
-            <div className={`loop-step ${visibleSections.has('why-us') ? 'visible' : ''}`}>
-              <div className="n">02</div>
-              <div className="t">Real Robot Building</div>
-              <p>Design, assemble, program, test, and improve actual robots—no simulations or pre-built kits.</p>
-            </div>
-            
-            <div className={`loop-step ${visibleSections.has('why-us') ? 'visible' : ''}`}>
-              <div className="n">03</div>
-              <div className="t">Team Development</div>
-              <p>Form and develop competition-ready teams with proper structure, roles, and collaboration.</p>
-            </div>
-            
-            <div className={`loop-step ${visibleSections.has('why-us') ? 'visible' : ''}`}>
-              <div className="n">04</div>
-              <div className="t">National & International Exposure</div>
-              <p>Prepare for opportunities beyond the classroom with access to prestigious competitions.</p>
-            </div>
-            
-            <div className={`loop-step ${visibleSections.has('why-us') ? 'visible' : ''}`}>
-              <div className="n">05</div>
-              <div className="t">Experienced Mentorship</div>
-              <p>Guidance from mentors with competition experience and technical expertise.</p>
-            </div>
-            
-            <div className={`loop-step ${visibleSections.has('why-us') ? 'visible' : ''}`}>
-              <div className="n">06</div>
-              <div className="t">Complete Ecosystem</div>
-              <p>From training to team formation to competition participation—we handle the entire journey.</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="hero about-cta-section" data-section="cta">
-        <div className="wrap">
-          <div className={`cta-content ${visibleSections.has('cta') ? 'visible' : ''}`}>
-            <h2>Ready to Start Your Competition Journey?</h2>
-            <p className="lede">Join Global Robotics Academy and transform from classroom learner to competition-ready innovator.</p>
-            <div className="hero-ctas">
-              <Link className="btn" to="/contact">Get Started ↗</Link>
-              <Link className="btn outline" to="/competitions">View Competitions</Link>
-            </div>
+          <div className="about-diff-grid">
+            {GRA_DIFFERENCES.map((item) => (
+              <div className={`about-diff-card ${visibleSections.has('why-us') ? 'visible' : ''}`} key={item.number}>
+                <span className="about-diff-num">{item.number}</span>
+                <h4>{item.title}</h4>
+                <p>{item.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
