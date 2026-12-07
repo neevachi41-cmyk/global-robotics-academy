@@ -3,20 +3,38 @@ const mongoose = require('mongoose');
 const programSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true
+    required: true,
+    trim: true
   },
   description: {
     type: String,
-    required: true
+    required: true,
+    trim: true
   },
   category: {
     type: String,
-    enum: ['Drone Competition', 'Innovation Challenge', 'Coding Competition', 'STEM Competition', 'AI Competition', 'Robotics Competition'],
-    required: true
+    required: true,
+    trim: true
   },
   duration: {
-    type: String
+    type: String,
+    default: ''
   },
+  ageGroup: {
+    type: String,
+    default: ''
+  },
+  skillLevel: {
+    type: String,
+    default: ''
+  },
+  icon: {
+    type: String,
+    default: 'fa-solid fa-robot'
+  },
+  features: [{
+    type: String
+  }],
   prerequisites: [{
     type: String
   }],

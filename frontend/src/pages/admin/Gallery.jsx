@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { galleryAPI } from '../../services/api';
+import ImageInput from '../../components/admin/ImageInput';
 import './shared.css';
 
 const Gallery = () => {
@@ -24,7 +25,7 @@ const Gallery = () => {
 
   const loadGallery = async () => {
     try {
-      const response = await galleryAPI.getAll();
+      const response = await galleryAPI.getAdminAll();
       setGalleryItems(response.data);
     } catch (error) {
       console.error('Error loading gallery:', error);
@@ -229,16 +230,12 @@ const Gallery = () => {
                 </select>
               </div>
               {formData.type === 'image' && (
-                <div className="form-group">
-                  <label>Image URL</label>
-                  <input
-                    type="url"
-                    name="imageUrl"
-                    value={formData.imageUrl}
-                    onChange={handleChange}
-                    placeholder="https://example.com/image.jpg"
-                  />
-                </div>
+                <ImageInput
+                  label="Gallery Image"
+                  value={formData.imageUrl}
+                  onChange={(imageUrl) => setFormData((prev) => ({ ...prev, imageUrl }))}
+                  placeholder="https://example.com/image.jpg or /image.png"
+                />
               )}
               {formData.type === 'video' && (
                 <div className="form-group">

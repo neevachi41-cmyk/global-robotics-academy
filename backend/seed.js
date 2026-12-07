@@ -4,7 +4,15 @@ const Program = require('./models/Program');
 const Team = require('./models/Team');
 const Gallery = require('./models/Gallery');
 const Pathway = require('./models/Pathway');
+const Stat = require('./models/Stat');
+const Slide = require('./models/Slide');
+const SeedMeta = require('./models/SeedMeta');
 const DEFAULT_PATHWAY_STEPS = require('./data/defaultPathway');
+const DEFAULT_STATS = require('./data/defaultStats');
+const DEFAULT_SLIDES = require('./data/defaultSlides');
+const DEFAULT_PROGRAMS = require('./data/defaultPrograms');
+const DEFAULT_TEAMS = require('./data/defaultTeams');
+const DEFAULT_GALLERY = require('./data/defaultGallery');
 require('dotenv').config();
 
 // Sample data
@@ -195,23 +203,37 @@ async function seedDatabase() {
     await Team.deleteMany({});
     await Gallery.deleteMany({});
     await Pathway.deleteMany({});
+    await Stat.deleteMany({});
+    await Slide.deleteMany({});
     console.log('Cleared existing data');
 
     // Insert sample data
     await Competition.insertMany(competitions);
     console.log('Inserted competitions');
 
-    await Program.insertMany(programs);
+    await Program.insertMany(DEFAULT_PROGRAMS);
     console.log('Inserted programs');
 
-    await Team.insertMany(teams);
+    await Team.insertMany(DEFAULT_TEAMS);
     console.log('Inserted teams');
 
-    await Gallery.insertMany(galleryItems);
+    await SeedMeta.updateOne(
+      { key: 'teams' },
+      { $set: { key: 'teams', initializedAt: new Date() } },
+      { upsert: true }
+    );
+
+    await Gallery.insertMany(DEFAULT_GALLERY);
     console.log('Inserted gallery items');
 
     await Pathway.insertMany(DEFAULT_PATHWAY_STEPS);
     console.log('Inserted pathway boxes');
+
+    await Stat.insertMany(DEFAULT_STATS);
+    console.log('Inserted stat boxes');
+
+    await Slide.insertMany(DEFAULT_SLIDES);
+    console.log('Inserted slideshow slides');
 
     console.log('Database seeded successfully!');
     process.exit(0);

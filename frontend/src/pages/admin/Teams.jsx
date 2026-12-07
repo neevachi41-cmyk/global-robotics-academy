@@ -1,16 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { teamsAPI } from '../../services/api';
+import { DEFAULT_TEAMS } from '../../data/defaultTeams';
+import ImageInput from '../../components/admin/ImageInput';
 import './shared.css';
 
 const Teams = () => {
   const [teams, setTeams] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     description: '',
     category: 'Junior',
+    image: '',
+    color: '#00a9d6',
+    hasBackground: false,
     achievements: '',
     members: '',
     order: 0,
@@ -22,23 +28,35 @@ const Teams = () => {
   }, []);
 
   const loadTeams = async () => {
+    setLoading(true);
+    setApiError('');
     try {
-      const response = await teamsAPI.getAll();
+      const response = await teamsAPI.getAdminAll();
       setTeams(response.data);
     } catch (error) {
       console.error('Error loading teams:', error);
+      setApiError('Unable to reach backend API. Showing default teams (connect backend to add or remove teams).');
+      setTeams(DEFAULT_TEAMS);
     } finally {
       setLoading(false);
     }
   };
 
   const handleOpenModal = (item = null) => {
+    if (item && !item._id) {
+      alert('Backend API is not connected. Start/configure the backend server to edit teams.');
+      return;
+    }
+
     if (item) {
       setEditingItem(item);
       setFormData({
         name: item.name,
         description: item.description,
         category: item.category,
+        image: item.image || '',
+        color: item.color || '#00a9d6',
+        hasBackground: Boolean(item.hasBackground),
         achievements: item.achievements ? item.achievements.join('\n') : '',
         members: item.members ? item.members.map(m => `${m.name},${m.role}`).join('\n') : '',
         order: item.order || 0,
@@ -50,9 +68,12 @@ const Teams = () => {
         name: '',
         description: '',
         category: 'Junior',
+        image: '',
+        color: '#00a9d6',
+        hasBackground: false,
         achievements: '',
         members: '',
-        order: 0,
+        order: teams.length + 1,
         isActive: true,
       });
     }
@@ -92,15 +113,16 @@ const Teams = () => {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Are you sure you want to delete this team?')) return;
+  const handleDelete = async (team) => {
+    if (!team._id) return;
+    if (!window.confirm(`Are you sure you want to remove "${team.name}" from Our Teams?`)) return;
 
     try {
-      await teamsAPI.delete(id);
+      await teamsAPI.delete(team._id);
       loadTeams();
     } catch (error) {
-      console.error('Error deleting team:', error);
-      alert('Error deleting team. Please try again.');
+      console.error('Error removing team:', error);
+      alert('Error removing team. Please try again.');
     }
   };
 
@@ -125,10 +147,26 @@ const Teams = () => {
         </button>
       </div>
 
+      {apiError && (
+        <div
+          style={{
+            marginBottom: '20px',
+            padding: '12px 16px',
+            borderRadius: '8px',
+            backgroundColor: '#fff3cd',
+            color: '#856404',
+            border: '1px solid #ffeeba',
+          }}
+        >
+          {apiError}
+        </div>
+      )}
+
       <div className="admin-table-container">
         <table className="admin-table">
           <thead>
             <tr>
+              <th>Logo</th>
               <th>Name</th>
               <th>Category</th>
               <th>Members</th>
@@ -138,15 +176,22 @@ const Teams = () => {
             </tr>
           </thead>
           <tbody>
-            {teams.map((team) => (
-              <tr key={team._id}>
+            {teams.map((team, idx) => (
+              <tr key={team._id || team.id || idx}>
+                <td>
+                  {team.image ? (
+                    <img src={team.image} alt={team.name} className="gallery-preview" />
+                  ) : (
+                    <span className="no-preview">🤖</span>
+                  )}
+                </td>
                 <td>{team.name}</td>
                 <td>{team.category}</td>
                 <td>{team.members?.length || 0}</td>
-                <td>{team.order}</td>
+                <td>{team.order ?? idx + 1}</td>
                 <td>
-                  <span className={`status-badge ${team.isActive ? 'active' : 'inactive'}`}>
-                    {team.isActive ? 'Active' : 'Inactive'}
+                  <span className={`status-badge ${team.isActive !== false ? 'active' : 'inactive'}`}>
+                    {team.isActive !== false ? 'Active' : 'Inactive'}
                   </span>
                 </td>
                 <td>
@@ -156,12 +201,14 @@ const Teams = () => {
                   >
                     ✏️ Edit
                   </button>
-                  <button
-                    className="btn-delete"
-                    onClick={() => handleDelete(team._id)}
-                  >
-                    🗑️ Delete
-                  </button>
+                  {team._id && (
+                    <button
+                      className="btn-delete"
+                      onClick={() => handleDelete(team)}
+                    >
+                      🗑️ Remove
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}
@@ -210,6 +257,35 @@ const Teams = () => {
                   <option value="College">College</option>
                   <option value="Professional">Professional</option>
                 </select>
+              </div>
+              <ImageInput
+                label="Team Logo / Image"
+                value={formData.image}
+                onChange={(image) => setFormData((prev) => ({ ...prev, image }))}
+                placeholder="https://example.com/logo.png or /team.png"
+              />
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Accent Color</label>
+                  <input
+                    type="color"
+                    name="color"
+                    value={formData.color}
+                    onChange={handleChange}
+                    style={{ height: '42px', padding: '4px' }}
+                  />
+                </div>
+                <div className="form-group checkbox-group">
+                  <label>
+                    <input
+                      type="checkbox"
+                      name="hasBackground"
+                      checked={formData.hasBackground}
+                      onChange={handleChange}
+                    />
+                    Tinted Image Background
+                  </label>
+                </div>
               </div>
               <div className="form-group">
                 <label>Achievements (one per line)</label>

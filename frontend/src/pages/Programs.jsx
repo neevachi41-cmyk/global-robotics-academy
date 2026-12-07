@@ -1,13 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
+import { programsAPI } from '../services/api';
+import { DEFAULT_PROGRAMS } from '../data/defaultPrograms';
 
 const Programs = () => {
   const [visibleSections, setVisibleSections] = useState(new Set());
+  const [programs, setPrograms] = useState(DEFAULT_PROGRAMS);
 
   useEffect(() => {
-    setupScrollAnimation();
+    const cleanup = setupScrollAnimation();
+    loadPrograms();
+    return cleanup;
   }, []);
+
+  const loadPrograms = async () => {
+    try {
+      const response = await programsAPI.getAll();
+      if (Array.isArray(response.data) && response.data.length > 0) {
+        setPrograms(response.data);
+      }
+    } catch (error) {
+      console.error('Error fetching programs:', error);
+    }
+  };
 
   const setupScrollAnimation = () => {
     const observer = new IntersectionObserver(
@@ -31,75 +47,6 @@ const Programs = () => {
 
     return () => observer.disconnect();
   };
-
-  const programs = [
-    {
-      id: 1,
-      category: 'Robotics',
-      title: 'Robotics Competition Preparation',
-      description: 'Comprehensive training for school and national robotics championships, covering mechanical design, electronics, programming, and competition strategy.',
-      duration: '6-12 months',
-      ageGroup: '10-18 years',
-      skillLevel: 'Beginner to Advanced',
-      features: ['Mechanical Design', 'Electronics & Circuits', 'Programming & Logic', 'Competition Strategy', 'Team Building'],
-      icon: 'fa-solid fa-robot'
-    },
-    {
-      id: 2,
-      category: 'Drone',
-      title: 'Drone Competition Preparation',
-      description: 'Specialized program for drone racing, surveillance, and payload competitions, focusing on aerodynamics, flight control, and precision piloting.',
-      duration: '4-8 months',
-      ageGroup: '12-18 years',
-      skillLevel: 'Intermediate',
-      features: ['Aerodynamics', 'Flight Control Systems', 'Precision Piloting', 'Payload Management', 'Safety Protocols'],
-      icon: 'fa-solid fa-helicopter'
-    },
-    {
-      id: 3,
-      category: 'AI & Coding',
-      title: 'AI & Coding Competition Preparation',
-      description: 'Training for hackathons, AI challenges, and coding competitions with emphasis on algorithms, machine learning, and software development.',
-      duration: '6-10 months',
-      ageGroup: '13-18 years',
-      skillLevel: 'Intermediate to Advanced',
-      features: ['Algorithms & Data Structures', 'Machine Learning', 'Software Development', 'Problem Solving', 'Hackathon Strategy'],
-      icon: 'fa-solid fa-laptop-code'
-    },
-    {
-      id: 4,
-      category: 'Innovation',
-      title: 'Innovation Challenge Preparation',
-      description: 'Program focused on creative problem-solving, prototyping, and presentation skills for innovation and design thinking competitions.',
-      duration: '4-6 months',
-      ageGroup: '11-18 years',
-      skillLevel: 'All Levels',
-      features: ['Design Thinking', 'Prototyping', 'Creative Problem Solving', 'Presentation Skills', 'Project Management'],
-      icon: 'fa-solid fa-lightbulb'
-    },
-    {
-      id: 5,
-      category: 'Advanced Robotics',
-      title: 'Advanced Robotics & Automation',
-      description: 'Advanced program for experienced students focusing on autonomous systems, computer vision, and industrial automation concepts.',
-      duration: '8-14 months',
-      ageGroup: '14-18 years',
-      skillLevel: 'Advanced',
-      features: ['Computer Vision', 'Autonomous Systems', 'Industrial Automation', 'Advanced Sensors', 'ROS Programming'],
-      icon: 'fa-solid fa-gears'
-    },
-    {
-      id: 6,
-      category: 'Team Training',
-      title: 'Competition Team Training',
-      description: 'Complete team development program for forming and training competition-ready robotics teams with defined roles and responsibilities.',
-      duration: '12-18 months',
-      ageGroup: '12-18 years',
-      skillLevel: 'All Levels',
-      features: ['Team Formation', 'Role Definition', 'Collaborative Skills', 'Leadership Training', 'Competition Simulation'],
-      icon: 'fa-solid fa-users'
-    }
-  ];
 
   const structureSteps = [
     { number: '01', title: 'Assessment', description: 'Evaluate current skill level and recommend appropriate program pathway.', icon: 'fa-solid fa-clipboard-check' },
@@ -148,36 +95,38 @@ const Programs = () => {
           
           <div className="programs-cards-grid">
             {programs.map((program, index) => (
-              <div className={`program-card ${visibleSections.has('programs') ? 'visible' : ''}`} key={program.id} style={{ animationDelay: `${index * 100}ms` }}>
+              <div className={`program-card ${visibleSections.has('programs') ? 'visible' : ''}`} key={program._id || program.id || index} style={{ animationDelay: `${index * 100}ms` }}>
                 <div className="program-card-header">
                   <div className="program-icon" aria-hidden="true">
-                    <i className={program.icon}></i>
+                    <i className={program.icon || 'fa-solid fa-robot'}></i>
                   </div>
                   <span className="program-category">{program.category}</span>
                 </div>
-                <h3>{program.title}</h3>
+                <h3>{program.name || program.title}</h3>
                 <p className="program-description">{program.description}</p>
                 
                 <div className="program-details">
                   <div className="detail-item">
                     <span className="detail-label">Duration:</span>
-                    <span className="detail-value">{program.duration}</span>
+                    <span className="detail-value">{program.duration || 'Flexible'}</span>
                   </div>
                   <div className="detail-item">
                     <span className="detail-label">Age Group:</span>
-                    <span className="detail-value">{program.ageGroup}</span>
+                    <span className="detail-value">{program.ageGroup || 'All Ages'}</span>
                   </div>
                   <div className="detail-item">
                     <span className="detail-label">Skill Level:</span>
-                    <span className="detail-value">{program.skillLevel}</span>
+                    <span className="detail-value">{program.skillLevel || 'All Levels'}</span>
                   </div>
                 </div>
 
-                <div className="program-features">
-                  {program.features.map((feature, idx) => (
-                    <span key={idx} className="feature-tag">{feature}</span>
-                  ))}
-                </div>
+                {Array.isArray(program.features) && program.features.length > 0 && (
+                  <div className="program-features">
+                    {program.features.map((feature, idx) => (
+                      <span key={idx} className="feature-tag">{feature}</span>
+                    ))}
+                  </div>
+                )}
 
                 <Link className="program-cta" to="/contact">Enroll Now ↗</Link>
               </div>

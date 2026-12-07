@@ -47,6 +47,7 @@ export const competitionsAPI = {
 // Programs API
 export const programsAPI = {
   getAll: () => api.get('/programs'),
+  getAdminAll: () => api.get('/programs/admin'),
   getById: (id) => api.get(`/programs/${id}`),
   create: (data) => api.post('/programs', data),
   update: (id, data) => api.put(`/programs/${id}`, data),
@@ -63,9 +64,20 @@ export const pathwayAPI = {
   delete: (id) => api.delete(`/pathway/${id}`),
 };
 
+// Stats Boxes API
+export const statsAPI = {
+  getAll: () => api.get('/stats'),
+  getAdminAll: () => api.get('/stats/admin'),
+  getById: (id) => api.get(`/stats/${id}`),
+  create: (data) => api.post('/stats', data),
+  update: (id, data) => api.put(`/stats/${id}`, data),
+  delete: (id) => api.delete(`/stats/${id}`),
+};
+
 // Teams API
 export const teamsAPI = {
   getAll: () => api.get('/teams'),
+  getAdminAll: () => api.get('/teams/admin'),
   getById: (id) => api.get(`/teams/${id}`),
   create: (data) => api.post('/teams', data),
   update: (id, data) => api.put(`/teams/${id}`, data),
@@ -75,10 +87,21 @@ export const teamsAPI = {
 // Gallery API
 export const galleryAPI = {
   getAll: () => api.get('/gallery'),
+  getAdminAll: () => api.get('/gallery/admin'),
   getById: (id) => api.get(`/gallery/${id}`),
   create: (data) => api.post('/gallery', data),
   update: (id, data) => api.put(`/gallery/${id}`, data),
   delete: (id) => api.delete(`/gallery/${id}`),
+};
+
+// Slideshows API
+export const slidesAPI = {
+  getBySection: (section) => api.get('/slides', { params: section ? { section } : {} }),
+  getAdminAll: (section) => api.get('/slides/admin', { params: section ? { section } : {} }),
+  getById: (id) => api.get(`/slides/${id}`),
+  create: (data) => api.post('/slides', data),
+  update: (id, data) => api.put(`/slides/${id}`, data),
+  delete: (id) => api.delete(`/slides/${id}`),
 };
 
 // Contact API

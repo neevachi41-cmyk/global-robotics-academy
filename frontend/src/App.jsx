@@ -32,6 +32,8 @@ import AdminDashboard from './pages/admin/Dashboard.jsx';
 import AdminCompetitions from './pages/admin/Competitions.jsx';
 import AdminPrograms from './pages/admin/Programs.jsx';
 import AdminPathway from './pages/admin/Pathway.jsx';
+import AdminStats from './pages/admin/Stats.jsx';
+import AdminSlideshows from './pages/admin/Slideshows.jsx';
 import AdminTeams from './pages/admin/Teams.jsx';
 import AdminGallery from './pages/admin/Gallery.jsx';
 import AdminContact from './pages/admin/Contact.jsx';
@@ -113,6 +115,14 @@ const pageMetadata = {
   '/admin/pathway': {
     title: 'Pathway Boxes — Global Robotics Academy Admin',
     description: 'Manage and edit the pathway milestone boxes shown on the Home and About pages.'
+  },
+  '/admin/stats': {
+    title: 'Impact Stats — Global Robotics Academy Admin',
+    description: 'Manage and edit the impact statistics boxes shown on the website.'
+  },
+  '/admin/slideshows': {
+    title: 'Slideshow Boxes — Global Robotics Academy Admin',
+    description: 'Manage Hero and Momentum slideshow images and captions.'
   },
   '/admin/login': {
     title: 'Admin Login — Global Robotics Academy',
@@ -212,6 +222,20 @@ function App() {
               <ProtectedRoute>
                 <AdminLayout>
                   <AdminPathway />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/stats" element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminStats />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/slideshows" element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminSlideshows />
                 </AdminLayout>
               </ProtectedRoute>
             } />

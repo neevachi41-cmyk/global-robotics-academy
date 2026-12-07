@@ -1,11 +1,41 @@
 const express = require('express');
 const router = express.Router();
 const Gallery = require('../models/Gallery');
+const DEFAULT_GALLERY = require('../data/defaultGallery');
 
-// Get all gallery items
+let seedPromise = null;
+
+/**
+ * Seed default gallery items once when the collection is empty.
+ */
+async function ensureDefaultGallery() {
+  const count = await Gallery.countDocuments();
+  if (count > 0) return;
+
+  if (!seedPromise) {
+    seedPromise = Gallery.insertMany(DEFAULT_GALLERY).finally(() => {
+      seedPromise = null;
+    });
+  }
+  await seedPromise;
+}
+
+// Get active gallery items
 router.get('/', async (req, res) => {
   try {
-    const gallery = await Gallery.find({ isActive: true }).sort({ order: 1 });
+    await ensureDefaultGallery();
+    const gallery = await Gallery.find({ isActive: true }).sort({ order: 1, createdAt: 1 });
+    res.json(gallery);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching gallery items', error: error.message });
+  }
+});
+
+// Get all gallery items including inactive (admin)
+router.get('/admin', async (req, res) => {
+  try {
+    await ensureDefaultGallery();
+    const gallery = await Gallery.find().sort({ order: 1, createdAt: 1 });
     res.json(gallery);
   } catch (error) {
     res.status(500).json({ message: 'Error fetching gallery items', error: error.message });

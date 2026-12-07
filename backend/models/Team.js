@@ -25,6 +25,18 @@ const teamSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Competition'
   }],
+  image: {
+    type: String,
+    default: ''
+  },
+  color: {
+    type: String,
+    default: '#00a9d6'
+  },
+  hasBackground: {
+    type: Boolean,
+    default: false
+  },
   order: {
     type: Number,
     default: 0

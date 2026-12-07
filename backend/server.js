@@ -7,8 +7,8 @@ const app = express();
 
 // Middleware
 app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/robotics-academy', {
@@ -22,6 +22,8 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/robotics-
 app.use('/api/competitions', require('./routes/competitions'));
 app.use('/api/programs', require('./routes/programs'));
 app.use('/api/pathway', require('./routes/pathway'));
+app.use('/api/stats', require('./routes/stats'));
+app.use('/api/slides', require('./routes/slides'));
 app.use('/api/teams', require('./routes/teams'));
 app.use('/api/gallery', require('./routes/gallery'));
 app.use('/api/contact', require('./routes/contact'));

@@ -8,6 +8,8 @@ const Dashboard = () => {
     competitions: 0,
     programs: 0,
     pathway: 0,
+    stats: 0,
+    slides: 0,
     teams: 0,
     gallery: 0,
     contact: 0,
@@ -33,6 +35,8 @@ const Dashboard = () => {
     { title: 'Competitions', value: stats.competitions, icon: '🏆', color: '#e94560' },
     { title: 'Programs', value: stats.programs, icon: '📚', color: '#0f3460' },
     { title: 'Pathway Boxes', value: stats.pathway, icon: '🧭', color: '#0096b9' },
+    { title: 'Impact Stats', value: stats.stats, icon: '📈', color: '#0284c7' },
+    { title: 'Slide Images', value: stats.slides, icon: '🎞️', color: '#0ea5e9' },
     { title: 'Teams', value: stats.teams, icon: '👥', color: '#16c79a' },
     { title: 'Gallery Items', value: stats.gallery, icon: '🖼️', color: '#f39c12' },
     { title: 'Contact Messages', value: stats.contact, icon: '📧', color: '#9b59b6' },
@@ -73,6 +77,12 @@ const Dashboard = () => {
           </Link>
           <Link to="/admin/pathway" className="action-btn">
             <span>🧭</span> Edit Pathway Boxes
+          </Link>
+          <Link to="/admin/stats" className="action-btn">
+            <span>📈</span> Edit Impact Stats
+          </Link>
+          <Link to="/admin/slideshows" className="action-btn">
+            <span>🎞️</span> Edit Slideshow Images
           </Link>
           <Link to="/admin/teams" className="action-btn">
             <span>➕</span> Add Team

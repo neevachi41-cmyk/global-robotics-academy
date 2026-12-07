@@ -1,11 +1,41 @@
 const express = require('express');
 const router = express.Router();
 const Program = require('../models/Program');
+const DEFAULT_PROGRAMS = require('../data/defaultPrograms');
 
-// Get all programs
+let seedPromise = null;
+
+/**
+ * Seed default programs once when the collection is empty.
+ */
+async function ensureDefaultPrograms() {
+  const count = await Program.countDocuments();
+  if (count > 0) return;
+
+  if (!seedPromise) {
+    seedPromise = Program.insertMany(DEFAULT_PROGRAMS).finally(() => {
+      seedPromise = null;
+    });
+  }
+  await seedPromise;
+}
+
+// Get all active programs
 router.get('/', async (req, res) => {
   try {
-    const programs = await Program.find({ isActive: true }).sort({ order: 1 });
+    await ensureDefaultPrograms();
+    const programs = await Program.find({ isActive: true }).sort({ order: 1, createdAt: 1 });
+    res.json(programs);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching programs', error: error.message });
+  }
+});
+
+// Get all programs including inactive (admin)
+router.get('/admin', async (req, res) => {
+  try {
+    await ensureDefaultPrograms();
+    const programs = await Program.find().sort({ order: 1, createdAt: 1 });
     res.json(programs);
   } catch (error) {
     res.status(500).json({ message: 'Error fetching programs', error: error.message });
