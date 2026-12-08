@@ -5932,15 +5932,10 @@ h1, h2, h3, h4, h5, h6 {
 
 /* 5. Competitions Cards with Title, Logo, 1-Liner & 2 Buttons (Page 5) */
 .competitions-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.55fr);
-  gap: clamp(24px, 4vw, 48px);
-  align-items: center;
-}
-
-.competitions-all .competitions-layout {
-  grid-template-columns: 1fr;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.5vw, 36px);
+  align-items: stretch;
 }
 
 .competitions-header {
@@ -5961,16 +5956,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .comp-cards-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: 1fr;
-  gap: clamp(12px, 1.5vw, 20px);
+  gap: clamp(16px, 2vw, 26px);
   width: 100%;
   margin: 0;
   align-items: stretch;
-}
-
-.competitions-all .comp-cards-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
 }
 
 .comp-feature-card {
@@ -5978,9 +5969,9 @@ h1, h2, h3, h4, h5, h6 {
   flex-direction: column;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: clamp(10px, 1.2vw, 14px);
-  padding: clamp(12px, 1.4vw, 18px) !important;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  border-radius: clamp(12px, 1.4vw, 16px);
+  padding: clamp(18px, 2vw, 26px) !important;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
   height: 100%;
   min-width: 0;
   width: 100%;
@@ -5994,20 +5985,20 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .comp-logo-box {
-  height: clamp(64px, 10vh, 94px);
+  height: clamp(110px, 16vh, 160px);
   width: 100%;
   background: #f8fafc;
-  border-radius: 8px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(6px, 0.9vw, 10px);
-  margin-bottom: clamp(8px, 1.2vh, 14px);
+  padding: clamp(12px, 1.4vw, 18px);
+  margin-bottom: clamp(14px, 2vh, 20px);
   flex-shrink: 0;
 }
 
 .comp-logo-box img {
-  max-height: clamp(48px, 7.8vh, 74px);
+  max-height: clamp(84px, 12.5vh, 130px);
   max-width: 100%;
   width: auto;
   object-fit: contain;
@@ -6023,24 +6014,24 @@ h1, h2, h3, h4, h5, h6 {
 
 .comp-card-content h4 {
   color: var(--ink);
-  font-size: clamp(14px, 1.15vw, 17px) !important;
+  font-size: clamp(17px, 1.35vw, 21px) !important;
   line-height: 1.25 !important;
-  margin: 0 0 6px 0 !important;
+  margin: 0 0 10px 0 !important;
   text-transform: uppercase;
 }
 
 .comp-one-liner {
   color: #5a6067;
-  font-size: clamp(12.5px, 0.95vw, 14px) !important;
-  line-height: 1.45 !important;
-  margin: 0 0 clamp(10px, 1.4vh, 14px) 0 !important;
+  font-size: clamp(14px, 1.05vw, 16px) !important;
+  line-height: 1.55 !important;
+  margin: 0 0 clamp(16px, 2vh, 22px) 0 !important;
 }
 
 .comp-card-actions {
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(5px, 0.7vh, 7px);
+  gap: clamp(8px, 1vh, 10px);
 }
 
 .comp-btn-website,
@@ -6048,9 +6039,10 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   text-align: center;
   justify-content: center;
-  padding: clamp(6px, 0.8vh, 9px) clamp(8px, 1vw, 12px) !important;
-  font-size: clamp(10.5px, 0.85vw, 12px) !important;
-  border-radius: 7px;
+  padding: clamp(9px, 1vh, 11px) clamp(8px, 0.85vw, 12px) !important;
+  font-size: clamp(10.5px, 0.78vw, 12px) !important;
+  white-space: nowrap;
+  border-radius: 8px;
   font-weight: 700;
 }
 
