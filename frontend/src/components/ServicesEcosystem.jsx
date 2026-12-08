@@ -7,6 +7,7 @@ const SERVICES = [
     title: 'Society Residential Program',
     to: '/society-program',
     positionClass: 'service-pos-top',
+    delayMs: 1120,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <circle cx="48" cy="11" r="4" fill="#f59e0b" />
@@ -25,7 +26,6 @@ const SERVICES = [
         <rect x="52" y="27" width="3" height="3" fill="#38bdf8" />
         <rect x="47" y="33" width="3" height="3" fill="#38bdf8" />
         <rect x="52" y="33" width="3" height="3" fill="#fbbf24" />
-        {/* Small robot in foreground */}
         <rect x="27" y="38" width="14" height="12" rx="3" fill="#e86c2c" />
         <circle cx="31" cy="43" r="1.8" fill="#ffffff" />
         <circle cx="37" cy="43" r="1.8" fill="#ffffff" />
@@ -39,6 +39,7 @@ const SERVICES = [
     title: 'Competition-Specific Training',
     to: '/competitions',
     positionClass: 'service-pos-mid-left',
+    delayMs: 1680,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <path d="M12 18h14v7c0 4.5-3.1 8-7 8s-7-3.5-7-8v-7z" fill="#f59e0b" />
@@ -60,6 +61,7 @@ const SERVICES = [
     title: 'Online Robotics Workshops',
     to: '/online-workshops',
     positionClass: 'service-pos-mid-right',
+    delayMs: 1820,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <rect x="10" y="16" width="44" height="29" rx="3" fill="#0f2942" />
@@ -80,6 +82,7 @@ const SERVICES = [
     title: '1:1 Robotics Classes',
     to: '/guidance',
     positionClass: 'service-pos-bot-left',
+    delayMs: 2380,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <rect x="21" y="12" width="22" height="12" rx="4" fill="#ffffff" stroke="#0f2942" strokeWidth="2.5" />
@@ -100,6 +103,7 @@ const SERVICES = [
     title: 'Competition Management on Campus',
     to: '/schools-colleges',
     positionClass: 'service-pos-bot-right',
+    delayMs: 2540,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <rect x="22" y="11" width="20" height="8" rx="1.5" fill="#0f2942" />
@@ -117,6 +121,64 @@ const SERVICES = [
         <line x1="54" y1="15" x2="54" y2="26" stroke="#0f2942" strokeWidth="2" />
       </svg>
     ),
+  },
+];
+
+const BRANCHES = [
+  {
+    id: 'top',
+    path: 'M 550 205 L 550 152',
+    endX: 550,
+    endY: 146,
+    lineClass: 'line-top',
+    dotClass: 'dot-top',
+    botBegin: '0.72s',
+    pulseBegin: '3.0s',
+    accent: '#0096B9',
+  },
+  {
+    id: 'mid-left',
+    path: 'M 428 310 L 340 310 L 340 212 L 292 212',
+    endX: 286,
+    endY: 212,
+    lineClass: 'line-mid-left',
+    dotClass: 'dot-mid-left',
+    botBegin: '1.22s',
+    pulseBegin: '3.4s',
+    accent: '#e86c2c',
+  },
+  {
+    id: 'mid-right',
+    path: 'M 672 310 L 760 310 L 760 212 L 808 212',
+    endX: 814,
+    endY: 212,
+    lineClass: 'line-mid-right',
+    dotClass: 'dot-mid-right',
+    botBegin: '1.36s',
+    pulseBegin: '3.6s',
+    accent: '#e86c2c',
+  },
+  {
+    id: 'bot-left',
+    path: 'M 452 378 L 395 378 L 395 418',
+    endX: 395,
+    endY: 424,
+    lineClass: 'line-bot-left',
+    dotClass: 'dot-bot-left',
+    botBegin: '1.92s',
+    pulseBegin: '3.8s',
+    accent: '#0096B9',
+  },
+  {
+    id: 'bot-right',
+    path: 'M 648 378 L 705 378 L 705 418',
+    endX: 705,
+    endY: 424,
+    lineClass: 'line-bot-right',
+    dotClass: 'dot-bot-right',
+    botBegin: '2.08s',
+    pulseBegin: '4.0s',
+    accent: '#0096B9',
   },
 ];
 
@@ -144,6 +206,10 @@ const ServicesEcosystem = () => {
 
   return (
     <section className="services-ecosystem-section" id="services">
+      {/* Subtle corner blobs matching reference motion video */}
+      <div className="services-blob services-blob-tl" aria-hidden="true" />
+      <div className="services-blob services-blob-br" aria-hidden="true" />
+
       <div className="wrap">
         <div className="services-header">
           <span className="services-eyebrow">OUR SERVICES</span>
@@ -151,39 +217,85 @@ const ServicesEcosystem = () => {
           <p className="lede">One ecosystem. Every way to learn, build &amp; compete.</p>
         </div>
 
-        {/* Desktop Hub-and-Spoke Ecosystem Graphic (PDF Page 3) */}
+        {/* Desktop Hub-and-Spoke Ecosystem Graphic */}
         <div ref={stageRef} className={`services-hub-stage ${isEntered ? 'is-entered' : ''}`}>
-          {/* Circuit / Spoke Connector Lines */}
-          <svg
-            className="services-connectors-svg"
-            viewBox="0 0 1100 620"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {/* Top Center */}
-            <line className="services-connector-line" x1="550" y1="205" x2="550" y2="152" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle className="services-connector-dot" cx="550" cy="146" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+          {/* Circuit / Spoke Connector Lines + Mini-Bot Runners + Live Signal Pulses */}
+          {isEntered && (
+            <svg
+              className="services-connectors-svg"
+              viewBox="0 0 1100 620"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {BRANCHES.map((branch) => (
+                <g key={branch.id}>
+                  <path
+                    className={`services-connector-line ${branch.lineClass}`}
+                    d={branch.path}
+                    fill="none"
+                    stroke="#93c5fd"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle
+                    className={`services-connector-dot ${branch.dotClass}`}
+                    cx={branch.endX}
+                    cy={branch.endY}
+                    r="5.5"
+                    fill="#ffffff"
+                    stroke={branch.accent}
+                    strokeWidth="2.5"
+                  />
 
-            {/* Mid Left */}
-            <polyline className="services-connector-line" points="428,310 340,310 340,212 292,212" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle className="services-connector-dot" cx="286" cy="212" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+                  {/* Mini-bot riding along the circuit line on entry */}
+                  <g opacity="0">
+                    <animateMotion
+                      path={branch.path}
+                      dur="0.52s"
+                      begin={branch.botBegin}
+                      fill="freeze"
+                    />
+                    <animate
+                      attributeName="opacity"
+                      values="0;1;1;0"
+                      keyTimes="0;0.15;0.85;1"
+                      dur="0.54s"
+                      begin={branch.botBegin}
+                      fill="freeze"
+                    />
+                    <rect x="-12" y="-10" width="24" height="20" rx="5" fill="#0f2942" stroke="#38bdf8" strokeWidth="1.5" />
+                    <circle cx="-4" cy="-1" r="2.2" fill="#38bdf8" />
+                    <circle cx="4" cy="-1" r="2.2" fill="#fbbf24" />
+                    <rect x="-6" y="4" width="12" height="2.5" rx="1" fill="#e86c2c" />
+                  </g>
 
-            {/* Mid Right */}
-            <polyline className="services-connector-line" points="672,310 760,310 760,212 808,212" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle className="services-connector-dot" cx="814" cy="212" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+                  {/* Continuous ambient signal pulse along circuit after reveal */}
+                  <circle r="4" fill={branch.accent} opacity="0">
+                    <animateMotion
+                      path={branch.path}
+                      dur="2.2s"
+                      begin={branch.pulseBegin}
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="opacity"
+                      values="0;0.9;0.9;0"
+                      keyTimes="0;0.15;0.8;1"
+                      dur="2.2s"
+                      begin={branch.pulseBegin}
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                </g>
+              ))}
+            </svg>
+          )}
 
-            {/* Bottom Left */}
-            <polyline className="services-connector-line" points="452,378 395,378 395,418" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle className="services-connector-dot" cx="395" cy="424" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
-
-            {/* Bottom Right */}
-            <polyline className="services-connector-line" points="648,378 705,378 705,418" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle className="services-connector-dot" cx="705" cy="424" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
-          </svg>
-
-          {/* Center Brand Hub */}
+          {/* Center Brand Hub with Dashed Rotating Outer Ring */}
           <div className="services-center-hub">
             <div className="services-hub-ring">
+              <div className="services-hub-dashed-ring" aria-hidden="true" />
               <div className="services-hub-circle">
                 <img src="/logo.png" alt="Global Robotics Academy" />
               </div>
@@ -191,12 +303,12 @@ const ServicesEcosystem = () => {
           </div>
 
           {/* 5 Clickable Service Cards */}
-          {SERVICES.map((service, idx) => (
+          {SERVICES.map((service) => (
             <Link
               key={service.id}
               to={service.to}
               className={`service-hub-card ${service.positionClass}`}
-              style={{ '--service-delay': `${1320 + idx * 120}ms` }}
+              style={{ '--service-delay': `${service.delayMs}ms` }}
             >
               <div className="service-hub-icon">{service.icon}</div>
               <h4>{service.title}</h4>

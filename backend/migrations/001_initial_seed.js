@@ -222,8 +222,8 @@ async function up() {
     console.log('Inserted gallery items');
 
     await SeedMeta.updateOne(
-      { key: 'gallery_v3_30_boxes' },
-      { $set: { key: 'gallery_v3_30_boxes', initializedAt: new Date() } },
+      { key: 'gallery_v4_real_photos' },
+      { $set: { key: 'gallery_v4_real_photos', initializedAt: new Date() } },
       { upsert: true }
     );
 

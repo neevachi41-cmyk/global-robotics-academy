@@ -5256,7 +5256,7 @@ h1, h2, h3, h4, h5, h6 {
   min-height: clamp(540px, 84vh, 780px);
   display: flex;
   align-items: center;
-  background: #0b1117;
+  background: #090c10;
   padding: clamp(96px, 12vh, 136px) 0 clamp(64px, 8vh, 96px);
   border-bottom: 1px solid #1e293b;
 }
@@ -5266,13 +5266,17 @@ h1, h2, h3, h4, h5, h6 {
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  background: #090c10;
 }
 
 .hero-bg-video,
 .hero-bg-fallback {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 28%;
+  width: 72%;
   height: 100%;
   object-fit: cover;
 }
@@ -5293,10 +5297,13 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    95deg,
-    rgba(8, 13, 20, 0.92) 0%,
-    rgba(8, 13, 20, 0.76) 52%,
-    rgba(8, 13, 20, 0.54) 100%
+    90deg,
+    #090c10 0%,
+    #090c10 30%,
+    rgba(9, 12, 16, 0.88) 44%,
+    rgba(9, 12, 16, 0.42) 62%,
+    rgba(9, 12, 16, 0.14) 82%,
+    rgba(9, 12, 16, 0.1) 100%
   );
 }
 
@@ -5497,12 +5504,39 @@ h1, h2, h3, h4, h5, h6 {
 
 /* 3. Our Services Hub-and-Spoke Ecosystem (Page 3) */
 .services-ecosystem-section {
+  position: relative;
+  overflow: hidden;
   background: #ffffff;
   padding: clamp(56px, 7vh, 88px) 0;
   border-bottom: 1px solid var(--line);
 }
 
+.services-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.services-blob-tl {
+  width: 260px;
+  height: 260px;
+  top: -80px;
+  left: -80px;
+  background: rgba(224, 242, 254, 0.75);
+}
+
+.services-blob-br {
+  width: 220px;
+  height: 220px;
+  bottom: -70px;
+  right: -60px;
+  background: rgba(254, 235, 220, 0.75);
+}
+
 .services-header {
+  position: relative;
+  z-index: 2;
   text-align: left;
   max-width: 720px;
   margin: 0 0 clamp(32px, 4vh, 48px) 0;
@@ -5520,6 +5554,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .services-hub-stage {
   position: relative;
+  z-index: 2;
   max-width: 1100px;
   height: 620px;
   margin: 0 auto;
@@ -5537,7 +5572,7 @@ h1, h2, h3, h4, h5, h6 {
 @keyframes servicesHubZoomSettle {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.32);
+    transform: translate(-50%, -50%) scale(0.28);
   }
   55% {
     opacity: 1;
@@ -5579,40 +5614,105 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+@keyframes servicesDashedSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes servicesDrawLine {
+  0% { stroke-dashoffset: 320; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes servicesFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 .services-center-hub {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%) scale(0.32);
+  transform: translate(-50%, -50%) scale(0.28);
   opacity: 0;
   z-index: 3;
 }
 
 .services-hub-stage.is-entered .services-center-hub {
-  animation: servicesHubZoomSettle 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: servicesHubZoomSettle 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.services-hub-ring {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 242, 254, 0.95) 0%, rgba(224, 242, 254, 0.35) 68%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .services-hub-stage.is-entered .services-hub-ring {
-  animation: servicesRingPulse 3.6s ease-in-out 2s infinite;
+  animation: servicesRingPulse 3.6s ease-in-out 2.9s infinite;
+}
+
+.services-hub-dashed-ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 150, 185, 0.35);
+  animation: servicesDashedSpin 28s linear infinite;
+  pointer-events: none;
 }
 
 .services-connector-line {
-  stroke-dasharray: 260;
-  stroke-dashoffset: 260;
-  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.82s;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
 }
 
-.services-hub-stage.is-entered .services-connector-line {
-  stroke-dashoffset: 0;
+.services-connector-line.line-top {
+  animation: servicesDrawLine 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+}
+
+.services-connector-line.line-mid-left {
+  animation: servicesDrawLine 0.52s cubic-bezier(0.22, 1, 0.36, 1) 1.22s forwards;
+}
+
+.services-connector-line.line-mid-right {
+  animation: servicesDrawLine 0.52s cubic-bezier(0.22, 1, 0.36, 1) 1.36s forwards;
+}
+
+.services-connector-line.line-bot-left {
+  animation: servicesDrawLine 0.48s cubic-bezier(0.22, 1, 0.36, 1) 1.92s forwards;
+}
+
+.services-connector-line.line-bot-right {
+  animation: servicesDrawLine 0.48s cubic-bezier(0.22, 1, 0.36, 1) 2.08s forwards;
 }
 
 .services-connector-dot {
   opacity: 0;
-  transition: opacity 0.28s ease 1.2s;
 }
 
-.services-hub-stage.is-entered .services-connector-dot {
-  opacity: 1;
+.services-connector-dot.dot-top {
+  animation: servicesFadeIn 0.25s ease 1.08s forwards;
+}
+
+.services-connector-dot.dot-mid-left {
+  animation: servicesFadeIn 0.25s ease 1.62s forwards;
+}
+
+.services-connector-dot.dot-mid-right {
+  animation: servicesFadeIn 0.25s ease 1.76s forwards;
+}
+
+.services-connector-dot.dot-bot-left {
+  animation: servicesFadeIn 0.25s ease 2.32s forwards;
+}
+
+.services-connector-dot.dot-bot-right {
+  animation: servicesFadeIn 0.25s ease 2.48s forwards;
 }
 
 .services-hub-ring {
@@ -5806,6 +5906,28 @@ h1, h2, h3, h4, h5, h6 {
 
 .gallery-standalone-page .gallery {
   padding-top: clamp(92px, 11vh, 128px);
+}
+
+.gallery-categories-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5vh, 52px);
+}
+
+.gallery-category-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--mint-line);
+  padding-bottom: 10px;
+}
+
+.gallery-category-header h3 {
+  color: #12181c;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 /* 5. Competitions Cards with Title, Logo, 1-Liner & 2 Buttons (Page 5) */
@@ -6077,13 +6199,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .guidance-form-card {
-  max-width: 780px;
+  width: 100%;
+  max-width: 100%;
   margin: 0;
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: clamp(24px, 4vw, 40px);
+  padding: clamp(24px, 3.5vw, 40px);
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
 }
 
 .guidance-form-card h3 {
@@ -6094,11 +6218,11 @@ h1, h2, h3, h4, h5, h6 {
 .guidance-form-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(16px, 2vw, 24px);
 }
 
 .guidance-form .form-group {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .guidance-form label {
@@ -6113,11 +6237,12 @@ h1, h2, h3, h4, h5, h6 {
 .guidance-form select,
 .guidance-form textarea {
   width: 100%;
-  padding: 10px 14px;
+  padding: 12px 14px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 15px;
   background: #ffffff;
+  box-sizing: border-box;
 }
 
 .guidance-success {
@@ -6502,6 +6627,21 @@ h1, h2, h3, h4, h5, h6 {
   .schools-band-grid,
   .about-mv-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero-bg-video,
+  .hero-bg-fallback {
+    left: 0;
+    width: 100%;
+  }
+
+  .hero-bg-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 12, 16, 0.82) 0%,
+      rgba(9, 12, 16, 0.68) 60%,
+      rgba(9, 12, 16, 0.78) 100%
+    );
   }
 
   .competitions-all .comp-cards-grid {

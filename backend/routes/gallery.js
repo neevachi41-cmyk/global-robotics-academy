@@ -6,11 +6,11 @@ const DEFAULT_GALLERY = require('../data/defaultGallery');
 
 let seedPromise = null;
 
-const SEED_KEY = 'gallery_v3_30_boxes';
+const SEED_KEY = 'gallery_v4_real_photos';
 
 /**
  * Seed the 30 default Impact/Gallery boxes once (6 boxes per category across 5 categories)
- * while preserving any existing custom images or future admin edits/deletions.
+ * and upgrade previous default placeholder images to the new real gallery photos.
  */
 async function ensureDefaultGallery() {
   const existingMeta = await SeedMeta.findOne({ key: SEED_KEY });
@@ -21,7 +21,7 @@ async function ensureDefaultGallery() {
       const existingItems = await Gallery.find().sort({ order: 1, createdAt: 1 });
       if (existingItems.length === 0) {
         await Gallery.insertMany(DEFAULT_GALLERY);
-      } else if (existingItems.length <= 6) {
+      } else {
         const byTitle = new Map(
           existingItems.map((item) => [String(item.title || '').trim().toUpperCase(), item])
         );
@@ -30,11 +30,21 @@ async function ensureDefaultGallery() {
         for (const def of DEFAULT_GALLERY) {
           const match = byTitle.get(def.title.toUpperCase());
           if (match) {
+            const hasCustomUpload =
+              match.imageUrl && match.imageUrl.startsWith('data:image/');
             await Gallery.updateOne(
               { _id: match._id },
-              { $set: { category: def.category, order: def.order, updatedAt: Date.now() } }
+              {
+                $set: {
+                  category: def.category,
+                  order: def.order,
+                  description: def.description,
+                  imageUrl: hasCustomUpload ? match.imageUrl : def.imageUrl,
+                  updatedAt: Date.now(),
+                },
+              }
             );
-          } else {
+          } else if (existingItems.length <= 30) {
             toInsert.push(def);
           }
         }

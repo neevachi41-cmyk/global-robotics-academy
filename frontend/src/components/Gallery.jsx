@@ -3,6 +3,14 @@ import { useNavigate } from 'react-router-dom';
 import { galleryAPI } from '../services/api';
 import { DEFAULT_GALLERY_ITEMS } from '../data/defaultGallery';
 
+const CATEGORY_ORDER = [
+  'Team Activities',
+  'Robot Testing',
+  'Achievements',
+  'Event Management',
+  'Online Workshop',
+];
+
 const Gallery = ({ showAll = true }) => {
   const navigate = useNavigate();
   const [galleryItems, setGalleryItems] = useState(DEFAULT_GALLERY_ITEMS);
@@ -60,6 +68,110 @@ const Gallery = ({ showAll = true }) => {
     }
   };
 
+  const renderCard = (item, globalIndex) => (
+    <div
+      className={`gallery-card ${visibleCards.has(globalIndex) ? 'visible' : ''}`}
+      key={item._id || `${item.title}-${globalIndex}`}
+      data-index={globalIndex}
+    >
+      <div
+        className="gallery-thumb"
+        style={{
+          height: 'clamp(180px, 24vh, 220px)',
+          background: 'linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%)',
+          position: 'relative',
+          borderRadius: '12px 12px 0 0',
+          overflow: 'hidden',
+          flexShrink: 0,
+        }}
+      >
+        {item.imageUrl && (
+          <img
+            src={item.imageUrl}
+            alt={item.title}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              display: 'block',
+            }}
+          />
+        )}
+        <span
+          className="tag"
+          style={{
+            position: 'absolute',
+            top: '12px',
+            left: '12px',
+            background: 'rgba(0, 150, 185, 0.9)',
+            color: '#fff',
+            padding: '4px 12px',
+            borderRadius: '20px',
+            fontSize: '12px',
+            fontWeight: '600',
+            letterSpacing: '0.05em',
+            zIndex: 2,
+          }}
+        >
+          GRA / {String(globalIndex + 1).padStart(2, '0')}
+        </span>
+      </div>
+      <div className="gallery-body">
+        <h4
+          style={{
+            color: '#12181c',
+            fontWeight: '800',
+            lineHeight: '1.25',
+            marginBottom: '8px',
+          }}
+        >
+          {item.title}
+        </h4>
+        <p
+          style={{
+            color: '#5a6067',
+            lineHeight: '1.6',
+          }}
+        >
+          {item.description}
+        </p>
+        <span className="cat">{item.category}</span>
+      </div>
+    </div>
+  );
+
+  // Build ordered category groups when showing full gallery / Our Impact page
+  const groupedSections = (() => {
+    if (!showAll) return [];
+    let runningIndex = 0;
+    const sections = [];
+
+    CATEGORY_ORDER.forEach((category) => {
+      const items = galleryItems.filter(
+        (item) => String(item.category || '').toLowerCase() === category.toLowerCase()
+      );
+      if (items.length > 0) {
+        sections.push({
+          category,
+          items: items.map((item) => ({ item, globalIndex: runningIndex++ })),
+        });
+      }
+    });
+
+    const knownSet = new Set(CATEGORY_ORDER.map((c) => c.toLowerCase()));
+    const remaining = galleryItems.filter(
+      (item) => !knownSet.has(String(item.category || '').toLowerCase())
+    );
+    if (remaining.length > 0) {
+      sections.push({
+        category: 'More Highlights',
+        items: remaining.map((item) => ({ item, globalIndex: runningIndex++ })),
+      });
+    }
+
+    return sections;
+  })();
+
   return (
     <section className="gallery" id="gallery">
       <div className="wrap">
@@ -81,78 +193,29 @@ const Gallery = ({ showAll = true }) => {
           </div>
         </div>
 
-        <div className="gallery-grid">
-          {displayedItems.map((item, index) => (
-            <div className={`gallery-card ${visibleCards.has(index) ? 'visible' : ''}`} key={item._id || index} data-index={index}>
-              <div
-                className="gallery-thumb"
-                style={{
-                  height: 'clamp(180px, 24vh, 220px)',
-                  background: 'linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%)',
-                  position: 'relative',
-                  borderRadius: '12px 12px 0 0',
-                  overflow: 'hidden',
-                  flexShrink: 0,
-                }}
-              >
-                {item.imageUrl && (
-                  <img
-                    src={item.imageUrl}
-                    alt={item.title}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      display: 'block',
-                    }}
-                  />
-                )}
-                <span
-                  className="tag"
-                  style={{
-                    position: 'absolute',
-                    top: '12px',
-                    left: '12px',
-                    background: 'rgba(0, 150, 185, 0.9)',
-                    color: '#fff',
-                    padding: '4px 12px',
-                    borderRadius: '20px',
-                    fontSize: '12px',
-                    fontWeight: '600',
-                    letterSpacing: '0.05em',
-                    zIndex: 2,
-                  }}
-                >
-                  GRA / {String(index + 1).padStart(2, '0')}
-                </span>
+        {showAll ? (
+          <div className="gallery-categories-stack">
+            {groupedSections.map((section) => (
+              <div className="gallery-category-group" key={section.category}>
+                <div className="gallery-category-header">
+                  <h3>{section.category}</h3>
+                </div>
+                <div className="gallery-grid">
+                  {section.items.map(({ item, globalIndex }) =>
+                    renderCard(item, globalIndex)
+                  )}
+                </div>
               </div>
-              <div className="gallery-body">
-                <h4
-                  style={{
-                    color: '#12181c',
-                    fontWeight: '800',
-                    lineHeight: '1.25',
-                    marginBottom: '8px',
-                  }}
-                >
-                  {item.title}
-                </h4>
-                <p
-                  style={{
-                    color: '#5a6067',
-                    lineHeight: '1.6',
-                  }}
-                >
-                  {item.description}
-                </p>
-                <span className="cat">{item.category}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="gallery-grid">
+            {displayedItems.map((item, index) => renderCard(item, index))}
+          </div>
+        )}
 
         {!showAll && galleryItems.length > 3 && (
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '8px' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '8px' }}>
             <button className="see-more-btn" onClick={() => navigate('/impact')}>
               See More
             </button>
