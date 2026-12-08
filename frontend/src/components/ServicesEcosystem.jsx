@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const SERVICES = [
@@ -121,6 +121,27 @@ const SERVICES = [
 ];
 
 const ServicesEcosystem = () => {
+  const stageRef = useRef(null);
+  const [isEntered, setIsEntered] = useState(false);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="services-ecosystem-section" id="services">
       <div className="wrap">
@@ -131,7 +152,7 @@ const ServicesEcosystem = () => {
         </div>
 
         {/* Desktop Hub-and-Spoke Ecosystem Graphic (PDF Page 3) */}
-        <div className="services-hub-stage">
+        <div ref={stageRef} className={`services-hub-stage ${isEntered ? 'is-entered' : ''}`}>
           {/* Circuit / Spoke Connector Lines */}
           <svg
             className="services-connectors-svg"
@@ -140,24 +161,24 @@ const ServicesEcosystem = () => {
             aria-hidden="true"
           >
             {/* Top Center */}
-            <line x1="550" y1="205" x2="550" y2="152" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle cx="550" cy="146" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+            <line className="services-connector-line" x1="550" y1="205" x2="550" y2="152" stroke="#93c5fd" strokeWidth="2.5" />
+            <circle className="services-connector-dot" cx="550" cy="146" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
 
             {/* Mid Left */}
-            <polyline points="428,310 340,310 340,262 292,262" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle cx="286" cy="262" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+            <polyline className="services-connector-line" points="428,310 340,310 340,262 292,262" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
+            <circle className="services-connector-dot" cx="286" cy="262" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
 
             {/* Mid Right */}
-            <polyline points="672,310 760,310 760,262 808,262" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle cx="814" cy="262" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+            <polyline className="services-connector-line" points="672,310 760,310 760,262 808,262" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
+            <circle className="services-connector-dot" cx="814" cy="262" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
 
             {/* Bottom Left */}
-            <polyline points="452,378 395,378 395,436" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle cx="395" cy="442" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+            <polyline className="services-connector-line" points="452,378 395,378 395,436" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
+            <circle className="services-connector-dot" cx="395" cy="442" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
 
             {/* Bottom Right */}
-            <polyline points="648,378 705,378 705,436" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle cx="705" cy="442" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+            <polyline className="services-connector-line" points="648,378 705,378 705,436" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
+            <circle className="services-connector-dot" cx="705" cy="442" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
           </svg>
 
           {/* Center Brand Hub */}
@@ -170,11 +191,12 @@ const ServicesEcosystem = () => {
           </div>
 
           {/* 5 Clickable Service Cards */}
-          {SERVICES.map((service) => (
+          {SERVICES.map((service, idx) => (
             <Link
               key={service.id}
               to={service.to}
               className={`service-hub-card ${service.positionClass}`}
+              style={{ '--service-delay': `${1320 + idx * 120}ms` }}
             >
               <div className="service-hub-icon">{service.icon}</div>
               <h4>{service.title}</h4>

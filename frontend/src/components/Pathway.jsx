@@ -70,7 +70,9 @@ const Pathway = ({ dataSection }) => {
                 >
                   <h2>{milestone.title}</h2>
                   <div className="journey-card-reveal">
-                    <p>{milestone.description}</p>
+                    <div className="journey-card-reveal-inner">
+                      <p>{milestone.description}</p>
+                    </div>
                   </div>
                 </div>
               </div>

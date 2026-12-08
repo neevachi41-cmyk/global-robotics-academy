@@ -196,9 +196,9 @@ function App() {
             <Route path="/" element={
               <>
                 <Hero />
+                <Pathway />
                 <KnowGraBand />
                 <ServicesEcosystem />
-                <Pathway />
                 <Competitions showAllCompetitions={false} />
                 <SchoolsCollegesBand />
                 <Gallery showAll={false} />

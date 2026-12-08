@@ -79,6 +79,13 @@ const Competitions = ({ showAllCompetitions = false }) => {
                 Competition availability, eligibility and participation depend on each competition&apos;s official rules, age categories, selection process and registration timelines.
               </p>
             )}
+            {!showAllCompetitions && competitions.length > 4 && (
+              <div>
+                <button className="see-more-btn" onClick={() => navigate('/competitions')}>
+                  See More Competitions
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="comp-cards-grid">
@@ -121,14 +128,6 @@ const Competitions = ({ showAllCompetitions = false }) => {
               </div>
             ))}
           </div>
-
-          {!showAllCompetitions && competitions.length > 4 && (
-            <div style={{ textAlign: 'center' }}>
-              <button className="see-more-btn" onClick={() => navigate('/competitions')}>
-                See More Competitions
-              </button>
-            </div>
-          )}
         </div>
       </div>
     </section>
