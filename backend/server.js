@@ -26,6 +26,9 @@ app.use('/api/stats', require('./routes/stats'));
 app.use('/api/slides', require('./routes/slides'));
 app.use('/api/teams', require('./routes/teams'));
 app.use('/api/gallery', require('./routes/gallery'));
+app.use('/api/testimonials', require('./routes/testimonials'));
+app.use('/api/staff', require('./routes/staff'));
+app.use('/api/settings', require('./routes/settings'));
 app.use('/api/contact', require('./routes/contact'));
 app.use('/api/admin', require('./routes/admin'));
 

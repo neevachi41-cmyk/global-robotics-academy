@@ -38,6 +38,7 @@ api.interceptors.response.use(
 // Competitions API
 export const competitionsAPI = {
   getAll: () => api.get('/competitions'),
+  getAdminAll: () => api.get('/competitions/admin'),
   getById: (id) => api.get(`/competitions/${id}`),
   create: (data) => api.post('/competitions', data),
   update: (id, data) => api.put(`/competitions/${id}`, data),
@@ -102,6 +103,30 @@ export const slidesAPI = {
   create: (data) => api.post('/slides', data),
   update: (id, data) => api.put(`/slides/${id}`, data),
   delete: (id) => api.delete(`/slides/${id}`),
+};
+
+// Testimonials API
+export const testimonialsAPI = {
+  getAll: () => api.get('/testimonials'),
+  getAdminAll: () => api.get('/testimonials/admin'),
+  create: (data) => api.post('/testimonials', data),
+  update: (id, data) => api.put(`/testimonials/${id}`, data),
+  delete: (id) => api.delete(`/testimonials/${id}`),
+};
+
+// GRA Staff / People API
+export const staffAPI = {
+  getAll: () => api.get('/staff'),
+  getAdminAll: () => api.get('/staff/admin'),
+  create: (data) => api.post('/staff', data),
+  update: (id, data) => api.put(`/staff/${id}`, data),
+  delete: (id) => api.delete(`/staff/${id}`),
+};
+
+// Site Settings API (Hero video / poster)
+export const settingsAPI = {
+  get: () => api.get('/settings'),
+  update: (data) => api.put('/settings', data),
 };
 
 // Contact API

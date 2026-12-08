@@ -4,16 +4,22 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import './index.css';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
-import MomentumStats from './components/MomentumStats.jsx';
+import KnowGraBand from './components/KnowGraBand.jsx';
+import ServicesEcosystem from './components/ServicesEcosystem.jsx';
 import PartnerBand from './components/PartnerBand.jsx';
 import Pathway from './components/Pathway.jsx';
 import Competitions from './components/Competitions.jsx';
+import SchoolsCollegesBand from './components/SchoolsCollegesBand.jsx';
+import Testimonials from './components/Testimonials.jsx';
 import TeamSection from './components/TeamSection.jsx';
 import Gallery from './components/Gallery.jsx';
 import Footer from './components/Footer.jsx';
 import About from './pages/About.jsx';
 import CompetitionsPage from './pages/Competitions.jsx';
 import Programs from './pages/Programs.jsx';
+import SchoolsColleges from './pages/SchoolsColleges.jsx';
+import Guidance from './pages/Guidance.jsx';
+import ServiceDetail from './pages/ServiceDetail.jsx';
 import TeamsPage from './pages/Teams.jsx';
 import Impact from './pages/Impact.jsx';
 import Partners from './pages/Partners.jsx';
@@ -28,12 +34,15 @@ import AdminLayout from './components/admin/AdminLayout.jsx';
 import ProtectedRoute from './components/admin/ProtectedRoute.jsx';
 import AdminLogin from './pages/admin/Login.jsx';
 import AdminDashboard from './pages/admin/Dashboard.jsx';
+import AdminHeroMedia from './pages/admin/HeroMedia.jsx';
 import AdminCompetitions from './pages/admin/Competitions.jsx';
 import AdminPrograms from './pages/admin/Programs.jsx';
 import AdminPathway from './pages/admin/Pathway.jsx';
 import AdminStats from './pages/admin/Stats.jsx';
 import AdminSlideshows from './pages/admin/Slideshows.jsx';
 import AdminTeams from './pages/admin/Teams.jsx';
+import AdminStaff from './pages/admin/Staff.jsx';
+import AdminTestimonials from './pages/admin/Testimonials.jsx';
 import AdminGallery from './pages/admin/Gallery.jsx';
 import AdminContact from './pages/admin/Contact.jsx';
 import AdminUsers from './pages/admin/Users.jsx';
@@ -66,6 +75,22 @@ const pageMetadata = {
   '/impact': {
     title: 'Our Impact — Global Robotics Academy',
     description: 'See how Global Robotics Academy is making a difference in STEM education and preparing students for future careers in technology.'
+  },
+  '/schools-colleges': {
+    title: 'For Schools & Colleges — Global Robotics Academy',
+    description: 'Host a professional robotics competition on your campus or launch yearlong STEM & Robotics programs with GRA.'
+  },
+  '/guidance': {
+    title: '1:1 Guidance & Robotics Classes — Global Robotics Academy',
+    description: 'Book personalized 1:1 robotics mentorship, custom competition coaching, and learning roadmap guidance.'
+  },
+  '/society-program': {
+    title: 'Society Residential Program — Global Robotics Academy',
+    description: 'Hands-on robotics clubs and plug-and-play STEM workshops inside residential societies.'
+  },
+  '/online-workshops': {
+    title: 'Online Robotics Workshops — Global Robotics Academy',
+    description: 'Live interactive robotics workshops and shipped DIY robotics kits for students anywhere.'
   },
   '/partners': {
     title: 'Schools & Partners — Global Robotics Academy',
@@ -171,20 +196,27 @@ function App() {
             <Route path="/" element={
               <>
                 <Hero />
+                <KnowGraBand />
+                <ServicesEcosystem />
                 <Pathway />
-                <MomentumStats />
-                <PartnerBand />
                 <Competitions showAllCompetitions={false} />
+                <SchoolsCollegesBand />
                 <Gallery showAll={false} />
+                <Testimonials />
+                <PartnerBand />
                 <Footer />
               </>
             } />
             <Route path="/about" element={<About />} />
             <Route path="/programs" element={<Programs />} />
             <Route path="/competitions" element={<CompetitionsPage />} />
+            <Route path="/schools-colleges" element={<SchoolsColleges />} />
+            <Route path="/guidance" element={<Guidance />} />
+            <Route path="/society-program" element={<ServiceDetail variant="society" />} />
+            <Route path="/online-workshops" element={<ServiceDetail variant="workshops" />} />
             <Route path="/teams" element={<TeamsPage />} />
             <Route path="/impact" element={<Impact />} />
-            <Route path="/partners" element={<Partners />} />
+            <Route path="/partners" element={<SchoolsColleges />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/videos" element={<Videos />} />
             <Route path="/contact" element={<ContactPage />} />
@@ -199,6 +231,13 @@ function App() {
               <ProtectedRoute>
                 <AdminLayout>
                   <AdminDashboard />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/hero-media" element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminHeroMedia />
                 </AdminLayout>
               </ProtectedRoute>
             } />
@@ -241,6 +280,20 @@ function App() {
               <ProtectedRoute>
                 <AdminLayout>
                   <AdminTeams />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/staff" element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminStaff />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/testimonials" element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminTestimonials />
                 </AdminLayout>
               </ProtectedRoute>
             } />

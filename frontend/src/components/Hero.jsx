@@ -1,29 +1,83 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Slideshow from './Slideshow.jsx';
+import { settingsAPI } from '../services/api';
 
 const Hero = () => {
+  const [media, setMedia] = useState({
+    heroVideoUrl: '',
+    heroPosterUrl: '/robot_image_1.webp',
+  });
+
+  useEffect(() => {
+    let isMounted = true;
+    settingsAPI
+      .get()
+      .then((res) => {
+        if (isMounted && res.data) {
+          setMedia({
+            heroVideoUrl: res.data.heroVideoUrl || '',
+            heroPosterUrl: res.data.heroPosterUrl || '/robot_image_1.webp',
+          });
+        }
+      })
+      .catch(() => {
+        // Use fallback poster/video settings silently
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const hasVideo = Boolean(media.heroVideoUrl && media.heroVideoUrl.trim());
+
   return (
-    <section className="hero" id="about">
-      {/* Background decoration */}
-      <div className="bg-circle hero-circle-one"></div>
-      <div className="bg-circle hero-circle-two"></div>
-      
-      <div className="wrap hero-grid">
+    <section className="hero hero-video-section" id="about">
+      {/* Background Video or Fallback Robotics Arena Backdrop */}
+      <div className="hero-media-bg" aria-hidden="true">
+        {hasVideo ? (
+          <video
+            className="hero-bg-video"
+            src={media.heroVideoUrl}
+            poster={media.heroPosterUrl || '/robot_image_1.webp'}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        ) : (
+          <div
+            className="hero-bg-fallback"
+            style={{
+              backgroundImage: `url("${media.heroPosterUrl || '/robot_image_1.webp'}")`,
+            }}
+          />
+        )}
+        <div className="hero-bg-overlay" />
+      </div>
+
+      <div className="wrap hero-video-inner">
         <div className="hero-content hero-intro">
-          <div className="section-label" style={{ fontSize: 'var(--font-size-xs)', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 'clamp(12px, 1.8vw, 20px)', color: '#0096B9' }}>
-            NATIONAL & INTERNATIONAL COMPETITION PREPARATION
-            <span></span>
+          <div className="hero-eyebrow">
+            NATIONAL &amp; INTERNATIONAL COMPETITION PREPARATION
           </div>
-          <h1 style={{ fontWeight: '800', lineHeight: '1.15', marginBottom: 'clamp(14px, 2vw, 24px)', color: '#12181c' }}>From<br/>Classroom<br/><span className="orange" style={{ color: '#0096B9' }}>to<br/>Competition.</span></h1>
-          <p className="lede" style={{ lineHeight: '1.6', marginBottom: 'clamp(18px, 2.5vw, 32px)', color: '#5a6067' }}>Global Robotics Academy prepares students for national and international robotics, STEM, AI, coding, innovation and technology competitions.</p>
+          <h1>
+            FROM
+            <br />
+            CLASSROOM
+            <br />
+            <span className="hero-accent">TO COMPETITION.</span>
+          </h1>
+          <p className="hero-subtitle">
+            Global Robotics Academy prepares students for national and international robotics, STEM, AI, coding, innovation and technology competitions.
+          </p>
           <div className="hero-ctas">
-            <Link className="btn" to="/login" style={{whiteSpace: 'nowrap'}}>Start Your Competition Journey↗</Link>
-            <Link className="btn outline" to="/competitions" style={{whiteSpace: 'nowrap'}}>Explore Competitions</Link>
+            <Link className="btn hero-btn-primary" to="/programs">
+              For Students &amp; Parents &rsaquo;
+            </Link>
+            <Link className="btn hero-btn-outline" to="/schools-colleges">
+              For Schools &amp; Colleges &rsaquo;
+            </Link>
           </div>
-        </div>
-        <div className="hero-card">
-          <Slideshow />
         </div>
       </div>
     </section>

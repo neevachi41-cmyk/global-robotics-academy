@@ -26,6 +26,14 @@ const competitionSchema = new mongoose.Schema({
   competitionDetails: {
     type: String
   },
+  image: {
+    type: String,
+    default: ''
+  },
+  officialUrl: {
+    type: String,
+    default: ''
+  },
   order: {
     type: Number,
     default: 0

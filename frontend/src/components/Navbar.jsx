@@ -84,12 +84,13 @@ const Navbar = () => {
         </button>
 
         <nav className={`links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
-          <Link to="/" className={isActive('/') ? 'active' : ''} onClick={closeMobileMenu}>Home</Link>
           <Link to="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMobileMenu}>About</Link>
           <Link to="/programs" className={isActive('/programs') ? 'active' : ''} onClick={closeMobileMenu}>Programs</Link>
-          <Link to="/teams" className={isActive('/teams') ? 'active' : ''} onClick={closeMobileMenu}>Our Teams</Link>
-          <Link to="/impact" className={isActive('/impact') ? 'active' : ''} onClick={closeMobileMenu}>Our Impact</Link>
-          <Link to="/contact" className={isActive('/contact') ? 'active' : ''} onClick={closeMobileMenu}>Contact</Link>
+          <Link to="/competitions" className={isActive('/competitions') ? 'active' : ''} onClick={closeMobileMenu}>Competitions</Link>
+          <Link to="/schools-colleges" className={isActive('/schools-colleges') ? 'active' : ''} onClick={closeMobileMenu}>For Schools/Colleges</Link>
+          <Link to="/teams" className={isActive('/teams') ? 'active' : ''} onClick={closeMobileMenu}>Teams</Link>
+          <Link to="/gallery" className={isActive('/gallery') ? 'active' : ''} onClick={closeMobileMenu}>Gallery</Link>
+          <Link to="/guidance" className={isActive('/guidance') ? 'active' : ''} onClick={closeMobileMenu}>1:1 Guidance</Link>
           {isAuthenticated && (
             <Link to="/team-form" className={`special-link ${isActive('/team-form') ? 'active' : ''}`} onClick={closeMobileMenu}>Build Your Team</Link>
           )}

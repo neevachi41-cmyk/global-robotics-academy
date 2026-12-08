@@ -22,12 +22,15 @@ const AdminLayout = ({ children }) => {
 
   const menuItems = [
     { path: '/admin', label: 'Dashboard', icon: '📊' },
+    { path: '/admin/hero-media', label: 'Hero Video & Media', icon: '🎥' },
     { path: '/admin/competitions', label: 'Competitions', icon: '🏆' },
     { path: '/admin/programs', label: 'Programs', icon: '📚' },
     { path: '/admin/pathway', label: 'Pathway Boxes', icon: '🧭' },
     { path: '/admin/stats', label: 'Impact Stats', icon: '📈' },
     { path: '/admin/slideshows', label: 'Slideshow Boxes', icon: '🎞️' },
     { path: '/admin/teams', label: 'Teams', icon: '👥' },
+    { path: '/admin/staff', label: 'GRA People', icon: '🧑‍🏫' },
+    { path: '/admin/testimonials', label: 'Testimonials', icon: '💬' },
     { path: '/admin/gallery', label: 'Our Impact / Gallery', icon: '🖼️' },
     { path: '/admin/contact', label: 'Contact Submissions', icon: '📧' },
     { path: '/admin/users', label: 'Admin Users', icon: '👤' },

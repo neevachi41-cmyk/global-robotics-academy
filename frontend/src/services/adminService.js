@@ -34,7 +34,7 @@ api.interceptors.response.use(
 // Get dashboard stats
 export const getDashboardStats = async () => {
   try {
-    const [competitions, programs, pathway, stats, slides, teams, gallery, contact] = await Promise.all([
+    const [competitions, programs, pathway, stats, slides, teams, gallery, testimonials, staff, contact] = await Promise.all([
       api.get('/competitions'),
       api.get('/programs'),
       api.get('/pathway'),
@@ -42,6 +42,8 @@ export const getDashboardStats = async () => {
       api.get('/slides'),
       api.get('/teams'),
       api.get('/gallery'),
+      api.get('/testimonials'),
+      api.get('/staff'),
       api.get('/contact'),
     ]);
 
@@ -53,6 +55,8 @@ export const getDashboardStats = async () => {
       slides: slides.data.length,
       teams: teams.data.length,
       gallery: gallery.data.length,
+      testimonials: testimonials.data.length,
+      staff: staff.data.length,
       contact: contact.data.length,
     };
   } catch (error) {
@@ -65,6 +69,8 @@ export const getDashboardStats = async () => {
       slides: 0,
       teams: 0,
       gallery: 0,
+      testimonials: 0,
+      staff: 0,
       contact: 0,
     };
   }

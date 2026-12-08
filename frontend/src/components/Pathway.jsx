@@ -4,6 +4,7 @@ import { DEFAULT_PATHWAY_STEPS } from '../data/defaultPathway';
 
 const Pathway = ({ dataSection }) => {
   const [milestones, setMilestones] = useState(DEFAULT_PATHWAY_STEPS);
+  const [activeIndex, setActiveIndex] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -32,9 +33,10 @@ const Pathway = ({ dataSection }) => {
   };
 
   return (
-    <section className="roadmap-section" {...(dataSection ? { 'data-section': dataSection } : {})}>
+    <section className="roadmap-section" id="journey" {...(dataSection ? { 'data-section': dataSection } : {})}>
       <div className="roadmap-container">
         <div className="hero">
+          <span className="journey-eyebrow">THE JOURNEY</span>
           <h1 style={{ fontWeight: '800', lineHeight: '1.15', color: '#12181c' }}>
             FROM FIRST BUILD<br />TO COMPETITION DAY.
           </h1>
@@ -45,20 +47,35 @@ const Pathway = ({ dataSection }) => {
             <div className="timeline-progress"></div>
           </div>
 
-          {milestones.map((milestone, index) => (
-            <div
-              className={`milestone ${index % 2 === 0 ? 'milestone-above' : 'milestone-below'}`}
-              key={milestone._id || index}
-              style={{ '--milestone-left': getMilestoneLeft(index, milestones.length) }}
-            >
-              <div className="connector"></div>
-              <div className="node"></div>
-              <div className="card">
-                <h2>{milestone.title}</h2>
-                <p>{milestone.description}</p>
+          {milestones.map((milestone, index) => {
+            const isOpen = activeIndex === index;
+            return (
+              <div
+                className={`milestone ${index % 2 === 0 ? 'milestone-above' : 'milestone-below'} ${isOpen ? 'is-open' : ''}`}
+                key={milestone._id || index}
+                style={{ '--milestone-left': getMilestoneLeft(index, milestones.length) }}
+              >
+                <div className="connector"></div>
+                <div className="node"></div>
+                <div
+                  className="card journey-hover-card"
+                  tabIndex={0}
+                  onClick={() => setActiveIndex(isOpen ? null : index)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveIndex(isOpen ? null : index);
+                    }
+                  }}
+                >
+                  <h2>{milestone.title}</h2>
+                  <div className="journey-card-reveal">
+                    <p>{milestone.description}</p>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

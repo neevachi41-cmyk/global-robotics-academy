@@ -1,54 +1,28 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
-import TeamSection from '../components/TeamSection.jsx';
-import FlowchartGrid from '../components/FlowchartGrid.jsx';
-
-const ECOSYSTEM_PILLARS = [
-  {
-    number: '01',
-    icon: 'fa-solid fa-trophy',
-    title: 'Competition Training',
-    description: 'Specialized preparation for national and international robotics, STEM, AI, coding, and innovation competitions with real scenarios and strategies.',
-  },
-  {
-    number: '02',
-    icon: 'fa-solid fa-robot',
-    title: 'Robot Building',
-    description: 'Hands-on experience designing, assembling, programming, testing, and optimizing robots for specific competition challenges.',
-  },
-  {
-    number: '03',
-    icon: 'fa-solid fa-users',
-    title: 'Team Development',
-    description: 'Forming and nurturing student-led robotics teams with focus on teamwork, leadership, communication, and collaboration.',
-  },
-  {
-    number: '04',
-    icon: 'fa-solid fa-layer-group',
-    title: 'Structured Learning',
-    description: 'Progressive curriculum from foundations to advanced concepts, covering electronics, mechanics, sensors, motors, and coding.',
-  },
-];
-
-const PATHWAY_TRACKS = [
-  { tag: 'Robotics', icon: 'fa-solid fa-robot', title: 'Robotics Competition Preparation', description: 'Comprehensive training for school and national robotics championships.' },
-  { tag: 'Drones', icon: 'fa-solid fa-helicopter', title: 'Drone Competition Preparation', description: 'Specialized program for drone racing, surveillance, and payload competitions.' },
-  { tag: 'AI & Coding', icon: 'fa-solid fa-laptop-code', title: 'AI & Coding Competition Preparation', description: 'Training for hackathons, AI challenges, and coding competitions.' },
-  { tag: 'Innovation', icon: 'fa-solid fa-lightbulb', title: 'Innovation Challenge Preparation', description: 'Program focused on creative problem-solving and prototyping skills.' },
-];
-
-const GRA_DIFFERENCES = [
-  { number: '01', icon: 'fa-solid fa-bullseye', title: 'Competition-Focused Training', description: 'Real competition challenges, rules, strategy, and performance metrics—not just theoretical concepts.' },
-  { number: '02', icon: 'fa-solid fa-robot', title: 'Real Robot Building', description: 'Design, assemble, program, test, and improve actual robots—no simulations or pre-built kits.' },
-  { number: '03', icon: 'fa-solid fa-users', title: 'Team Development', description: 'Form and develop competition-ready teams with proper structure, roles, and collaboration.' },
-  { number: '04', icon: 'fa-solid fa-globe', title: 'National & International Exposure', description: 'Prepare for opportunities beyond the classroom with access to prestigious competitions.' },
-  { number: '05', icon: 'fa-solid fa-chalkboard-user', title: 'Experienced Mentorship', description: 'Guidance from mentors with competition experience and technical expertise.' },
-  { number: '06', icon: 'fa-solid fa-layer-group', title: 'Complete Ecosystem', description: 'From training to team formation to competition participation—we handle the entire journey.' },
-];
+import { staffAPI } from '../services/api';
+import { DEFAULT_STAFF } from '../data/defaultStaff';
 
 const About = () => {
+  const [staffMembers, setStaffMembers] = useState(DEFAULT_STAFF);
   const [visibleSections, setVisibleSections] = useState(new Set(['hero']));
+
+  useEffect(() => {
+    let isMounted = true;
+    staffAPI
+      .getAll()
+      .then((res) => {
+        if (isMounted && Array.isArray(res.data) && res.data.length > 0) {
+          setStaffMembers(res.data);
+        }
+      })
+      .catch((error) => {
+        console.error('Error fetching GRA people:', error);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -61,7 +35,7 @@ const About = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
 
     document.querySelectorAll('[data-section]').forEach((section) => {
@@ -73,130 +47,137 @@ const About = () => {
 
   return (
     <div className="page about-page">
-      {/* Editorial About Banner */}
-      <section className="about-banner" data-section="hero">
+      {/* Top Editorial Banner (PDF Page 9: no buttons, no metric boxes) */}
+      <section className="about-banner about-banner-clean" data-section="hero">
         <div className="wrap">
           <div className={`about-banner-inner ${visibleSections.has('hero') ? 'visible' : ''}`}>
-            <span className="about-eyebrow">ABOUT GLOBAL ROBOTICS ACADEMY</span>
-            <h1>
-              Building the Next Generation of{' '}
-              <span className="orange">Robotics Champions</span>
-            </h1>
+            <span className="about-pill-badge">ABOUT GRA</span>
+            <h1>We don&apos;t just teach robotics. We build the ecosystem.</h1>
             <p className="lede">
-              We don't just teach robotics—we prepare students to compete, win, and lead in national and international technology competitions.
+              Global Robotics Academy is a complete ecosystem for Robotics, STEM, and Competitive Innovation — empowering students to move beyond learning and become creators, builders and competitors.
             </p>
-            <div className="about-banner-actions">
-              <Link className="btn" to="/contact">Get Started ↗</Link>
-              <Link className="btn outline" to="/programs">Explore Programs</Link>
-            </div>
-
-            <div className="about-metrics-bar">
-              <div className="about-metric">
-                <div className="about-metric-value">5,000+</div>
-                <div className="about-metric-label">Students Trained</div>
-              </div>
-              <div className="about-metric">
-                <div className="about-metric-value">Multiple</div>
-                <div className="about-metric-label">Robotics Teams</div>
-              </div>
-              <div className="about-metric">
-                <div className="about-metric-value">National</div>
-                <div className="about-metric-label">&amp; International Competitions</div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Know GRA First */}
-      <section className="about-story-section" data-section="mission">
+      {/* Know GRA First (PDF Pages 9-10) */}
+      <section className="about-story-section" data-section="know-gra">
         <div className="wrap">
-          <div className={`about-story-grid about-know-gra ${visibleSections.has('mission') ? 'visible' : ''}`}>
+          <div className={`about-story-grid about-know-gra ${visibleSections.has('know-gra') ? 'visible' : ''}`}>
             <div className="about-story-copy">
               <h2>Know GRA First</h2>
               <p>
-                Global Robotics Academy (GRA) is a complete ecosystem for Robotics, STEM, and Competitive Innovation, empowering students to move beyond learning and become creators, builders, and competitors. We believe robotics is not just about assembling machines or learning to code; it is about exploring possibilities, solving real-world challenges, experimenting with ideas, and developing the confidence to innovate. GRA brings together a community of 5,000+ students, 20+ professional robotics teams, and 11+ schools and institutes, creating a platform where aspiring innovators learn, collaborate, and compete at national and international levels.
+                Global Robotics Academy (GRA) is a part of{' '}
+                <strong className="stemsage-highlight">STEMSAGE TECHWORLD LLP</strong>, a complete ecosystem for Robotics, STEM, and Competitive Innovation, empowering students to move beyond learning and become creators, builders, and competitors. We believe robotics is not just about assembling machines or learning to code; it is about exploring possibilities, solving real-world challenges, experimenting with ideas, and developing the confidence to innovate. GRA brings together a community of 5,000+ students, 20+ professional robotics teams, and 11+ schools and institutes, creating a platform where aspiring innovators learn, collaborate, and compete at national and international levels.
               </p>
               <p>
                 Through our interactive and gamified online learning platform, DIY Plug-and-Play Robotics and Electronics Kits, and guided hands-on learning experiences, we enable students to explore technology both inside and outside the classroom. Our Robo Guides empower students to build, experiment, break, rebuild, and innovate independently, transforming learning into an exciting journey of discovery. We also provide structured, yearlong STEM, Robotics, and Innovation programs for schools and educational institutions, nurturing practical skills, creativity, problem-solving abilities, and engineering mindsets through continuous hands-on learning.
               </p>
               <p>
-                Beyond education, GRA partners with schools, colleges, and organisations to organise professional robotics competitions on their campuses, providing expert jury members, professional competition arenas, technical infrastructure, and complete event execution support. We aim to create opportunities where students can showcase their engineering capabilities, experience real competitive challenges, and connect with the larger robotics community. At GRA, we don't just teach robotics; we build the ecosystem where young innovators learn, create, compete, and shape the future.
+                Beyond education, GRA partners with schools, colleges, and organisations to organise professional robotics competitions on their campuses, providing expert jury members, professional competition arenas, technical infrastructure, and complete event execution support. We aim to create opportunities where students can showcase their engineering capabilities, experience real competitive challenges, and connect with the larger robotics community. At GRA, we don&apos;t just teach robotics; we build the ecosystem where young innovators learn, create, compete, and shape the future.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* What We Do - 4-Column Ecosystem */}
-      <section className="about-ecosystem-section" data-section="what-we-do">
+      {/* Our Story & Dark Quote Callout (PDF Page 10) */}
+      <section className="about-our-story-section" data-section="our-story">
         <div className="wrap">
-          <div className={`about-section-head ${visibleSections.has('what-we-do') ? 'visible' : ''}`}>
-            <span className="about-eyebrow">WHAT WE DO</span>
-            <h2>Comprehensive Competition Preparation Ecosystem</h2>
-            <p>We provide end-to-end training and support for students aspiring to excel in technology competitions.</p>
+          <div className={`about-our-story-inner ${visibleSections.has('our-story') ? 'visible' : ''}`}>
+            <span className="about-story-kicker">OUR STORY</span>
+            <h2>
+              We didn&apos;t start as an academy.
+              <br />
+              We started as a team that wanted to win.
+            </h2>
+
+            <div className="about-our-story-body">
+              <p>
+                In 2021, we proudly founded an Indian competitive robotics team and began competing at national-level events. As we built robots, faced challenges, and represented ourselves on bigger platforms, we discovered something that went beyond winning competitions. We realised that India&apos;s competitive robotics ecosystem lacked a standardised and structured foundation. Competition rules, robot specifications, arena designs, and building standards varied from event to event, making it difficult for teams to prepare, innovate, and compete on equal grounds.
+              </p>
+              <p>
+                We also dreamed of taking our robots to international competitions, but finding the right guidance, mentorship, and pathways was another challenge. We knew that countless talented students across India were facing the same barriers, with potential that often remained unexplored simply because they lacked the right platform.
+              </p>
+              <p>
+                That realisation became the foundation of Global Robotics Academy (GRA).
+              </p>
+              <p>
+                We envisioned a platform where students don&apos;t just learn robotics but build, innovate, compete, and represent themselves on national and international stages. At GRA, we are building a competitive robotics ecosystem backed by structured training, standardised infrastructure, expert mentorship, and globally aligned competition pathways.
+              </p>
+            </div>
+
+            <div className="about-quote-callout">
+              <blockquote>
+                &ldquo;We believe the right platform can give wings to your child&apos;s imagination.&rdquo;
+              </blockquote>
+              <p>
+                At GRA, we are building students &mdash; and India&apos;s national robotics infrastructure &mdash; to global standards, so the next generation never has to find their way alone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Mission & Our Vision (PDF Page 11) */}
+      <section className="about-mission-vision-section" data-section="mission-vision">
+        <div className="wrap">
+          <div className={`about-mv-grid ${visibleSections.has('mission-vision') ? 'visible' : ''}`}>
+            <div className="about-mv-card about-mv-mission">
+              <span className="about-mv-label teal">OUR MISSION</span>
+              <p>
+                To take every student from classroom to competition. Through hands-on learning, guided building and real competition experience, we help students develop practical skills, creativity, problem-solving and an engineering mindset.
+              </p>
+            </div>
+            <div className="about-mv-card about-mv-vision">
+              <span className="about-mv-label warm-orange">OUR VISION</span>
+              <p>
+                To build India&apos;s strongest competitive robotics community, where young innovators learn, create, compete and represent India on national and international stages.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The Team - The people behind GRA (PDF Page 11) */}
+      <section className="about-people-section" data-section="people">
+        <div className="wrap">
+          <div className={`about-people-head ${visibleSections.has('people') ? 'visible' : ''}`}>
+            <span className="about-eyebrow">THE TEAM</span>
+            <h2>The people behind GRA.</h2>
           </div>
 
-          <div className="about-ecosystem-grid">
-            {ECOSYSTEM_PILLARS.map((item) => (
-              <div className={`about-ecosystem-card ${visibleSections.has('what-we-do') ? 'visible' : ''}`} key={item.number}>
-                <div className="about-ecosystem-top">
-                  <span className="about-card-num">{item.number}</span>
-                  <span className="about-card-icon" aria-hidden="true">
-                    <i className={item.icon}></i>
-                  </span>
+          <div className={`about-people-grid ${visibleSections.has('people') ? 'visible' : ''}`}>
+            {staffMembers.map((member, idx) => (
+              <div className="about-person-card" key={member._id || idx}>
+                <div className="about-person-photo">
+                  {member.imageUrl ? (
+                    <img src={member.imageUrl} alt={member.name} />
+                  ) : (
+                    <div className="about-person-placeholder" aria-hidden="true">
+                      <i className="fa-solid fa-user"></i>
+                    </div>
+                  )}
                 </div>
-                <h4>{item.title}</h4>
-                <p>{item.description}</p>
+                <div className="about-person-info">
+                  <h4>{member.name}</h4>
+                  {member.role && <span className="about-person-role">{member.role}</span>}
+                  {member.bio && <p>{member.bio}</p>}
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Specialized Competition Pathways */}
-      <section className="about-programs-section" data-section="programs">
+      {/* Backed by STEMSAGE - Last part of About page (PDF Page 11) */}
+      <section className="about-backed-section" data-section="backed">
         <div className="wrap">
-          <div className={`about-section-head ${visibleSections.has('programs') ? 'visible' : ''}`}>
-            <span className="about-eyebrow">TRAINING TRACKS</span>
-            <h2>Specialized Competition Pathways</h2>
-            <p>We offer focused training programs for different competition categories and skill levels.</p>
+          <div className={`about-backed-card ${visibleSections.has('backed') ? 'visible' : ''}`}>
+            <span className="about-eyebrow">BACKED BY STEMSAGE</span>
+            <h2>A brand of STEMSAGE Techworld LLP.</h2>
+            <p>Global Robotics Academy is built by STEMSAGE Techworld LLP</p>
           </div>
-
-          <div className="about-tracks-grid">
-            {PATHWAY_TRACKS.map((track) => (
-              <div className={`about-track-card ${visibleSections.has('programs') ? 'visible' : ''}`} key={track.tag}>
-                <div className="about-track-head">
-                  <span className="about-track-tag">{track.tag}</span>
-                  <span className="about-card-icon" aria-hidden="true">
-                    <i className={track.icon}></i>
-                  </span>
-                </div>
-                <h4>{track.title}</h4>
-                <p>{track.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="about-tracks-cta">
-            <Link className="btn" to="/programs">Explore All Programs ↗</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Team Ecosystem Section (unique to About & Teams) */}
-      <TeamSection showAll={false} />
-
-      {/* The GRA Difference */}
-      <section className="about-why-us-section" data-section="why-us">
-        <div className="wrap">
-          <div className={`about-section-head ${visibleSections.has('why-us') ? 'visible' : ''}`}>
-            <span className="about-eyebrow">WHY CHOOSE US</span>
-            <h2>The GRA Difference</h2>
-            <p>What sets us apart from traditional robotics training programs.</p>
-          </div>
-
-          <FlowchartGrid steps={GRA_DIFFERENCES} />
         </div>
       </section>
 

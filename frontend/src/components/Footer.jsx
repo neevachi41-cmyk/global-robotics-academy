@@ -24,12 +24,13 @@ const Footer = () => {
           <Link to="/about">About</Link>
           <Link to="/competitions">Competitions</Link>
           <Link to="/programs">Programs</Link>
-          <Link to="/teams">Our Teams</Link>
+          <Link to="/schools-colleges">For Schools/Colleges</Link>
+          <Link to="/teams">Teams</Link>
           <Link to="/impact">Our Impact</Link>
-          <Link to="/partners">Schools &amp; Partners</Link>
         </div>
         <div className="footer-col">
           <Link to="/gallery">Gallery</Link>
+          <Link to="/guidance">1:1 Guidance</Link>
           <Link to="/videos">Videos</Link>
           <Link to="/contact">Contact</Link>
         </div>

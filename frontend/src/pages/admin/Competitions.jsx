@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { competitionsAPI } from '../../services/api';
+import ImageInput from '../../components/admin/ImageInput';
 import './shared.css';
 
 const Competitions = () => {
@@ -15,6 +16,8 @@ const Competitions = () => {
     ageGroups: '',
     registrationRequirements: '',
     competitionDetails: '',
+    image: '',
+    officialUrl: '',
     order: 0,
     isActive: true,
   });
@@ -25,7 +28,7 @@ const Competitions = () => {
 
   const loadCompetitions = async () => {
     try {
-      const response = await competitionsAPI.getAll();
+      const response = await competitionsAPI.getAdminAll();
       setCompetitions(response.data);
     } catch (error) {
       console.error('Error loading competitions:', error);
@@ -45,6 +48,8 @@ const Competitions = () => {
         ageGroups: item.ageGroups ? item.ageGroups.join(', ') : '',
         registrationRequirements: item.registrationRequirements || '',
         competitionDetails: item.competitionDetails || '',
+        image: item.image || '',
+        officialUrl: item.officialUrl || '',
         order: item.order || 0,
         isActive: item.isActive !== false,
       });
@@ -58,7 +63,9 @@ const Competitions = () => {
         ageGroups: '',
         registrationRequirements: '',
         competitionDetails: '',
-        order: 0,
+        image: '',
+        officialUrl: '',
+        order: competitions.length + 1,
         isActive: true,
       });
     }
@@ -186,13 +193,29 @@ const Competitions = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Description *</label>
+                <label>One-Line Description *</label>
                 <textarea
                   name="description"
                   value={formData.description}
                   onChange={handleChange}
                   required
-                  rows={4}
+                  rows={3}
+                />
+              </div>
+              <ImageInput
+                label="Competition Logo"
+                value={formData.image}
+                onChange={(image) => setFormData((prev) => ({ ...prev, image }))}
+                placeholder="/technoxian.jpg or upload logo"
+              />
+              <div className="form-group">
+                <label>Official Website URL</label>
+                <input
+                  type="url"
+                  name="officialUrl"
+                  value={formData.officialUrl}
+                  onChange={handleChange}
+                  placeholder="https://www.technoxian.com"
                 />
               </div>
               <div className="form-group">
