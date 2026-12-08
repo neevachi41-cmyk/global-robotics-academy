@@ -4,7 +4,7 @@ import ImageInput from '../../components/admin/ImageInput';
 import './shared.css';
 
 const HeroMedia = () => {
-  const [heroVideoUrl, setHeroVideoUrl] = useState('');
+  const [heroVideoUrl, setHeroVideoUrl] = useState('/Mix workshops reel.mp4');
   const [heroPosterUrl, setHeroPosterUrl] = useState('/robot_image_1.webp');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);

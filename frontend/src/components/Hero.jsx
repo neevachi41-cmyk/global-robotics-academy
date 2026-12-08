@@ -1,10 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { settingsAPI } from '../services/api';
 
+const DEFAULT_HERO_VIDEO = '/Mix workshops reel.mp4';
+
 const Hero = () => {
+  const videoRef = useRef(null);
   const [media, setMedia] = useState({
-    heroVideoUrl: '',
+    heroVideoUrl: DEFAULT_HERO_VIDEO,
     heroPosterUrl: '/robot_image_1.webp',
   });
 
@@ -15,43 +18,42 @@ const Hero = () => {
       .then((res) => {
         if (isMounted && res.data) {
           setMedia({
-            heroVideoUrl: res.data.heroVideoUrl || '',
+            heroVideoUrl: res.data.heroVideoUrl || DEFAULT_HERO_VIDEO,
             heroPosterUrl: res.data.heroPosterUrl || '/robot_image_1.webp',
           });
         }
       })
       .catch(() => {
-        // Use fallback poster/video settings silently
+        // Use fallback video/poster settings silently
       });
     return () => {
       isMounted = false;
     };
   }, []);
 
-  const hasVideo = Boolean(media.heroVideoUrl && media.heroVideoUrl.trim());
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.defaultMuted = true;
+    }
+  }, [media.heroVideoUrl]);
+
+  const videoSrc = (media.heroVideoUrl && media.heroVideoUrl.trim()) || DEFAULT_HERO_VIDEO;
 
   return (
     <section className="hero hero-video-section" id="about">
-      {/* Background Video or Fallback Robotics Arena Backdrop */}
+      {/* Background Video (strictly muted, looping) */}
       <div className="hero-media-bg" aria-hidden="true">
-        {hasVideo ? (
-          <video
-            className="hero-bg-video"
-            src={media.heroVideoUrl}
-            poster={media.heroPosterUrl || '/robot_image_1.webp'}
-            autoPlay
-            muted
-            loop
-            playsInline
-          />
-        ) : (
-          <div
-            className="hero-bg-fallback"
-            style={{
-              backgroundImage: `url("${media.heroPosterUrl || '/robot_image_1.webp'}")`,
-            }}
-          />
-        )}
+        <video
+          ref={videoRef}
+          className="hero-bg-video"
+          src={videoSrc}
+          poster={media.heroPosterUrl || '/robot_image_1.webp'}
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
         <div className="hero-bg-overlay" />
       </div>
 

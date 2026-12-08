@@ -7,7 +7,7 @@ async function getOrCreateSettings() {
   if (!settings) {
     settings = await SiteSettings.create({
       key: 'main',
-      heroVideoUrl: '',
+      heroVideoUrl: '/Mix workshops reel.mp4',
       heroPosterUrl: '/robot_image_1.webp',
     });
   }

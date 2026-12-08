@@ -165,20 +165,20 @@ const ServicesEcosystem = () => {
             <circle className="services-connector-dot" cx="550" cy="146" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
 
             {/* Mid Left */}
-            <polyline className="services-connector-line" points="428,310 340,310 340,262 292,262" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle className="services-connector-dot" cx="286" cy="262" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+            <polyline className="services-connector-line" points="428,310 340,310 340,212 292,212" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
+            <circle className="services-connector-dot" cx="286" cy="212" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
 
             {/* Mid Right */}
-            <polyline className="services-connector-line" points="672,310 760,310 760,262 808,262" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle className="services-connector-dot" cx="814" cy="262" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+            <polyline className="services-connector-line" points="672,310 760,310 760,212 808,212" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
+            <circle className="services-connector-dot" cx="814" cy="212" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
 
             {/* Bottom Left */}
-            <polyline className="services-connector-line" points="452,378 395,378 395,436" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle className="services-connector-dot" cx="395" cy="442" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+            <polyline className="services-connector-line" points="452,378 395,378 395,418" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
+            <circle className="services-connector-dot" cx="395" cy="424" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
 
             {/* Bottom Right */}
-            <polyline className="services-connector-line" points="648,378 705,378 705,436" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
-            <circle className="services-connector-dot" cx="705" cy="442" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
+            <polyline className="services-connector-line" points="648,378 705,378 705,418" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
+            <circle className="services-connector-dot" cx="705" cy="424" r="5" fill="#ffffff" stroke="#0096B9" strokeWidth="2.5" />
           </svg>
 
           {/* Center Brand Hub */}
@@ -200,7 +200,6 @@ const ServicesEcosystem = () => {
             >
               <div className="service-hub-icon">{service.icon}</div>
               <h4>{service.title}</h4>
-              <span className="service-hub-link">Explore Service &rarr;</span>
             </Link>
           ))}
         </div>

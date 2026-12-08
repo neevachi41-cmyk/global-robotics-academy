@@ -9,7 +9,7 @@ const siteSettingsSchema = new mongoose.Schema({
   },
   heroVideoUrl: {
     type: String,
-    default: '',
+    default: '/Mix workshops reel.mp4',
     trim: true,
   },
   heroPosterUrl: {

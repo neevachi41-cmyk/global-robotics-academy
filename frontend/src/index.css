@@ -5712,22 +5712,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .service-pos-mid-left {
-  top: 170px;
+  top: 132px;
   left: 24px;
 }
 
 .service-pos-mid-right {
-  top: 170px;
+  top: 132px;
   right: 24px;
 }
 
 .service-pos-bot-left {
-  bottom: 0;
+  bottom: 28px;
   left: 190px;
 }
 
 .service-pos-bot-right {
-  bottom: 0;
+  bottom: 28px;
   right: 190px;
 }
 
