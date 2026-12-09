@@ -124,6 +124,14 @@ export const ONLINE_COURSES = [
       { sr: 14, name: 'TH-B400 Breadboard 400 Points', qty: 1 },
       { sr: 15, name: 'Regulated 5V 1A Power Supply', qty: 1 },
     ],
+    addonKits: [
+      {
+        name: 'Complete Arduino Learning Kit',
+        price: '₹1,499',
+        description: 'Official STEMSAGE Complete Arduino Learning Kit with Arduino UNO R3, sensors, servo, OLED display, breadboard, jumper wires, and power supply.',
+        image: '/kit-arduino.jpg',
+      },
+    ],
   },
   {
     slug: 'iot-master-class',
@@ -549,6 +557,14 @@ export const ONLINE_COURSES = [
       { sr: 3, name: 'L298N / TB6612FNG Dual Motor Driver', qty: 1 },
       { sr: 4, name: 'DC Geared Motors with Encoders', qty: 2 },
       { sr: 5, name: 'SD Card SPI Module & Breadboard Kit', qty: 1 },
+    ],
+    addonKits: [
+      {
+        name: 'Complete Arduino Learning Kit',
+        price: '₹2,499',
+        description: 'Complete Arduino embedded hardware kit with microcontroller board, sensors, motor drivers, display module, and wiring accessories.',
+        image: '/kit-arduino.jpg',
+      },
     ],
   },
   {
@@ -1262,21 +1278,9 @@ export const normalizeCourseRecord = (item) => {
         ? item.addonKits
         : baseMatch?.addonKits || [
             {
-              name: `${title} Practical Hardware Kit`,
-              price: '₹1,499',
-              description: 'Complete plug-and-play components, sensors, and cables curated for hands-on practice at home.',
-              image: '',
-            },
-            {
-              name: 'Sensor & Module Expansion Pack',
-              price: '₹899',
-              description: 'Extra IR, ultrasonic, LDR, servo, and OLED display modules for building advanced mini projects.',
-              image: '',
-            },
-            {
-              name: 'DIY Robotics Chassis & Battery Pack',
-              price: '₹1,199',
-              description: 'Sturdy robot chassis, geared motors, wheels, and rechargeable power pack for competition builds.',
+              name: `${title} Project Kit`,
+              price: variant === 'offline' ? '₹2,499' : variant === 'advanced' ? '₹2,999' : '₹1,499',
+              description: `Complete hands-on hardware kit curated specifically for all ${title} builds, sensors, and final project demonstrations.`,
               image: '',
             },
           ],

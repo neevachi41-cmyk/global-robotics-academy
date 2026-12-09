@@ -8332,3 +8332,24 @@ textarea,
 .main-content button[type="submit"] {
   border-radius: 8px !important;
 }
+
+.cd-kits-grid.is-single {
+  grid-template-columns: 1fr;
+  max-width: 780px;
+}
+
+.cd-kits-grid.is-single .cd-kit-card {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.cd-kits-grid.is-single .cd-kit-media {
+  height: 100%;
+  min-height: 200px;
+}
+
+@media (max-width: 720px) {
+  .cd-kits-grid.is-single .cd-kit-card {
+    grid-template-columns: 1fr;
+  }
+}

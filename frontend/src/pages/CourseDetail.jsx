@@ -406,13 +406,13 @@ const CourseDetail = () => {
         </div>
       </section>
 
-      {/* 7. Add-On Kits */}
+      {/* 7. Add-On Kit */}
       {Array.isArray(course.addonKits) && course.addonKits.length > 0 && (
         <section className="cd-section">
           <div className="wrap">
-            <span className="cd-kicker">ADD-ON KITS</span>
-            <h2>Hardware &amp; DIY Kits Available to Purchase</h2>
-            <div className="cd-kits-grid">
+            <span className="cd-kicker">ADD-ON KIT</span>
+            <h2>Project Hardware Kit Available to Purchase</h2>
+            <div className={`cd-kits-grid ${course.addonKits.length === 1 ? 'is-single' : ''}`}>
               {course.addonKits.map((kit, idx) => {
                 const isSelected = selectedKits.includes(kit.name);
                 return (
