@@ -95,15 +95,15 @@ const About = () => {
       <section className="about-our-story-section" data-section="our-story">
         <div className="wrap">
           <div className={`about-our-story-inner ${visibleSections.has('our-story') ? 'visible' : ''}`}>
+            <span className="about-story-kicker">OUR STORY</span>
+            <h2>
+              We didn&apos;t start as an academy.
+              <br />
+              We started as a team.
+            </h2>
+
             <div className="about-our-story-layout">
               <div className="about-our-story-text">
-                <span className="about-story-kicker">OUR STORY</span>
-                <h2>
-                  We didn&apos;t start as an academy.
-                  <br />
-                  We started as a team.
-                </h2>
-
                 <div className="about-our-story-body">
                   <p>
                     In 2021, we proudly founded an Indian competitive robotics team and began competing at national-level events. As we built robots, faced challenges, and represented ourselves on bigger platforms, we discovered something that went beyond winning competitions. We realised that India&apos;s competitive robotics ecosystem lacked a standardised and structured foundation. Competition rules, robot specifications, arena designs, and building standards varied from event to event, making it difficult for teams to prepare, innovate, and compete on equal grounds.
@@ -193,7 +193,7 @@ const About = () => {
               <p>Global Robotics Academy is built by STEMSAGE Techworld LLP</p>
             </div>
             <div className="about-backed-logo">
-              <img src="/stemsage-logo.png" alt="STEMSAGE Techworld LLP" />
+              <img src="/stemsage-logo.jpg" alt="STEMSAGE Techworld LLP" />
             </div>
           </div>
         </div>
