@@ -191,7 +191,7 @@ const Programs = () => {
       {/* 01 · ONLINE COURSES */}
       <section id="online-courses" className="prog-section-light">
         <div className="wrap">
-          <span className="prog-section-kicker">01 &middot; ONLINE COURSES</span>
+          <span className="prog-section-kicker">ONLINE COURSES</span>
           <h2 className="prog-section-title">
             Master classes &amp; workshops, from
             <br />
@@ -234,7 +234,7 @@ const Programs = () => {
         <div className="wrap">
           <div className="prog-feature-grid">
             <div className="prog-feature-copy">
-              <span className="prog-section-kicker">02 &middot; SOCIETY RESIDENTIAL PROGRAM</span>
+              <span className="prog-section-kicker">SOCIETY RESIDENTIAL PROGRAM</span>
               <h2>
                 Robotics, right inside your
                 <br />
@@ -267,7 +267,7 @@ const Programs = () => {
         <div className="wrap">
           <div className="prog-feature-grid">
             <div className="prog-feature-copy">
-              <span className="prog-section-kicker is-orange">03 &middot; 1:1 ROBOTICS GUIDANCE CLASSES</span>
+              <span className="prog-section-kicker">1:1 ROBOTICS GUIDANCE CLASSES</span>
               <h2>
                 Personal mentoring, at your
                 <br />
@@ -276,18 +276,18 @@ const Programs = () => {
               <p>
                 One student. One mentor. A plan built around their goals &mdash; from basics to competition prep.
               </p>
-              <ul className="prog-check-list is-orange">
+              <ul className="prog-check-list is-cyan">
                 <li>Personalised learning plan</li>
                 <li>Flexible timings, online or offline</li>
                 <li>Competition-specific guidance</li>
                 <li>Regular progress updates for parents</li>
               </ul>
-              <Link to="/contact" className="prog-feature-btn is-orange">
+              <Link to="/contact" className="prog-feature-btn is-cyan">
                 Enquire Now &rarr;
               </Link>
             </div>
 
-            <div className="prog-photo-placeholder is-orange">
+            <div className="prog-photo-placeholder is-cyan">
               <i className="fa-solid fa-user-group" aria-hidden="true"></i>
               <span>[PHOTO &mdash; mentor with student]</span>
             </div>
@@ -295,17 +295,17 @@ const Programs = () => {
         </div>
       </section>
 
-      {/* 04 · OFFLINE COMPETITIVE ROBOTICS WORKSHOPS */}
-      <section id="offline-workshops" className="prog-section-dark">
+      {/* OFFLINE COMPETITIVE ROBOTICS WORKSHOPS */}
+      <section id="offline-workshops" className="prog-section-light">
         <div className="wrap">
-          <span className="prog-section-kicker">04 &middot; OFFLINE COMPETITIVE ROBOTICS WORKSHOPS</span>
-          <h2 className="prog-section-title is-white">
+          <span className="prog-section-kicker">OFFLINE COMPETITIVE ROBOTICS WORKSHOPS</span>
+          <h2 className="prog-section-title">
             Build it. Test it. Take it to the arena.
           </h2>
 
           <div className="prog-cards-grid">
             {OFFLINE_WORKSHOPS.map((ws) => (
-              <article key={ws.title} className="prog-card-dark">
+              <article key={ws.title} className="prog-card-light">
                 <div className="prog-card-art">
                   <ProgramIllustration kind={ws.kind} />
                   <span className="prog-age-circle" title={`Age group: ${ws.age}`}>
@@ -313,10 +313,10 @@ const Programs = () => {
                   </span>
                 </div>
                 <div className="prog-card-toprow">
-                  <span className="prog-card-icon is-dark-blue" aria-hidden="true">
+                  <span className="prog-card-icon" aria-hidden="true">
                     <i className={ws.icon}></i>
                   </span>
-                  <span className="prog-badge is-offline">Offline</span>
+                  <span className="prog-badge">Offline</span>
                 </div>
                 <h3>{ws.title}</h3>
                 <p className="prog-card-desc">{ws.description}</p>
