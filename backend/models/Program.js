@@ -6,6 +6,36 @@ const programSchema = new mongoose.Schema({
     required: true,
     trim: true
   },
+  slug: {
+    type: String,
+    trim: true,
+    default: ''
+  },
+  section: {
+    type: String,
+    trim: true,
+    default: 'Online Courses'
+  },
+  badge: {
+    type: String,
+    trim: true,
+    default: 'Online'
+  },
+  variant: {
+    type: String,
+    trim: true,
+    default: 'online'
+  },
+  kind: {
+    type: String,
+    trim: true,
+    default: 'arduino'
+  },
+  tagline: {
+    type: String,
+    trim: true,
+    default: ''
+  },
   description: {
     type: String,
     required: true,
@@ -13,7 +43,7 @@ const programSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    required: true,
+    default: 'Robotics',
     trim: true
   },
   duration: {
@@ -24,6 +54,22 @@ const programSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  price: {
+    type: String,
+    default: ''
+  },
+  priceNote: {
+    type: String,
+    default: ''
+  },
+  rating: {
+    type: String,
+    default: '4.9'
+  },
+  ratingCount: {
+    type: String,
+    default: '120+'
+  },
   skillLevel: {
     type: String,
     default: ''
@@ -32,6 +78,33 @@ const programSchema = new mongoose.Schema({
     type: String,
     default: 'fa-solid fa-robot'
   },
+  highlights: [{
+    type: String
+  }],
+  overview: [{
+    type: String
+  }],
+  studentGains: [{
+    type: String
+  }],
+  programEnables: [{
+    type: String
+  }],
+  phases: [{
+    number: String,
+    title: String,
+    subtitle: String,
+    topics: [{ type: String }]
+  }],
+  implementation: {
+    totalDuration: { type: String, default: '' },
+    format: { type: String, default: '' },
+    batchSize: { type: String, default: '' },
+    mode: { type: String, default: '' }
+  },
+  images: [{
+    type: String
+  }],
   features: [{
     type: String
   }],

@@ -1,10 +1,52 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
 import ProgramIllustration from '../components/ProgramIllustration.jsx';
-import { ONLINE_COURSES, OFFLINE_WORKSHOPS } from '../data/courseDetails';
+import { ONLINE_COURSES, OFFLINE_WORKSHOPS, normalizeCourseRecord } from '../data/courseDetails';
+import { programsAPI } from '../services/api';
 
 const Programs = () => {
+  const [onlineCourses, setOnlineCourses] = useState(ONLINE_COURSES);
+  const [offlineWorkshops, setOfflineWorkshops] = useState(OFFLINE_WORKSHOPS);
+
+  useEffect(() => {
+    const loadCourses = async () => {
+      try {
+        const res = await programsAPI.getAll();
+        if (!Array.isArray(res.data) || res.data.length === 0) return;
+
+        const dbCourses = res.data
+          .filter((item) => item.section === 'Online Courses' || item.section === 'Offline Competitive Robotics Workshops' || item.slug)
+          .map(normalizeCourseRecord)
+          .filter(Boolean);
+
+        if (dbCourses.length === 0) return;
+
+        const mergeList = (defaults, sectionName) => {
+          const dbForSection = dbCourses.filter((c) => c.section === sectionName);
+          if (dbForSection.length === 0) return defaults;
+
+          const usedSlugs = new Set();
+          const merged = defaults.map((def) => {
+            const match = dbForSection.find((c) => c.slug === def.slug || c.title.toLowerCase() === def.title.toLowerCase());
+            if (match) {
+              usedSlugs.add(match.slug);
+              return match;
+            }
+            return def;
+          });
+          const extras = dbForSection.filter((c) => !usedSlugs.has(c.slug));
+          return [...merged, ...extras];
+        };
+
+        setOnlineCourses(mergeList(ONLINE_COURSES, 'Online Courses'));
+        setOfflineWorkshops(mergeList(OFFLINE_WORKSHOPS, 'Offline Competitive Robotics Workshops'));
+      } catch (err) {
+        console.error('Using default courses:', err);
+      }
+    };
+    loadCourses();
+  }, []);
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -56,7 +98,7 @@ const Programs = () => {
           </h2>
 
           <div className="prog-cards-grid">
-            {ONLINE_COURSES.map((course) => (
+            {onlineCourses.map((course) => (
               <article key={course.title} className="prog-card-light">
                 <div className="prog-card-art">
                   <ProgramIllustration kind={course.kind} />
@@ -68,9 +110,14 @@ const Programs = () => {
                   <span className={`prog-card-icon ${course.variant === 'advanced' ? 'is-dark' : ''}`} aria-hidden="true">
                     <i className={course.icon}></i>
                   </span>
-                  <span className={`prog-badge ${course.variant === 'advanced' ? 'is-advanced' : ''}`}>
-                    {course.badge}
-                  </span>
+                  <div className="prog-card-badges-right">
+                    <span className="prog-rating-pill" title="Course Rating">
+                      <i className="fa-solid fa-star" aria-hidden="true"></i> {course.rating || '4.9'}
+                    </span>
+                    <span className={`prog-badge ${course.variant === 'advanced' ? 'is-advanced' : ''}`}>
+                      {course.badge}
+                    </span>
+                  </div>
                 </div>
                 <h3>{course.title}</h3>
                 <p className="prog-card-desc">{course.description}</p>
@@ -163,7 +210,7 @@ const Programs = () => {
           </h2>
 
           <div className="prog-cards-grid">
-            {OFFLINE_WORKSHOPS.map((ws) => (
+            {offlineWorkshops.map((ws) => (
               <article key={ws.title} className="prog-card-light">
                 <div className="prog-card-art">
                   <ProgramIllustration kind={ws.kind} />
@@ -175,7 +222,12 @@ const Programs = () => {
                   <span className="prog-card-icon" aria-hidden="true">
                     <i className={ws.icon}></i>
                   </span>
-                  <span className="prog-badge">Offline</span>
+                  <div className="prog-card-badges-right">
+                    <span className="prog-rating-pill" title="Course Rating">
+                      <i className="fa-solid fa-star" aria-hidden="true"></i> {ws.rating || '4.9'}
+                    </span>
+                    <span className="prog-badge">Offline</span>
+                  </div>
                 </div>
                 <h3>{ws.title}</h3>
                 <p className="prog-card-desc">{ws.description}</p>

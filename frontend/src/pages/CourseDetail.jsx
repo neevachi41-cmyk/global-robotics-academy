@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
 import ProgramIllustration from '../components/ProgramIllustration.jsx';
-import { getCourseBySlug } from '../data/courseDetails';
-import { contactAPI } from '../services/api';
+import { getCourseBySlug, normalizeCourseRecord } from '../data/courseDetails';
+import { contactAPI, programsAPI } from '../services/api';
 
 const STANDARD_FAQS = [
   {
@@ -26,7 +26,27 @@ const STANDARD_FAQS = [
 
 const CourseDetail = () => {
   const { slug } = useParams();
-  const course = getCourseBySlug(slug);
+  const [course, setCourse] = useState(() => getCourseBySlug(slug));
+
+  useEffect(() => {
+    const fallback = getCourseBySlug(slug);
+    setCourse(fallback);
+
+    const loadCourseFromApi = async () => {
+      try {
+        const res = await programsAPI.getAll();
+        if (!Array.isArray(res.data)) return;
+        const normalized = res.data.map(normalizeCourseRecord).filter(Boolean);
+        const match = normalized.find((c) => c.slug === slug);
+        if (match) {
+          setCourse(match);
+        }
+      } catch (err) {
+        console.error('Using default course detail:', err);
+      }
+    };
+    loadCourseFromApi();
+  }, [slug]);
 
   const [openPhase, setOpenPhase] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
@@ -109,6 +129,9 @@ const CourseDetail = () => {
                 </span>
                 <span className="cd-pill">Age group: {course.age}</span>
                 <span className="cd-pill">Duration: {course.duration}</span>
+                <span className="cd-pill cd-rating-pill">
+                  <i className="fa-solid fa-star" aria-hidden="true"></i> {course.rating || '4.9'} ({course.ratingCount || '120+'} reviews)
+                </span>
               </div>
 
               <h1>{course.title}</h1>
@@ -154,6 +177,14 @@ const CourseDetail = () => {
             <div className="cd-enquiry-card">
               <div className="cd-hero-art-box cd-hero-art-compact">
                 <ProgramIllustration kind={course.kind} />
+              </div>
+
+              <div className="cd-price-bar">
+                <div>
+                  <span className="cd-price-label">Course Fee</span>
+                  <strong className="cd-price-value">{course.price}</strong>
+                </div>
+                <span className="cd-price-note">{course.priceNote}</span>
               </div>
 
               <div className="cd-enquiry-form-wrap">
@@ -320,6 +351,38 @@ const CourseDetail = () => {
               <span className="cd-impl-label">Mode</span>
               <strong>{course.implementation.mode}</strong>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Course Photos & Highlights */}
+      <section className="cd-section">
+        <div className="wrap">
+          <span className="cd-kicker">COURSE GALLERY</span>
+          <h2>Photos &amp; Project Highlights</h2>
+          <div className="cd-gallery-grid">
+            {Array.isArray(course.images) && course.images.length > 0 ? (
+              course.images.map((imgSrc, idx) => (
+                <div key={idx} className="cd-gallery-card">
+                  <img src={imgSrc} alt={`${course.title} highlight ${idx + 1}`} />
+                </div>
+              ))
+            ) : (
+              <>
+                <div className="cd-gallery-slot">
+                  <i className="fa-regular fa-image" aria-hidden="true"></i>
+                  <span>[PHOTO &mdash; Hands-On Session]</span>
+                </div>
+                <div className="cd-gallery-slot">
+                  <i className="fa-regular fa-image" aria-hidden="true"></i>
+                  <span>[PHOTO &mdash; Student Project Build]</span>
+                </div>
+                <div className="cd-gallery-slot">
+                  <i className="fa-regular fa-image" aria-hidden="true"></i>
+                  <span>[PHOTO &mdash; Mentor Guidance / Showcase]</span>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>

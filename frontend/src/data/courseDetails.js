@@ -26,6 +26,8 @@ export const ONLINE_COURSES = [
     description: 'Build real circuits and program microcontrollers from first blink to full projects.',
     age: '11+',
     duration: '1 Week',
+    price: '₹1,999',
+    priceNote: 'Live sessions & certificate',
     highlights: ['20+ Projects', 'Practical Kit', '4-Step Learning', 'Certified Program'],
     overview: [
       'The Arduino Master Class is a structured, hands-on embedded systems program designed to introduce school students to electronics, programming, and applied engineering in a practical and age-appropriate manner.',
@@ -135,6 +137,8 @@ export const ONLINE_COURSES = [
     description: 'Connect sensors and devices to the internet and build smart, connected projects.',
     age: '14+',
     duration: '2 Week',
+    price: '₹2,999',
+    priceNote: 'Live sessions & certificate',
     highlights: ['Smart Home Projects', 'Wi-Fi & Cloud', 'Live Telemetry', 'Certified Program'],
     overview: [
       'The IoT Master Class introduces students to the Internet of Things by connecting physical sensors and actuators to cloud dashboards and mobile interfaces.',
@@ -206,6 +210,8 @@ export const ONLINE_COURSES = [
     description: 'Design, code and publish your own playable games.',
     age: '10+',
     duration: '2 Week',
+    price: '₹2,999',
+    priceNote: 'Live sessions & certificate',
     highlights: ['Playable 2D Games', 'Game Physics & Logic', 'Level Design', 'Certified Program'],
     overview: [
       'The Game Development Workshop transforms students from players into creators by teaching the complete workflow of designing, coding, testing, and publishing interactive games.',
@@ -275,6 +281,8 @@ export const ONLINE_COURSES = [
     description: 'Block-based coding that makes programming logic fun for young learners.',
     age: '8+',
     duration: '1 Week',
+    price: '₹1,999',
+    priceNote: 'Live sessions & certificate',
     highlights: ['Block-Based Logic', 'Animations & Stories', 'Mini Games', 'Certified Program'],
     overview: [
       'The Scratch Programming Workshop introduces young learners to programming logic without syntax barriers, using colorful drag-and-drop blocks to build interactive stories, animations, and games.',
@@ -343,6 +351,8 @@ export const ONLINE_COURSES = [
     description: 'Hands-on introduction to Artificial Intelligence and Machine Learning.',
     age: '10+',
     duration: '1 Week',
+    price: '₹1,999',
+    priceNote: 'Live sessions & certificate',
     highlights: ['Image & Pose Models', 'Data Training', 'AI Ethics', 'Certified Program'],
     overview: [
       'The AIML Workshop demystifies Artificial Intelligence and Machine Learning for school students through hands-on experiments with image, sound, and pose recognition.',
@@ -411,6 +421,8 @@ export const ONLINE_COURSES = [
     description: 'Explore rockets, satellites and space science through activities and builds.',
     age: '10+',
     duration: '1 Week',
+    price: '₹1,999',
+    priceNote: 'Live sessions & certificate',
     highlights: ['Rocketry Basics', 'Satellite Models', 'Orbital Mechanics', 'Certified Program'],
     overview: [
       'The Space Learning Workshop takes students on an exciting engineering journey through rocketry, satellites, rovers, and planetary exploration.',
@@ -479,6 +491,8 @@ export const ONLINE_COURSES = [
     description: 'Go beyond the basics: advanced sensors, communication protocols and complete embedded projects.',
     age: '18+',
     duration: '30+ hrs',
+    price: '₹4,999',
+    priceNote: '30+ hrs live engineering + certificate',
     highlights: ['I2C / SPI / UART', 'Interrupts & Timers', 'Full Embedded Build', 'Certified Program'],
     overview: [
       'Arduino Master Class (Advanced) is an intensive 30+ hour engineering program built for college students and advanced makers ready to move beyond beginner sketches into production-grade embedded design.',
@@ -549,6 +563,8 @@ export const ONLINE_COURSES = [
     description: 'Build cloud-connected systems with dashboards, remote control and real-time data.',
     age: '18+',
     duration: '30+ hrs',
+    price: '₹4,999',
+    priceNote: '30+ hrs live engineering + certificate',
     highlights: ['MQTT & REST APIs', 'Real-Time Dashboards', 'OTA Updates', 'Certified Program'],
     overview: [
       'IoT Master Class (Advanced) trains engineering students and developers to architect scalable, cloud-connected hardware systems with real-time telemetry and remote actuation.',
@@ -618,6 +634,8 @@ export const ONLINE_COURSES = [
     description: 'Design robots that sense, decide and navigate on their own, from sensors to path planning.',
     age: '18+',
     duration: '30+ hrs',
+    price: '₹4,999',
+    priceNote: '30+ hrs live engineering + certificate',
     highlights: ['PID & Odometry', 'Obstacle Avoidance', 'Path Planning', 'Certified Program'],
     overview: [
       'The Autonomous Robotics Master Class equips advanced students with the algorithms and control architectures behind self-navigating mobile robots.',
@@ -690,6 +708,8 @@ export const OFFLINE_WORKSHOPS = [
     description: 'Build fast, controllable race robots and gripper bots for pick-and-place challenges.',
     age: '8+',
     duration: '12+ hrs',
+    price: '₹2,499',
+    priceNote: 'Per student • Kits & arena access',
     highlights: ['Chassis & Drivetrain', 'Gripper Mechanism', 'Arena Time Trials', 'Certified Program'],
     overview: [
       'The RoboRace & Pick and Place Workshop is an action-packed, hands-on offline training program where students build high-speed wired/wireless robots and mechanical gripper arms.',
@@ -759,6 +779,8 @@ export const OFFLINE_WORKSHOPS = [
     description: 'Design robots that push, defend and score on real competition arenas.',
     age: '10+',
     duration: '12+ hrs',
+    price: '₹2,499',
+    priceNote: 'Per student • Kits & arena access',
     highlights: ['High-Torque Drive', 'Wedge & Dribbler', 'Arena Matches', 'Certified Program'],
     overview: [
       'The RoboSoccer & RoboSumo Workshop focuses on high-traction, high-torque robot engineering designed for head-to-head arena matches.',
@@ -828,6 +850,8 @@ export const OFFLINE_WORKSHOPS = [
     description: 'Program autonomous robots with sensors to follow lines and solve mazes.',
     age: '14+',
     duration: '12+ hrs',
+    price: '₹2,499',
+    priceNote: 'Per student • Kits & arena access',
     highlights: ['IR Sensor Array', 'PID Tuning', 'Maze Logic', 'Certified Program'],
     overview: [
       'The Line Follower & Maze Solver Workshop teaches students how to build and program fully autonomous robots capable of high-speed line tracking and intersection-based maze solving.',
@@ -897,6 +921,8 @@ export const OFFLINE_WORKSHOPS = [
     description: 'Engineer strong, safe combat robots for battle competitions.',
     age: '14+',
     duration: '12+ hrs',
+    price: '₹2,499',
+    priceNote: 'Per student • Kits & arena access',
     highlights: ['Armor & Frame', 'Weapon Safety', 'High-Power Drive', 'Certified Program'],
     overview: [
       'The Robo Wars Workshop introduces students to the engineering discipline behind combat robotics—structural armor, high-current motor driving, weapon mechanics, and strict arena safety protocols.',
@@ -966,6 +992,8 @@ export const OFFLINE_WORKSHOPS = [
     description: 'Assemble, calibrate and fly your own drone.',
     age: '14+',
     duration: '12+ hrs',
+    price: '₹2,499',
+    priceNote: 'Per student • Kits & flight zone',
     highlights: ['Quadcopter Build', 'Flight Controller', 'PID & Calibration', 'Certified Program'],
     overview: [
       'The Drone Workshop gives students complete hands-on experience building, configuring, calibrating, and flying a multi-rotor drone.',
@@ -1035,6 +1063,8 @@ export const OFFLINE_WORKSHOPS = [
     description: 'A workshop designed around your school, college or event’s needs.',
     age: 'Customised',
     duration: 'Customised',
+    price: 'Custom Quote',
+    priceNote: 'Tailored for schools, colleges & events',
     highlights: ['Custom Syllabus', 'Full Kits & Mentors', 'Flexible Duration', 'Certified Program'],
     overview: [
       'The Customised Robotics Workshop is built specifically around your institution’s academic calendar, student skill level, event theme, or tech-fest goals.',
@@ -1097,3 +1127,117 @@ export const OFFLINE_WORKSHOPS = [
 export const ALL_COURSES = [...ONLINE_COURSES, ...OFFLINE_WORKSHOPS];
 
 export const getCourseBySlug = (slug) => ALL_COURSES.find((c) => c.slug === slug);
+
+
+export const slugifyCourseTitle = (text = '') =>
+  text
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+export const normalizeCourseRecord = (item) => {
+  if (!item) return null;
+  const title = item.title || item.name || 'Untitled Course';
+  const slug = item.slug || slugifyCourseTitle(title);
+  const baseMatch = ALL_COURSES.find((c) => c.slug === slug || c.title.toLowerCase() === title.toLowerCase());
+
+  const badge = item.badge || baseMatch?.badge || (item.section === 'Offline Competitive Robotics Workshops' ? 'Offline' : 'Online');
+  const variant =
+    item.variant ||
+    baseMatch?.variant ||
+    (badge.toLowerCase().includes('advanced') ? 'advanced' : badge.toLowerCase().includes('offline') ? 'offline' : 'online');
+
+  const section =
+    item.section ||
+    baseMatch?.section ||
+    (variant === 'offline' ? 'Offline Competitive Robotics Workshops' : 'Online Courses');
+
+  const age = item.age || item.ageGroup || baseMatch?.age || '10+';
+  const duration = item.duration || baseMatch?.duration || '1 Week';
+  const defaultEdu = buildStandardEducation(title, 'Robotics, AI, and Automation');
+
+  return {
+    ...baseMatch,
+    ...item,
+    slug,
+    title,
+    name: item.name || title,
+    section,
+    kind: item.kind || baseMatch?.kind || 'arduino',
+    icon: item.icon || baseMatch?.icon || 'fa-solid fa-robot',
+    badge,
+    variant,
+    tagline: item.tagline || baseMatch?.tagline || 'Hands-On Learning & Real-World Engineering.',
+    description: item.description || baseMatch?.description || '',
+    age,
+    ageGroup: age,
+    duration,
+    price: item.price || baseMatch?.price || '₹1,999',
+    priceNote: item.priceNote || baseMatch?.priceNote || 'Live sessions & certificate',
+    rating: item.rating || baseMatch?.rating || '4.9',
+    ratingCount: item.ratingCount || baseMatch?.ratingCount || '120+',
+    highlights:
+      Array.isArray(item.highlights) && item.highlights.length > 0
+        ? item.highlights
+        : Array.isArray(item.features) && item.features.length > 0
+          ? item.features
+          : baseMatch?.highlights || ['Hands-On Projects', 'Mentor Support', 'Practical Learning', 'Certified Program'],
+    overview:
+      Array.isArray(item.overview) && item.overview.length > 0
+        ? item.overview
+        : baseMatch?.overview || [item.description || `${title} is a structured, hands-on STEM and robotics program.`],
+    studentGains:
+      Array.isArray(item.studentGains) && item.studentGains.length > 0
+        ? item.studentGains
+        : baseMatch?.studentGains || defaultEdu.studentGains,
+    programEnables:
+      Array.isArray(item.programEnables) && item.programEnables.length > 0
+        ? item.programEnables
+        : baseMatch?.programEnables || defaultEdu.programEnables,
+    phases:
+      Array.isArray(item.phases) && item.phases.length > 0
+        ? item.phases
+        : baseMatch?.phases || [
+            {
+              number: 'Phase 1',
+              title: 'Foundations & Setup',
+              subtitle: 'Core concepts and tool readiness.',
+              topics: ['Introduction to core concepts', 'Environment & safety setup', 'First guided build'],
+            },
+            {
+              number: 'Phase 2',
+              title: 'Core Hands-On Skills',
+              subtitle: 'Building practical fluency through guided tasks.',
+              topics: ['Component / logic integration', 'Guided exercises', 'Debugging basics'],
+            },
+            {
+              number: 'Phase 3',
+              title: 'Applied Mini Project',
+              subtitle: 'Combining skills into a working system.',
+              topics: ['Designing a mini project', 'Testing & iteration', 'Mentor feedback'],
+            },
+            {
+              number: 'Phase 4',
+              title: 'Challenge & Optimization',
+              subtitle: 'Improving reliability and performance.',
+              topics: ['Edge-case handling', 'Performance tuning', 'Peer review'],
+            },
+            {
+              number: 'Phase 5',
+              title: 'Final Showcase',
+              subtitle: 'Presenting the completed project.',
+              topics: ['Project demonstration', 'Documentation & Q&A', 'Certification'],
+            },
+          ],
+    implementation: {
+      totalDuration: item.implementation?.totalDuration || baseMatch?.implementation?.totalDuration || duration,
+      format: item.implementation?.format || baseMatch?.implementation?.format || 'Live Interactive Sessions',
+      batchSize: item.implementation?.batchSize || baseMatch?.implementation?.batchSize || 'Mentored Small Batches',
+      mode: item.implementation?.mode || baseMatch?.implementation?.mode || (variant === 'offline' ? 'On-Campus / GRA Lab' : 'Online'),
+    },
+    images: Array.isArray(item.images) ? item.images.filter(Boolean) : [],
+  };
+};
