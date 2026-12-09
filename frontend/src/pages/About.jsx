@@ -109,13 +109,7 @@ const About = () => {
                     In 2021, we proudly founded an Indian competitive robotics team and began competing at national-level events. As we built robots, faced challenges, and represented ourselves on bigger platforms, we discovered something that went beyond winning competitions. We realised that India&apos;s competitive robotics ecosystem lacked a standardised and structured foundation. Competition rules, robot specifications, arena designs, and building standards varied from event to event, making it difficult for teams to prepare, innovate, and compete on equal grounds.
                   </p>
                   <p>
-                    We also dreamed of taking our robots to international competitions, but finding the right guidance, mentorship, and pathways was another challenge. We knew that countless talented students across India were facing the same barriers, with potential that often remained unexplored simply because they lacked the right platform.
-                  </p>
-                  <p>
-                    That realisation became the foundation of Global Robotics Academy (GRA).
-                  </p>
-                  <p>
-                    We envisioned a platform where students don&apos;t just learn robotics but build, innovate, compete, and represent themselves on national and international stages. At GRA, we are building a competitive robotics ecosystem backed by structured training, standardised infrastructure, expert mentorship, and globally aligned competition pathways.
+                    We also dreamed of taking our robots to international competitions, but finding the right guidance, mentorship, and pathways was another challenge. We knew that countless talented students across India were facing the same barriers, with potential that often remained unexplored simply because they lacked the right platform. That realisation became the foundation of Global Robotics Academy (GRA). We envisioned a platform where students don&apos;t just learn robotics but build, innovate, compete, and represent themselves on national and international stages. At GRA, we are building a competitive robotics ecosystem backed by structured training, standardised infrastructure, expert mentorship, and globally aligned competition pathways.
                   </p>
                 </div>
               </div>
@@ -129,9 +123,6 @@ const About = () => {
               <blockquote>
                 &ldquo;We believe the right platform can give wings to your child&apos;s imagination.&rdquo;
               </blockquote>
-              <p>
-                At GRA, we are building students &mdash; and India&apos;s national robotics infrastructure &mdash; to global standards, so the next generation never has to find their way alone.
-              </p>
             </div>
           </div>
         </div>
