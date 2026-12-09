@@ -129,7 +129,7 @@ export const ONLINE_COURSES = [
         name: 'Complete Arduino Learning Kit',
         price: '₹1,499',
         description: 'Official STEMSAGE Complete Arduino Learning Kit with Arduino UNO R3, sensors, servo, OLED display, breadboard, jumper wires, and power supply.',
-        image: '/kit-arduino.jpg',
+        image: '/kit-arduino.png',
       },
     ],
   },
@@ -197,6 +197,14 @@ export const ONLINE_COURSES = [
       batchSize: 'Mentored Small Batches',
       mode: 'Online with Hardware Kit',
     },
+    addonKits: [
+      {
+        name: 'Embedded System & IoT Starter Kit',
+        price: '₹1,999',
+        description: 'Complete IoT starter kit with Wi-Fi development board, environment sensors, relay module, breadboard, and wiring accessories for building connected smart projects.',
+        image: '/kit-iot.png',
+      },
+    ],
     toolkit: [
       { sr: 1, name: 'ESP8266 / ESP32 Wi-Fi Development Board', qty: 1 },
       { sr: 2, name: 'DHT11 Temperature & Humidity Sensor', qty: 1 },
@@ -563,7 +571,7 @@ export const ONLINE_COURSES = [
         name: 'Complete Arduino Learning Kit',
         price: '₹2,499',
         description: 'Complete Arduino embedded hardware kit with microcontroller board, sensors, motor drivers, display module, and wiring accessories.',
-        image: '/kit-arduino.jpg',
+        image: '/kit-arduino.png',
       },
     ],
   },
@@ -631,6 +639,14 @@ export const ONLINE_COURSES = [
       batchSize: 'Focused Engineering Cohort',
       mode: 'Online',
     },
+    addonKits: [
+      {
+        name: 'Embedded System & IoT Starter Kit',
+        price: '₹2,999',
+        description: 'Advanced IoT hardware kit with ESP32 Wi-Fi + BLE board, multi-sensor pack, optocoupler relay module, and cloud dashboard sandbox access.',
+        image: '/kit-iot.png',
+      },
+    ],
     toolkit: [
       { sr: 1, name: 'ESP32 DevKit V1 Wi-Fi + BLE Board', qty: 1 },
       { sr: 2, name: 'BME280 / Ultrasonic / Current Sensor Pack', qty: 1 },

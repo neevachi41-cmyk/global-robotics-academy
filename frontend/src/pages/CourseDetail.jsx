@@ -412,12 +412,54 @@ const CourseDetail = () => {
           <div className="wrap">
             <span className="cd-kicker">ADD-ON KIT</span>
             <h2>Project Hardware Kit Available to Purchase</h2>
-            <div className={`cd-kits-grid ${course.addonKits.length === 1 ? 'is-single' : ''}`}>
+            <div className="cd-kit-showcase-list">
               {course.addonKits.map((kit, idx) => {
                 const isSelected = selectedKits.includes(kit.name);
+                const boxItems = Array.isArray(course.toolkit) ? course.toolkit.slice(0, 8) : [];
                 return (
-                  <article key={kit.name || idx} className={`cd-kit-card ${isSelected ? 'is-selected' : ''}`}>
-                    <div className="cd-kit-media">
+                  <article key={kit.name || idx} className={`cd-kit-showcase ${isSelected ? 'is-selected' : ''}`}>
+                    <div className="cd-kit-showcase-info">
+                      <span className="cd-kit-tag">
+                        <i className="fa-solid fa-box-open" aria-hidden="true"></i> Official Course Kit
+                      </span>
+                      <h3>{kit.name}</h3>
+                      <div className="cd-kit-showcase-price">
+                        <strong>{kit.price}</strong>
+                        <span>Inclusive of all components</span>
+                      </div>
+                      <p>{kit.description}</p>
+
+                      {boxItems.length > 0 && (
+                        <div className="cd-kit-box">
+                          <span className="cd-kit-box-title">What&rsquo;s in the box</span>
+                          <ul>
+                            {boxItems.map((item) => (
+                              <li key={item.sr || item.name}>
+                                <i className="fa-solid fa-check" aria-hidden="true"></i>
+                                {item.name}
+                                {item.qty && typeof item.qty === 'number' && item.qty > 1 ? ` × ${item.qty}` : ''}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      <div className="cd-kit-perks">
+                        <span><i className="fa-solid fa-truck-fast" aria-hidden="true"></i> Doorstep Delivery</span>
+                        <span><i className="fa-solid fa-shield-halved" aria-hidden="true"></i> Tested Components</span>
+                        <span><i className="fa-solid fa-book-open" aria-hidden="true"></i> Project Guide Included</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        className={`cd-kit-btn cd-kit-showcase-btn ${isSelected ? 'is-selected' : ''}`}
+                        onClick={() => toggleKit(kit.name)}
+                      >
+                        {isSelected ? 'Added to Enquiry ✓' : 'Add Kit to Enquiry +'}
+                      </button>
+                    </div>
+
+                    <div className="cd-kit-showcase-media">
                       {kit.image ? (
                         <img src={kit.image} alt={kit.name} />
                       ) : (
@@ -426,22 +468,6 @@ const CourseDetail = () => {
                           <span>[KIT PHOTO]</span>
                         </div>
                       )}
-                    </div>
-                    <div className="cd-kit-body">
-                      <div className="cd-kit-top">
-                        <h3>{kit.name}</h3>
-                        <span className="cd-kit-price">{kit.price}</span>
-                      </div>
-                      <p>{kit.description}</p>
-                      <div className="cd-kit-actions">
-                        <button
-                          type="button"
-                          className={`cd-kit-btn ${isSelected ? 'is-selected' : ''}`}
-                          onClick={() => toggleKit(kit.name)}
-                        >
-                          {isSelected ? 'Added to Enquiry ✓' : 'Add Kit to Enquiry +'}
-                        </button>
-                      </div>
                     </div>
                   </article>
                 );
