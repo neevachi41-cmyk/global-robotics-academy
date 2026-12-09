@@ -24,12 +24,27 @@ const STANDARD_FAQS = [
   },
 ];
 
+const FREE_TRIAL_ALERTS = {
+  'society-residential-program': {
+    badge: 'FREE TRIAL AVAILABLE',
+    title: 'Society Residential Program',
+    message: 'Book a FREE trial robotics session inside your housing society — kits & mentors provided by GRA.',
+  },
+  '1-on-1-robotics-guidance': {
+    badge: 'FREE TRIAL AVAILABLE',
+    title: '1:1 Robotics Guidance Classes',
+    message: 'Claim a FREE 1:1 trial class with a dedicated mentor tailored to your child’s pace and goals.',
+  },
+};
+
 const CourseDetail = () => {
   const { slug } = useParams();
   const [course, setCourse] = useState(() => normalizeCourseRecord(getCourseBySlug(slug)));
   const [selectedKits, setSelectedKits] = useState([]);
+  const [showTrialAlert, setShowTrialAlert] = useState(() => Boolean(FREE_TRIAL_ALERTS[slug]));
 
   useEffect(() => {
+    setShowTrialAlert(Boolean(FREE_TRIAL_ALERTS[slug]));
     const fallback = normalizeCourseRecord(getCourseBySlug(slug));
     setCourse(fallback);
     setSelectedKits([]);
@@ -124,8 +139,46 @@ const CourseDetail = () => {
     }
   };
 
+  const trialAlertData = FREE_TRIAL_ALERTS[slug];
+
   return (
     <div className="page cd-page">
+      {showTrialAlert && trialAlertData && (
+        <aside
+          key={slug}
+          className="prog-trial-alert"
+          role="alert"
+          aria-live="polite"
+        >
+          <div className="prog-trial-alert-icon" aria-hidden="true">
+            <i className="fa-solid fa-gift"></i>
+          </div>
+          <div className="prog-trial-alert-body">
+            <span className="prog-trial-alert-badge">{trialAlertData.badge}</span>
+            <h4>{trialAlertData.title}</h4>
+            <p>{trialAlertData.message}</p>
+            <button
+              type="button"
+              className="prog-trial-alert-cta"
+              style={{ border: 'none', cursor: 'pointer' }}
+              onClick={() => {
+                setShowTrialAlert(false);
+                scrollToSection('course-enquiry-top');
+              }}
+            >
+              Book Free Trial &rarr;
+            </button>
+          </div>
+          <button
+            type="button"
+            className="prog-trial-alert-close"
+            onClick={() => setShowTrialAlert(false)}
+            aria-label="Dismiss free trial notification"
+          >
+            &times;
+          </button>
+        </aside>
+      )}
       {/* 1. Course Hero + Inline Quick Enquiry Card */}
       <section className="cd-hero" id="course-enquiry-top">
         <div className="wrap">
@@ -406,27 +459,17 @@ const CourseDetail = () => {
         </div>
       </section>
 
-      {/* 7. Add-On Kit */}
+      {/* 7. Course Hardware Kit */}
       {Array.isArray(course.addonKits) && course.addonKits.length > 0 && (
         <section className="cd-section">
           <div className="wrap">
-            <span className="cd-kicker">ADD-ON KIT</span>
-            <h2>Project Hardware Kit Available to Purchase</h2>
             <div className="cd-kit-showcase-list">
               {course.addonKits.map((kit, idx) => {
-                const isSelected = selectedKits.includes(kit.name);
                 const boxItems = Array.isArray(course.toolkit) ? course.toolkit.slice(0, 8) : [];
                 return (
-                  <article key={kit.name || idx} className={`cd-kit-showcase ${isSelected ? 'is-selected' : ''}`}>
+                  <article key={kit.name || idx} className="cd-kit-showcase">
                     <div className="cd-kit-showcase-info">
-                      <span className="cd-kit-tag">
-                        <i className="fa-solid fa-box-open" aria-hidden="true"></i> Official Course Kit
-                      </span>
                       <h3>{kit.name}</h3>
-                      <div className="cd-kit-showcase-price">
-                        <strong>{kit.price}</strong>
-                        <span>Inclusive of all components</span>
-                      </div>
                       <p>{kit.description}</p>
 
                       {boxItems.length > 0 && (
@@ -449,14 +492,6 @@ const CourseDetail = () => {
                         <span><i className="fa-solid fa-shield-halved" aria-hidden="true"></i> Tested Components</span>
                         <span><i className="fa-solid fa-book-open" aria-hidden="true"></i> Project Guide Included</span>
                       </div>
-
-                      <button
-                        type="button"
-                        className={`cd-kit-btn cd-kit-showcase-btn ${isSelected ? 'is-selected' : ''}`}
-                        onClick={() => toggleKit(kit.name)}
-                      >
-                        {isSelected ? 'Added to Enquiry ✓' : 'Add Kit to Enquiry +'}
-                      </button>
                     </div>
 
                     <div className="cd-kit-showcase-media">

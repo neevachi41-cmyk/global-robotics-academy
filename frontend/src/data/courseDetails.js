@@ -1156,7 +1156,170 @@ export const OFFLINE_WORKSHOPS = [
   },
 ];
 
-export const ALL_COURSES = [...ONLINE_COURSES, ...OFFLINE_WORKSHOPS];
+export const SPECIAL_PROGRAMS = [
+  {
+    slug: 'society-residential-program',
+    section: 'Society Residential Program',
+    kind: 'arduino',
+    icon: 'fa-solid fa-house',
+    badge: 'In-Society',
+    variant: 'offline',
+    title: 'Society Residential Program',
+    tagline: 'Robotics, right inside your housing society.',
+    description: 'We bring a structured robotics lab directly to your residential society — regular hands-on sessions, mentors, and kits close to home.',
+    age: '8+',
+    duration: 'Monthly / Quarterly',
+    price: 'Free Trial Available',
+    priceNote: 'Book a free demo session in your society',
+    highlights: ['Free Trial Session', 'In-Society Lab', 'Kits & Mentors Provided', 'Parent Showcase'],
+    overview: [
+      'The Society Residential Program brings Global Robotics Academy’s structured STEM & competitive robotics ecosystem directly into your housing society clubhouse or community hall.',
+      'Students learn in age-grouped batches with all hardware kits, sensors, tools, and experienced GRA mentors provided on-site — eliminating travel time for parents while building real engineering skills.',
+      'Each term culminates in a live society showcase event where students demonstrate working robots and projects to parents and neighbors.',
+    ],
+    ...buildStandardEducation('hands-on robotics & electronics', 'Competitive Robotics, IoT, and Engineering'),
+    phases: [
+      {
+        number: 'Phase 1',
+        title: 'Foundation & Kit Exploration',
+        subtitle: 'Hands-On Discovery: Introducing electronics, mechanical assembly, and safe lab practices right in your society.',
+        topics: [
+          'Understanding sensors, motors, microcontrollers, and power systems',
+          'Building initial guided circuits and mechanical bot frames',
+          'Logical sequencing and problem-solving through mini challenges',
+        ],
+        outcome: 'Students gain comfort with real robotics hardware in a friendly neighborhood batch.',
+      },
+      {
+        number: 'Phase 2',
+        title: 'Logic, Coding & Sensor Integration',
+        subtitle: 'Making Robots Think: Connecting code with physical movement and sensor feedback.',
+        topics: [
+          'Block-based or text programming tailored to age group',
+          'Obstacle detection, line sensing, and automated responses',
+          'Debugging hardware and software together as a team',
+        ],
+        outcome: 'Students build responsive robots capable of autonomous tasks.',
+      },
+      {
+        number: 'Phase 3',
+        title: 'Team Challenges & Mini Competitions',
+        subtitle: 'Arena Readiness: Friendly inter-batch races, tasks, and engineering iterations.',
+        topics: [
+          'Time-trial robot racing and pick-and-place tasks',
+          'Optimizing gear ratios, chassis balance, and sensor placement',
+          'Collaborative teamwork and engineering documentation',
+        ],
+        outcome: 'Students experience healthy competition and iterative improvement.',
+      },
+      {
+        number: 'Phase 4',
+        title: 'Society Showcase & Next Pathway',
+        subtitle: 'Presenting to Parents: Live demonstration of working robots and pathway to national events.',
+        topics: [
+          'Preparing project pitches and live robot demonstrations',
+          'Showcasing builds in front of parents and society residents',
+          'Guidance for national & international robotics competitions',
+        ],
+        outcome: 'Students graduate with confidence, a completed build, and a clear competitive pathway.',
+      },
+    ],
+    implementation: {
+      totalDuration: 'Weekly / Weekend Batches (Free Trial First)',
+      format: 'In-Person at Housing Society Clubhouse',
+      batchSize: 'Age-Grouped Small Batches (10–15 Students)',
+      mode: 'On-Site with GRA Kits & Mentors',
+    },
+    toolkit: [
+      { sr: 1, name: 'GRA Robotics & Electronics Kits (Provided in Session)', qty: 'Per Student' },
+      { sr: 2, name: 'Dedicated GRA Lead & Assistant Mentors', qty: 'Included' },
+      { sr: 3, name: 'Practice Tracks & Challenge Props', qty: 'Included' },
+      { sr: 4, name: 'Parent Showcase & Completion Certificate', qty: 'Included' },
+    ],
+  },
+  {
+    slug: '1-on-1-robotics-guidance',
+    section: '1:1 Robotics Guidance Classes',
+    kind: 'iot',
+    icon: 'fa-solid fa-user-group',
+    badge: '1:1 Live',
+    variant: 'online',
+    title: '1:1 Robotics Guidance Classes',
+    tagline: 'Personal mentoring, at your child’s pace.',
+    description: 'One student. One dedicated mentor. A customised robotics and STEM curriculum built around your child’s goals — from fundamentals to competition prep.',
+    age: '8+',
+    duration: 'Flexible Schedule',
+    price: 'Free Trial Available',
+    priceNote: 'Book a free 1:1 trial class with a mentor',
+    highlights: ['Free 1:1 Trial', 'Dedicated Mentor', 'Custom Pace', 'Competition Prep'],
+    overview: [
+      '1:1 Robotics Guidance Classes give your child undivided personal attention from an experienced GRA robotics mentor, online or offline.',
+      'Whether your child is a complete beginner exploring Arduino, Scratch, Python, and electronics for the first time, or a young competitor preparing for national and international robotics tournaments, the roadmap is tailored 100% to their pace.',
+      'Parents receive regular progress updates, milestone reviews, and a clear project portfolio.',
+    ],
+    ...buildStandardEducation('personalised robotics & coding', 'Competitive Robotics, Embedded Systems, and AI'),
+    phases: [
+      {
+        number: 'Phase 1',
+        title: 'Free Trial & Skill Assessment',
+        subtitle: 'Personalised Baseline: Understanding your child’s curiosity, age level, and learning style.',
+        topics: [
+          'Interactive free trial session with a dedicated GRA mentor',
+          'Evaluating comfort with logic, coding, and hardware concepts',
+          'Designing a customised 1:1 learning roadmap & schedule',
+        ],
+        outcome: 'Parents and students get a clear, tailored plan before committing.',
+      },
+      {
+        number: 'Phase 2',
+        title: 'Core Foundations at Custom Pace',
+        subtitle: 'Deep Conceptual Clarity: Mastering coding, electronics, and mechanical thinking without classroom rush.',
+        topics: [
+          'Microcontrollers (Arduino / ESP32), sensors, and actuators',
+          'Coding fundamentals in Scratch, C++, or Python based on age',
+          'Immediate 1:1 doubt resolution during live building',
+        ],
+        outcome: 'Students build strong independent problem-solving habits.',
+      },
+      {
+        number: 'Phase 3',
+        title: 'Custom Project & Prototype Building',
+        subtitle: 'From Idea to Working Prototype: Designing real-world robotics and IoT builds.',
+        topics: [
+          'Selecting capstone projects aligned with the student’s interests',
+          'Circuit design, coding logic, and iterative testing',
+          'Documenting builds for school exhibitions or portfolios',
+        ],
+        outcome: 'Students complete original, working robotics projects.',
+      },
+      {
+        number: 'Phase 4',
+        title: 'Competition Prep & Showcase',
+        subtitle: 'Arena & Olympiad Readiness: Preparing for national and international STEM competitions.',
+        topics: [
+          'Competition rulebook breakdown and strategy planning',
+          'Robot optimization, speed/accuracy tuning, and mock trials',
+          'Presentation coaching and parent progress review',
+        ],
+        outcome: 'Students are ready to represent themselves confidently on competitive stages.',
+      },
+    ],
+    implementation: {
+      totalDuration: 'Flexible Timings (Start with Free 1:1 Trial)',
+      format: '1:1 Live Online or Offline Sessions',
+      batchSize: '1 Student : 1 Dedicated Mentor',
+      mode: 'Online / Offline Customised',
+    },
+    toolkit: [
+      { sr: 1, name: 'Personalised Curriculum & Project Roadmap', qty: 1 },
+      { sr: 2, name: '1:1 Dedicated GRA Robotics Mentor', qty: 'Included' },
+      { sr: 3, name: 'Hardware Kit Guidance & Simulation Tools', qty: 'Included' },
+      { sr: 4, name: 'Regular Parent Progress Reports & Certificate', qty: 'Included' },
+    ],
+  },
+];
+
+export const ALL_COURSES = [...ONLINE_COURSES, ...OFFLINE_WORKSHOPS, ...SPECIAL_PROGRAMS];
 
 export const getCourseBySlug = (slug) => ALL_COURSES.find((c) => c.slug === slug);
 
@@ -1300,5 +1463,9 @@ export const normalizeCourseRecord = (item) => {
               image: '',
             },
           ],
+    toolkit:
+      Array.isArray(item.toolkit) && item.toolkit.length > 0
+        ? item.toolkit
+        : baseMatch?.toolkit || [],
   };
 };

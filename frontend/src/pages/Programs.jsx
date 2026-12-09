@@ -1,13 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
 import ProgramIllustration from '../components/ProgramIllustration.jsx';
 import { ONLINE_COURSES, OFFLINE_WORKSHOPS, normalizeCourseRecord } from '../data/courseDetails';
 import { programsAPI } from '../services/api';
 
+const TRIAL_ALERTS = {
+  'society-program': {
+    badge: 'FREE TRIAL AVAILABLE',
+    title: 'Society Residential Program',
+    message: 'Book a FREE trial robotics session inside your housing society — kits & mentors provided by GRA.',
+  },
+  'guidance-classes': {
+    badge: 'FREE TRIAL AVAILABLE',
+    title: '1:1 Robotics Guidance Classes',
+    message: 'Claim a FREE 1:1 trial class with a dedicated mentor tailored to your child’s pace and goals.',
+  },
+};
+
 const Programs = () => {
   const [onlineCourses, setOnlineCourses] = useState(ONLINE_COURSES);
   const [offlineWorkshops, setOfflineWorkshops] = useState(OFFLINE_WORKSHOPS);
+  const [trialAlert, setTrialAlert] = useState(null);
+  const dismissedRef = useRef(new Set());
+  const hideTimerRef = useRef(null);
 
   useEffect(() => {
     const loadCourses = async () => {
@@ -47,15 +63,81 @@ const Programs = () => {
     };
     loadCourses();
   }, []);
+  const triggerTrialAlert = (id, force = false) => {
+    const data = TRIAL_ALERTS[id];
+    if (!data) return;
+    if (!force && dismissedRef.current.has(id)) return;
+    if (force) dismissedRef.current.delete(id);
+
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    setTrialAlert({ id, ...data });
+    hideTimerRef.current = setTimeout(() => {
+      setTrialAlert((curr) => (curr?.id === id ? null : curr));
+    }, 10000);
+  };
+
+  const dismissTrialAlert = () => {
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    if (trialAlert?.id) {
+      dismissedRef.current.add(trialAlert.id);
+    }
+    setTrialAlert(null);
+  };
+
+  useEffect(() => {
+    const hashId = window.location.hash?.replace('#', '');
+    if (hashId && TRIAL_ALERTS[hashId]) {
+      triggerTrialAlert(hashId, true);
+    }
+
+    return () => {
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    };
+  }, []);
+
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    if (TRIAL_ALERTS[id]) {
+      triggerTrialAlert(id, true);
+    } else {
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      setTrialAlert(null);
+    }
   };
 
   return (
     <div className="page prog-page">
+      {trialAlert && (
+        <aside
+          key={trialAlert.id}
+          className="prog-trial-alert"
+          role="alert"
+          aria-live="polite"
+        >
+          <div className="prog-trial-alert-icon" aria-hidden="true">
+            <i className="fa-solid fa-gift"></i>
+          </div>
+          <div className="prog-trial-alert-body">
+            <span className="prog-trial-alert-badge">{trialAlert.badge}</span>
+            <h4>{trialAlert.title}</h4>
+            <p>{trialAlert.message}</p>
+            <Link to="/contact" className="prog-trial-alert-cta">
+              Book Free Trial &rarr;
+            </Link>
+          </div>
+          <button
+            type="button"
+            className="prog-trial-alert-close"
+            onClick={dismissTrialAlert}
+            aria-label="Dismiss free trial notification"
+          >
+            &times;
+          </button>
+        </aside>
+      )}
       {/* Dark Grid Hero */}
       <section className="prog-hero">
         <div className="wrap">
@@ -136,7 +218,11 @@ const Programs = () => {
       </section>
 
       {/* 02 · SOCIETY RESIDENTIAL PROGRAM */}
-      <section id="society-program" className="prog-feature-section prog-feature-cyan">
+      <section
+        id="society-program"
+        className="prog-feature-section prog-feature-cyan"
+        onClick={() => triggerTrialAlert('society-program', true)}
+      >
         <div className="wrap">
           <div className="prog-feature-grid">
             <div className="prog-feature-copy">
@@ -155,7 +241,7 @@ const Programs = () => {
                 <li>Batches grouped by age and level</li>
                 <li>Showcase events for parents</li>
               </ul>
-              <Link to="/contact" className="prog-feature-btn is-cyan">
+              <Link to="/programs/society-residential-program" className="prog-feature-btn is-cyan">
                 Enquire Now &rarr;
               </Link>
             </div>
@@ -169,7 +255,11 @@ const Programs = () => {
       </section>
 
       {/* 03 · 1:1 ROBOTICS GUIDANCE CLASSES */}
-      <section id="guidance-classes" className="prog-feature-section prog-feature-peach">
+      <section
+        id="guidance-classes"
+        className="prog-feature-section prog-feature-peach"
+        onClick={() => triggerTrialAlert('guidance-classes', true)}
+      >
         <div className="wrap">
           <div className="prog-feature-grid">
             <div className="prog-feature-copy">
@@ -188,7 +278,7 @@ const Programs = () => {
                 <li>Competition-specific guidance</li>
                 <li>Regular progress updates for parents</li>
               </ul>
-              <Link to="/contact" className="prog-feature-btn is-cyan">
+              <Link to="/programs/1-on-1-robotics-guidance" className="prog-feature-btn is-cyan">
                 Enquire Now &rarr;
               </Link>
             </div>

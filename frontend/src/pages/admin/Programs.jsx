@@ -43,6 +43,7 @@ const emptyPhases = () =>
     title: '',
     subtitle: '',
     topics: '',
+    outcome: '',
   }));
 
 const Programs = () => {
@@ -70,6 +71,9 @@ const Programs = () => {
     ratingCount: '120+',
     highlights: '',
     overview: '',
+    studentGains: '',
+    programEnables: '',
+    toolkitText: '',
     totalDuration: '',
     format: '',
     batchSize: '',
@@ -134,6 +138,8 @@ const Programs = () => {
           programEnables: c.programEnables,
           phases: c.phases,
           implementation: c.implementation,
+          addonKits: c.addonKits || [],
+          toolkit: c.toolkit || [],
           images: c.images || [],
           order: i + 1,
           isActive: true,
@@ -164,6 +170,7 @@ const Programs = () => {
           title: p.title || '',
           subtitle: p.subtitle || '',
           topics: Array.isArray(p.topics) ? p.topics.join('\n') : '',
+          outcome: p.outcome || '',
         };
       });
 
@@ -185,6 +192,13 @@ const Programs = () => {
         ratingCount: item.ratingCount || norm.ratingCount || '120+',
         highlights: (norm.highlights || []).join(', '),
         overview: (norm.overview || []).join('\n\n'),
+        studentGains: (norm.studentGains || []).join('\n'),
+        programEnables: (norm.programEnables || []).join('\n'),
+        toolkitText: Array.isArray(norm.toolkit)
+          ? norm.toolkit
+              .map((t) => (t.qty !== undefined && t.qty !== '' ? `${t.name} | ${t.qty}` : t.name))
+              .join('\n')
+          : '',
         totalDuration: norm.implementation?.totalDuration || '',
         format: norm.implementation?.format || '',
         batchSize: norm.implementation?.batchSize || '',
@@ -219,6 +233,9 @@ const Programs = () => {
         ratingCount: '120+',
         highlights: 'Hands-On Projects, Live Mentor Support, Certified Program',
         overview: '',
+        studentGains: '',
+        programEnables: '',
+        toolkitText: '',
         totalDuration: '1 Week',
         format: 'Live Interactive Sessions',
         batchSize: 'Mentored Small Batches',
@@ -317,6 +334,19 @@ const Programs = () => {
     });
   };
 
+  const handleKitImageUpload = (idx, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        handleKitChange(idx, 'image', reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
   const handleRemoveKit = (idx) => {
     setFormData((prev) => ({
       ...prev,
@@ -338,13 +368,22 @@ const Programs = () => {
           : 'online';
 
       const phasesPayload = formData.phases
-        .filter((p) => p.title.trim() || p.topics.trim())
+        .filter((p) => p.title.trim() || p.topics.trim() || p.outcome.trim())
         .map((p, idx) => ({
           number: p.number || `Phase ${idx + 1}`,
           title: p.title.trim() || `Phase ${idx + 1}`,
           subtitle: p.subtitle.trim(),
           topics: splitLines(p.topics),
+          outcome: (p.outcome || '').trim(),
         }));
+
+      const toolkitPayload = splitLines(formData.toolkitText).map((line, idx) => {
+        const [rawName, rawQty] = line.split('|');
+        const name = (rawName || '').trim();
+        const qtyStr = (rawQty || '').trim();
+        const qtyNum = qtyStr !== '' && !Number.isNaN(Number(qtyStr)) ? Number(qtyStr) : qtyStr;
+        return { sr: idx + 1, name, qty: qtyNum };
+      }).filter((t) => t.name);
 
       const data = {
         name: formData.name.trim(),
@@ -368,6 +407,9 @@ const Programs = () => {
           .split(/\r?\n\s*\r?\n/)
           .map((s) => s.trim())
           .filter(Boolean),
+        studentGains: splitLines(formData.studentGains),
+        programEnables: splitLines(formData.programEnables),
+        toolkit: toolkitPayload,
         implementation: {
           totalDuration: formData.totalDuration.trim() || formData.duration.trim(),
           format: formData.format.trim(),
@@ -543,6 +585,8 @@ const Programs = () => {
                   <label>Section *</label>
                   <select name="section" value={formData.section} onChange={handleChange}>
                     <option value="Online Courses">Online Courses</option>
+                    <option value="Society Residential Program">Society Residential Program</option>
+                    <option value="1:1 Robotics Guidance Classes">1:1 Robotics Guidance Classes</option>
                     <option value="Offline Competitive Robotics Workshops">Offline Competitive Robotics Workshops</option>
                   </select>
                 </div>
@@ -552,6 +596,8 @@ const Programs = () => {
                     <option value="Online">Online</option>
                     <option value="Online · Advanced">Online · Advanced</option>
                     <option value="Offline">Offline</option>
+                    <option value="In-Society">In-Society</option>
+                    <option value="1:1 Live">1:1 Live</option>
                   </select>
                 </div>
               </div>
@@ -757,7 +803,7 @@ const Programs = () => {
               </div>
 
               <div className="form-group">
-                <label style={{ marginBottom: '8px', display: 'block' }}>Add-On Kits (Sold with Course)</label>
+                <label style={{ marginBottom: '8px', display: 'block' }}>Course Hardware Kit (Included with Course)</label>
                 <div style={{ display: 'grid', gap: '10px', marginBottom: '10px' }}>
                   {formData.addonKits.map((kit, idx) => (
                     <div key={idx} style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '10px', background: '#f8fafc' }}>
@@ -770,7 +816,7 @@ const Programs = () => {
                         />
                         <input
                           type="text"
-                          placeholder="Price (e.g. ₹1,499)"
+                          placeholder="Reference Value (optional)"
                           value={kit.price}
                           onChange={(e) => handleKitChange(idx, 'price', e.target.value)}
                         />
@@ -782,14 +828,15 @@ const Programs = () => {
                         onChange={(e) => handleKitChange(idx, 'description', e.target.value)}
                         style={{ width: '100%', marginTop: '6px' }}
                       />
-                      <div style={{ display: 'flex', gap: '8px', marginTop: '6px', alignItems: 'center' }}>
+                      <div style={{ display: 'flex', gap: '8px', marginTop: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
                         <input
                           type="text"
-                          placeholder="Kit Image URL (optional)"
+                          placeholder="Kit Image URL (or upload)"
                           value={kit.image}
                           onChange={(e) => handleKitChange(idx, 'image', e.target.value)}
-                          style={{ flex: 1 }}
+                          style={{ flex: 1, minWidth: '180px' }}
                         />
+                        <input type="file" accept="image/*" onChange={(e) => handleKitImageUpload(idx, e)} />
                         <button type="button" className="btn-delete" onClick={() => handleRemoveKit(idx)} style={{ padding: '6px 10px' }}>
                           ✕
                         </button>
@@ -803,7 +850,44 @@ const Programs = () => {
               </div>
 
               <div className="form-group">
-                <label style={{ marginBottom: '8px', display: 'block' }}>5-Phase Academic Structure</label>
+                <label>Kit Box Contents (&ldquo;What&rsquo;s in the box&rdquo; — one per line, optional &ldquo;| Qty&rdquo;)</label>
+                <textarea
+                  rows="4"
+                  name="toolkitText"
+                  placeholder={"Arduino UNO R3 Board | 1\nUltrasonic Sensor (HC-SR04) | 1\nBreadboard & Jumper Wires | 1 Set"}
+                  value={formData.toolkitText}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="form-group">
+                <label style={{ marginBottom: '8px', display: 'block' }}>Why This Program Matters</label>
+                <div className="form-row">
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label>Modern Education Demands (one per line)</label>
+                    <textarea
+                      rows="4"
+                      name="studentGains"
+                      placeholder="Practical exposure alongside theoretical concepts"
+                      value={formData.studentGains}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label>This Program Enables (one per line)</label>
+                    <textarea
+                      rows="4"
+                      name="programEnables"
+                      placeholder="Strengthen foundational STEM & applied engineering skills"
+                      value={formData.programEnables}
+                      onChange={handleChange}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label style={{ marginBottom: '8px', display: 'block' }}>Structured Learning Progression (5 Phases)</label>
                 {formData.phases.map((phase, idx) => (
                   <div key={phase.number} style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '10px', marginBottom: '10px', background: '#f8fafc' }}>
                     <strong style={{ fontSize: '13px', color: '#0096B9' }}>{phase.number}</strong>
@@ -826,6 +910,13 @@ const Programs = () => {
                       placeholder="Topics (one per line)"
                       value={phase.topics}
                       onChange={(e) => handlePhaseChange(idx, 'topics', e.target.value)}
+                      style={{ marginTop: '6px', width: '100%' }}
+                    />
+                    <input
+                      type="text"
+                      placeholder="Phase Outcome (optional)"
+                      value={phase.outcome || ''}
+                      onChange={(e) => handlePhaseChange(idx, 'outcome', e.target.value)}
                       style={{ marginTop: '6px', width: '100%' }}
                     />
                   </div>

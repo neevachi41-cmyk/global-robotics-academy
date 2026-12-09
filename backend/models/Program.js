@@ -94,7 +94,13 @@ const programSchema = new mongoose.Schema({
     number: String,
     title: String,
     subtitle: String,
-    topics: [{ type: String }]
+    topics: [{ type: String }],
+    outcome: { type: String, default: '' }
+  }],
+  toolkit: [{
+    sr: Number,
+    name: { type: String, default: '' },
+    qty: { type: mongoose.Schema.Types.Mixed, default: '' }
   }],
   implementation: {
     totalDuration: { type: String, default: '' },
