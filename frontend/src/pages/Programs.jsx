@@ -203,6 +203,9 @@ const Programs = () => {
               <article key={course.title} className="prog-card-light">
                 <div className="prog-card-art">
                   <ProgramIllustration kind={course.kind} />
+                  <span className="prog-age-circle" title={`Age group: ${course.age}`}>
+                    {course.age}
+                  </span>
                 </div>
                 <div className="prog-card-toprow">
                   <span className={`prog-card-icon ${course.variant === 'advanced' ? 'is-dark' : ''}`} aria-hidden="true">
@@ -215,7 +218,6 @@ const Programs = () => {
                 <h3>{course.title}</h3>
                 <p className="prog-card-desc">{course.description}</p>
                 <div className="prog-card-meta">
-                  <span>Age group: {course.age}</span>
                   <span>Duration: {course.duration}</span>
                 </div>
                 <Link to="/contact" className="prog-card-link">
@@ -306,6 +308,9 @@ const Programs = () => {
               <article key={ws.title} className="prog-card-dark">
                 <div className="prog-card-art">
                   <ProgramIllustration kind={ws.kind} />
+                  <span className="prog-age-circle" title={`Age group: ${ws.age}`}>
+                    {ws.age === 'Customised' ? 'All' : ws.age}
+                  </span>
                 </div>
                 <div className="prog-card-toprow">
                   <span className="prog-card-icon is-dark-blue" aria-hidden="true">
@@ -316,7 +321,6 @@ const Programs = () => {
                 <h3>{ws.title}</h3>
                 <p className="prog-card-desc">{ws.description}</p>
                 <div className="prog-card-meta">
-                  <span>Age group: {ws.age}</span>
                   <span>Duration: {ws.duration}</span>
                 </div>
                 <Link to="/contact" className="prog-card-link">

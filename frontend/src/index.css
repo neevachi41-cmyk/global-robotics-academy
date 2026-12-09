@@ -6997,6 +6997,7 @@ footer p,
 }
 
 .prog-card-art {
+  position: relative;
   background: #eaf4f8;
   border-radius: 10px;
   height: 132px;
@@ -7005,6 +7006,25 @@ footer p,
   justify-content: center;
   margin-bottom: 14px;
   overflow: hidden;
+}
+
+.prog-age-circle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #091322;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(9, 19, 34, 0.2);
+  border: 2px solid #ffffff;
+  z-index: 2;
 }
 
 .prog-svg {
@@ -7094,29 +7114,64 @@ footer p,
 .prog-card-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  font-size: 11.5px;
-  margin-bottom: 12px;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 14px;
 }
 
-.prog-card-light .prog-card-meta {
-  color: #64748b;
+.prog-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.prog-card-dark .prog-card-meta {
-  color: #94a3b8;
+.prog-card-light .prog-card-meta span {
+  background: rgba(0, 150, 185, 0.06);
+  color: #0f172a;
+  border: 1px solid rgba(0, 150, 185, 0.28);
+}
+
+.prog-card-dark .prog-card-meta span {
+  background: rgba(15, 28, 46, 0.72);
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.28);
 }
 
 .prog-card-link {
   font-size: 13px;
   font-weight: 700;
   color: #0096B9;
+  background: rgba(0, 150, 185, 0.08);
+  border: 1.5px solid #0096B9;
+  border-radius: 8px;
+  padding: 8px 16px;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .prog-card-link:hover {
-  text-decoration: underline;
+  background: #0096B9;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.prog-card-dark .prog-card-link {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.prog-card-dark .prog-card-link:hover {
+  background: #0096B9;
+  border-color: #0096B9;
+  color: #ffffff;
 }
 
 .prog-feature-section {
@@ -7273,4 +7328,34 @@ footer p,
   .prog-cards-grid {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ======================================================
+   SITE-WIDE ALTERNATING WHITE & BLUE SECTION BACKGROUNDS
+   ====================================================== */
+.main-content > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):nth-of-type(even),
+.main-content > .page > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):nth-of-type(even) {
+  background: #ffffff !important;
+}
+
+.main-content > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):nth-of-type(odd),
+.main-content > .page > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):nth-of-type(odd) {
+  background: #E3F2FD !important;
+}
+
+
+/* ======================================================
+   UNIFORM SITE-WIDE FONT FAMILY (KEEPING ICON FONTS)
+   ====================================================== */
+html,
+body,
+button,
+input,
+select,
+textarea,
+.App,
+.main-content,
+.main-content *:not([class*="fa-"]):not(.fa):not(.fas):not(.far):not(.fab) {
+  font-family: var(--font-site);
 }
