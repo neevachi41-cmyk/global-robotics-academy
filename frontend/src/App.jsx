@@ -17,6 +17,7 @@ import Footer from './components/Footer.jsx';
 import About from './pages/About.jsx';
 import CompetitionsPage from './pages/Competitions.jsx';
 import Programs from './pages/Programs.jsx';
+import CourseDetail from './pages/CourseDetail.jsx';
 import SchoolsColleges from './pages/SchoolsColleges.jsx';
 import Guidance from './pages/Guidance.jsx';
 import ServiceDetail from './pages/ServiceDetail.jsx';
@@ -209,6 +210,7 @@ function App() {
             } />
             <Route path="/about" element={<About />} />
             <Route path="/programs" element={<Programs />} />
+            <Route path="/programs/:slug" element={<CourseDetail />} />
             <Route path="/competitions" element={<CompetitionsPage />} />
             <Route path="/schools-colleges" element={<SchoolsColleges />} />
             <Route path="/guidance" element={<Guidance />} />

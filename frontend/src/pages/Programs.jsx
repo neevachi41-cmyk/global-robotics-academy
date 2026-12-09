@@ -2,150 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
 import ProgramIllustration from '../components/ProgramIllustration.jsx';
-
-const ONLINE_COURSES = [
-  {
-    kind: 'arduino',
-    icon: 'fa-solid fa-microchip',
-    badge: 'Online',
-    variant: 'online',
-    title: 'Arduino Master Class',
-    description: 'Build real circuits and program microcontrollers from first blink to full projects.',
-    age: '11+',
-    duration: '1 Week',
-  },
-  {
-    kind: 'iot',
-    icon: 'fa-solid fa-wifi',
-    badge: 'Online',
-    variant: 'online',
-    title: 'IoT Master Class',
-    description: 'Connect sensors and devices to the internet and build smart, connected projects.',
-    age: '14+',
-    duration: '2 Week',
-  },
-  {
-    kind: 'gamedev',
-    icon: 'fa-solid fa-gamepad',
-    badge: 'Online',
-    variant: 'online',
-    title: 'Game Development Workshop',
-    description: 'Design, code and publish your own playable games.',
-    age: '10+',
-    duration: '2 Week',
-  },
-  {
-    kind: 'scratch',
-    icon: 'fa-solid fa-cubes',
-    badge: 'Online',
-    variant: 'online',
-    title: 'Scratch Programming Workshop',
-    description: 'Block-based coding that makes programming logic fun for young learners.',
-    age: '8+',
-    duration: '1 Week',
-  },
-  {
-    kind: 'aiml',
-    icon: 'fa-solid fa-microchip',
-    badge: 'Online',
-    variant: 'online',
-    title: 'AIML Workshop',
-    description: 'Hands-on introduction to Artificial Intelligence and Machine Learning.',
-    age: '10+',
-    duration: '1 Week',
-  },
-  {
-    kind: 'space',
-    icon: 'fa-solid fa-rocket',
-    badge: 'Online',
-    variant: 'online',
-    title: 'Space Learning Workshop',
-    description: 'Explore rockets, satellites and space science through activities and builds.',
-    age: '10+',
-    duration: '1 Week',
-  },
-  {
-    kind: 'arduino-adv',
-    icon: 'fa-solid fa-gear',
-    badge: 'Online · Advanced',
-    variant: 'advanced',
-    title: 'Arduino Master Class (Advanced)',
-    description: 'Go beyond the basics: advanced sensors, communication protocols and complete embedded projects.',
-    age: '18+',
-    duration: '30+ hrs',
-  },
-  {
-    kind: 'iot-adv',
-    icon: 'fa-solid fa-wifi',
-    badge: 'Online · Advanced',
-    variant: 'advanced',
-    title: 'IoT Master Class (Advanced)',
-    description: 'Build cloud-connected systems with dashboards, remote control and real-time data.',
-    age: '18+',
-    duration: '30+ hrs',
-  },
-  {
-    kind: 'autonomous',
-    icon: 'fa-solid fa-robot',
-    badge: 'Online · Advanced',
-    variant: 'advanced',
-    title: 'Autonomous Robotics Master Class',
-    description: 'Design robots that sense, decide and navigate on their own, from sensors to path planning.',
-    age: '18+',
-    duration: '30+ hrs',
-  },
-];
-
-const OFFLINE_WORKSHOPS = [
-  {
-    kind: 'roborace',
-    icon: 'fa-solid fa-car-side',
-    title: 'RoboRace & Pick and Place Workshop',
-    description: 'Build fast, controllable race robots and gripper bots for pick-and-place challenges.',
-    age: '8+',
-    duration: '12+ hrs',
-  },
-  {
-    kind: 'robosoccer',
-    icon: 'fa-solid fa-futbol',
-    title: 'RoboSoccer & RoboSumo Workshop',
-    description: 'Design robots that push, defend and score on real competition arenas.',
-    age: '10+',
-    duration: '12+ hrs',
-  },
-  {
-    kind: 'linefollower',
-    icon: 'fa-solid fa-route',
-    title: 'Line Follower & Maze Solver Workshop',
-    description: 'Program autonomous robots with sensors to follow lines and solve mazes.',
-    age: '14+',
-    duration: '12+ hrs',
-  },
-  {
-    kind: 'robowars',
-    icon: 'fa-solid fa-shield-halved',
-    title: 'Robo Wars Workshop',
-    description: 'Engineer strong, safe combat robots for battle competitions.',
-    age: '14+',
-    duration: '12+ hrs',
-  },
-  {
-    kind: 'drone',
-    icon: 'fa-solid fa-plane-up',
-    title: 'Drone Workshop',
-    description: 'Assemble, calibrate and fly your own drone.',
-    age: '14+',
-    duration: '12+ hrs',
-  },
-  {
-    kind: 'customised',
-    icon: 'fa-solid fa-gears',
-    title: 'Customised Robotics Workshop',
-    description: 'A workshop designed around your school, college or event’s needs.',
-    age: 'Customised',
-    duration: 'Customised',
-  },
-];
+import { ONLINE_COURSES, OFFLINE_WORKSHOPS } from '../data/courseDetails';
 
 const Programs = () => {
   const scrollToSection = (id) => {
@@ -217,12 +74,14 @@ const Programs = () => {
                 </div>
                 <h3>{course.title}</h3>
                 <p className="prog-card-desc">{course.description}</p>
-                <div className="prog-card-meta">
-                  <span>Duration: {course.duration}</span>
+                <div className="prog-card-footer">
+                  <div className="prog-card-meta">
+                    <span>Duration: {course.duration}</span>
+                  </div>
+                  <Link to={`/programs/${course.slug}`} className="prog-card-link">
+                    Enquire &rarr;
+                  </Link>
                 </div>
-                <Link to="/contact" className="prog-card-link">
-                  Enquire &rarr;
-                </Link>
               </article>
             ))}
           </div>
@@ -320,12 +179,14 @@ const Programs = () => {
                 </div>
                 <h3>{ws.title}</h3>
                 <p className="prog-card-desc">{ws.description}</p>
-                <div className="prog-card-meta">
-                  <span>Duration: {ws.duration}</span>
+                <div className="prog-card-footer">
+                  <div className="prog-card-meta">
+                    <span>Duration: {ws.duration}</span>
+                  </div>
+                  <Link to={`/programs/${ws.slug}`} className="prog-card-link">
+                    Enquire &rarr;
+                  </Link>
                 </div>
-                <Link to="/contact" className="prog-card-link">
-                  Enquire &rarr;
-                </Link>
               </article>
             ))}
           </div>
