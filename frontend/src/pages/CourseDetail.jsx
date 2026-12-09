@@ -1,12 +1,43 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
 import ProgramIllustration from '../components/ProgramIllustration.jsx';
 import { getCourseBySlug } from '../data/courseDetails';
+import { contactAPI } from '../services/api';
+
+const STANDARD_FAQS = [
+  {
+    q: 'Do students need any prior coding or robotics experience?',
+    a: 'No prior experience is required for beginner and intermediate tracks. Our mentors start from core concepts and guide students step by step. Advanced (18+) tracks recommend basic familiarity with electronics or programming.',
+  },
+  {
+    q: 'What equipment or software is needed to attend?',
+    a: 'For online workshops, a laptop/desktop with a stable internet connection is enough—software setup is guided in Session 1, and hardware kits are listed per course. For offline workshops, GRA provides all kits and arena access.',
+  },
+  {
+    q: 'Will students receive a certificate after completion?',
+    a: 'Yes! Every student who completes the program and final showcase project receives an official Global Robotics Academy completion certificate.',
+  },
+  {
+    q: 'How are batches grouped and what if a student misses a session?',
+    a: 'Batches are grouped by age and skill level for personalized mentor attention. If a student misses a session, our mentors help them catch up with summary notes and guided doubt-clearing.',
+  },
+];
 
 const CourseDetail = () => {
   const { slug } = useParams();
   const course = getCourseBySlug(slug);
+
+  const [openPhase, setOpenPhase] = useState(0);
+  const [openFaq, setOpenFaq] = useState(0);
+  const [formData, setFormData] = useState({
+    parentName: '',
+    phone: '',
+    email: '',
+    city: '',
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState('');
 
   if (!course) {
     return (
@@ -25,10 +56,46 @@ const CourseDetail = () => {
     );
   }
 
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus('');
+
+    try {
+      await contactAPI.create({
+        parentName: formData.parentName,
+        phone: formData.phone,
+        email: formData.email,
+        city: formData.city || 'Not specified',
+        schoolName: 'Course Enquiry',
+        areaOfInterest: course.title,
+        message: `Quick course enquiry for ${course.title} (${course.badge}, Age ${course.age}, Duration ${course.duration}).`,
+      });
+      setSubmitStatus('success');
+      setFormData({ parentName: '', phone: '', email: '', city: '' });
+    } catch (error) {
+      console.error('Error submitting course enquiry:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <div className="page cd-page">
-      {/* 1. Course Hero */}
-      <section className="cd-hero">
+      {/* 1. Course Hero + Inline Quick Enquiry Card */}
+      <section className="cd-hero" id="course-enquiry-top">
         <div className="wrap">
           <Link to="/programs" className="cd-back-link">
             &larr; Back to Programs
@@ -57,22 +124,91 @@ const CourseDetail = () => {
                 ))}
               </div>
 
+              <div className="cd-trust-strip">
+                <div className="cd-trust-item">
+                  <strong>5,000+</strong>
+                  <span>Students Trained</span>
+                </div>
+                <div className="cd-trust-item">
+                  <strong>100%</strong>
+                  <span>Hands-On Projects</span>
+                </div>
+                <div className="cd-trust-item">
+                  <strong>Certified</strong>
+                  <span>Completion Certificate</span>
+                </div>
+              </div>
+
               <div className="cd-hero-actions">
-                <Link to="/contact" className="cd-btn-primary">
-                  Enquire / Enroll Now &rarr;
-                </Link>
+                <button
+                  type="button"
+                  className="cd-btn-primary cd-btn-reset"
+                  onClick={() => scrollToSection('course-syllabus')}
+                >
+                  Explore Curriculum &darr;
+                </button>
               </div>
             </div>
 
-            <div className="cd-hero-art-card">
-              <div className="cd-hero-art-box">
+            {/* Right Column: Illustration + Quick Enquiry Box */}
+            <div className="cd-enquiry-card">
+              <div className="cd-hero-art-box cd-hero-art-compact">
                 <ProgramIllustration kind={course.kind} />
               </div>
-              <div className="cd-hero-art-meta">
-                <span>
-                  <i className={course.icon} aria-hidden="true"></i> {course.section}
-                </span>
-                <span>Certified Program</span>
+
+              <div className="cd-enquiry-form-wrap">
+                <h3>Enquire for {course.title}</h3>
+                <p>Get batch dates, fee details &amp; a free counseling call.</p>
+
+                {submitStatus === 'success' ? (
+                  <div className="cd-form-success">
+                    <i className="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <div>
+                      <strong>Enquiry Submitted!</strong>
+                      <span>Our academic advisor will contact you shortly.</span>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="cd-enquiry-form">
+                    <input
+                      type="text"
+                      name="parentName"
+                      placeholder="Student / Parent Name *"
+                      value={formData.parentName}
+                      onChange={handleChange}
+                      required
+                    />
+                    <input
+                      type="tel"
+                      name="phone"
+                      placeholder="Phone / WhatsApp Number *"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      required
+                    />
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="Email Address *"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                    />
+                    <input
+                      type="text"
+                      name="city"
+                      placeholder="City / School Name (Optional)"
+                      value={formData.city}
+                      onChange={handleChange}
+                    />
+                    {submitStatus === 'error' && (
+                      <p className="cd-form-error">Could not submit right now. Please try again or use the Contact page.</p>
+                    )}
+                    <button type="submit" className="cd-btn-primary cd-submit-btn" disabled={isSubmitting}>
+                      {isSubmitting ? 'Submitting...' : 'Request Call Back →'}
+                    </button>
+                  </form>
+                )}
               </div>
             </div>
           </div>
@@ -83,7 +219,7 @@ const CourseDetail = () => {
       <section className="cd-section">
         <div className="wrap">
           <span className="cd-kicker">EXECUTIVE OVERVIEW</span>
-          <h2>About This Program</h2>
+          <h2>What You Will Learn</h2>
           <div className="cd-overview-body">
             {course.overview.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
@@ -92,7 +228,51 @@ const CourseDetail = () => {
         </div>
       </section>
 
-      {/* 3. Relevance in Today's Education */}
+      {/* 3. 5-Phase Academic Structure (Interactive Accordion) */}
+      <section className="cd-section" id="course-syllabus">
+        <div className="wrap">
+          <span className="cd-kicker">5-PHASE ACADEMIC STRUCTURE</span>
+          <h2>Structured Learning Progression</h2>
+          <div className="cd-accordion-list">
+            {course.phases.map((phase, idx) => {
+              const isOpen = openPhase === idx;
+              return (
+                <article key={phase.number} className={`cd-accordion-item ${isOpen ? 'is-open' : ''}`}>
+                  <button
+                    type="button"
+                    className="cd-accordion-trigger"
+                    onClick={() => setOpenPhase(isOpen ? -1 : idx)}
+                    aria-expanded={isOpen}
+                  >
+                    <div className="cd-phase-head">
+                      <span className="cd-phase-num">{phase.number}</span>
+                      <div>
+                        <h3>{phase.title}</h3>
+                        <p className="cd-phase-sub">{phase.subtitle}</p>
+                      </div>
+                    </div>
+                    <span className="cd-accordion-chevron" aria-hidden="true">
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="cd-accordion-panel">
+                      <ul className="cd-phase-topics">
+                        {phase.topics.map((topic) => (
+                          <li key={topic}>{topic}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Relevance in Today's Education */}
       <section className="cd-section">
         <div className="wrap">
           <span className="cd-kicker">RELEVANCE IN TODAY&rsquo;S EDUCATION</span>
@@ -118,40 +298,11 @@ const CourseDetail = () => {
         </div>
       </section>
 
-      {/* 4. 5-Phase Academic Structure */}
-      <section className="cd-section">
-        <div className="wrap">
-          <span className="cd-kicker">5-PHASE ACADEMIC STRUCTURE</span>
-          <h2>Structured Learning Progression</h2>
-          <div className="cd-phases-list">
-            {course.phases.map((phase) => (
-              <article key={phase.number} className="cd-phase-card">
-                <div className="cd-phase-head">
-                  <span className="cd-phase-num">{phase.number}</span>
-                  <div>
-                    <h3>{phase.title}</h3>
-                    <p className="cd-phase-sub">{phase.subtitle}</p>
-                  </div>
-                </div>
-                <ul className="cd-phase-topics">
-                  {phase.topics.map((topic) => (
-                    <li key={topic}>{topic}</li>
-                  ))}
-                </ul>
-                <div className="cd-phase-outcome">
-                  <strong>NEP Outcome:</strong> {phase.outcome}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 5. Program Duration & Implementation */}
       <section className="cd-section">
         <div className="wrap">
           <span className="cd-kicker">PROGRAM DURATION &amp; IMPLEMENTATION</span>
-          <h2>Schedule &amp; Delivery Format</h2>
+          <h2>Schedule, Delivery &amp; Included Benefits</h2>
           <div className="cd-impl-grid">
             <div className="cd-impl-card">
               <span className="cd-impl-label">Total Duration</span>
@@ -173,30 +324,35 @@ const CourseDetail = () => {
         </div>
       </section>
 
-      {/* 6. Program Toolkit */}
+      {/* 6. Frequently Asked Questions */}
       <section className="cd-section">
         <div className="wrap">
-          <span className="cd-kicker">PROGRAM TOOLKIT</span>
-          <h2>Components &amp; Tools Included</h2>
-          <div className="cd-table-wrap">
-            <table className="cd-toolkit-table">
-              <thead>
-                <tr>
-                  <th>Sr No</th>
-                  <th>Component / Tool List</th>
-                  <th>Qty</th>
-                </tr>
-              </thead>
-              <tbody>
-                {course.toolkit.map((item) => (
-                  <tr key={item.sr}>
-                    <td>{item.sr}</td>
-                    <td>{item.name}</td>
-                    <td>{item.qty}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <span className="cd-kicker">FAQS</span>
+          <h2>Frequently Asked Questions</h2>
+          <div className="cd-accordion-list">
+            {STANDARD_FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <article key={faq.q} className={`cd-accordion-item ${isOpen ? 'is-open' : ''}`}>
+                  <button
+                    type="button"
+                    className="cd-accordion-trigger"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    aria-expanded={isOpen}
+                  >
+                    <h3 className="cd-faq-question">{faq.q}</h3>
+                    <span className="cd-accordion-chevron" aria-hidden="true">
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="cd-accordion-panel">
+                      <p className="cd-faq-answer">{faq.a}</p>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -210,9 +366,13 @@ const CourseDetail = () => {
               <p>Talk to our academic team for batch dates, kit details, and enrollment.</p>
             </div>
             <div className="cd-bottom-cta-actions">
-              <Link to="/contact" className="cd-btn-primary">
-                Enquire Now &rarr;
-              </Link>
+              <button
+                type="button"
+                className="cd-btn-primary cd-btn-reset"
+                onClick={() => scrollToSection('course-enquiry-top')}
+              >
+                Enquire Now &uarr;
+              </button>
               <Link to="/programs" className="cd-btn-outline">
                 All Programs
               </Link>

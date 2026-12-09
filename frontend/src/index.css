@@ -6565,11 +6565,11 @@ h1, h2, h3, h4, h5, h6 {
 
 .about-mv-label {
   display: inline-block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .about-mv-label.warm-orange {
@@ -6578,6 +6578,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .about-mv-card p {
   color: #1e293b;
+  font-size: clamp(16.5px, 1.35vw, 19.5px) !important;
+  line-height: 1.65 !important;
   font-weight: 600;
   margin: 0;
 }
@@ -7634,7 +7636,7 @@ textarea,
 }
 
 .cd-phase-topics {
-  margin: 0 0 14px;
+  margin: 0;
   padding-left: 20px;
   display: grid;
   gap: 6px;
@@ -7767,5 +7769,199 @@ textarea,
 
   .cd-phase-head {
     flex-direction: column;
+  }
+}
+
+
+/* Course Detail Enhancements (BrightChamps + Pantech inspired) */
+.cd-btn-reset {
+  border: none;
+  cursor: pointer;
+}
+
+.cd-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+  max-width: 520px;
+}
+
+.cd-trust-item {
+  background: rgba(15, 28, 46, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cd-trust-item strong {
+  color: #38bdf8;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.cd-trust-item span {
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.cd-enquiry-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 20px 44px rgba(2, 8, 23, 0.32);
+  color: #0f172a;
+}
+
+.cd-hero-art-compact {
+  height: 130px;
+  margin-bottom: 14px;
+}
+
+.cd-enquiry-form-wrap h3 {
+  margin: 0 0 4px;
+  font-size: 17px !important;
+  color: #0f172a;
+}
+
+.cd-enquiry-form-wrap > p {
+  margin: 0 0 12px;
+  font-size: 13px !important;
+  color: #64748b;
+}
+
+.cd-enquiry-form {
+  display: grid;
+  gap: 10px;
+}
+
+.cd-enquiry-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.cd-enquiry-form input:focus {
+  outline: none;
+  border-color: #0096B9;
+  background: #ffffff;
+}
+
+.cd-submit-btn {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.cd-form-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+
+.cd-form-success i {
+  font-size: 18px;
+  color: #059669;
+  margin-top: 2px;
+}
+
+.cd-form-success strong,
+.cd-form-success span {
+  display: block;
+}
+
+.cd-form-error {
+  margin: 0;
+  font-size: 12.5px !important;
+  color: #dc2626;
+}
+
+.cd-accordion-list {
+  display: grid;
+  gap: 12px;
+}
+
+.cd-accordion-item {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cd-accordion-item.is-open {
+  border-color: #0096B9;
+  box-shadow: 0 8px 24px rgba(0, 150, 185, 0.08);
+}
+
+.cd-accordion-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cd-accordion-trigger .cd-phase-head {
+  margin-bottom: 0;
+}
+
+.cd-accordion-chevron {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #e0f4fa;
+  color: #0096B9;
+  font-size: 18px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cd-accordion-panel {
+  padding: 0 22px 20px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 14px;
+}
+
+.cd-faq-question {
+  margin: 0;
+  font-size: 16px !important;
+  color: #0f172a;
+}
+
+.cd-faq-answer {
+  margin: 0;
+  color: #475569;
+  font-size: 14.5px !important;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .cd-trust-strip {
+    grid-template-columns: 1fr;
   }
 }
