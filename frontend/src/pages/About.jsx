@@ -49,24 +49,23 @@ const About = () => {
     <div className="page about-page">
       {/* Top Editorial Banner (PDF Page 9: no buttons, no metric boxes) */}
       <section className="about-banner about-banner-clean" data-section="hero">
+        <div
+          className="about-banner-bg"
+          style={{ backgroundImage: "url('/about-hero-team.jpg')" }}
+          aria-hidden="true"
+        />
+        <div className="about-banner-overlay" aria-hidden="true" />
         <div className="wrap">
           <div className={`about-banner-inner ${visibleSections.has('hero') ? 'visible' : ''}`}>
-            <div className="about-banner-layout">
-              <div className="about-banner-copy">
-                <span className="about-pill-badge">ABOUT GRA</span>
-                <h1>
-                  We don&apos;t just teach robotics.
-                  <br />
-                  We build the ecosystem.
-                </h1>
-                <p className="lede">
-                  Global Robotics Academy is a complete ecosystem for Robotics, STEM, and Competitive Innovation — empowering students to move beyond learning and become creators, builders and competitors.
-                </p>
-              </div>
-              <div className="about-banner-media">
-                <img src="/about-hero-team.jpg" alt="Global Robotics Academy team at Converges '23" />
-              </div>
-            </div>
+            <span className="about-pill-badge">ABOUT GRA</span>
+            <h1>
+              We don&apos;t just teach robotics.
+              <br />
+              <span className="about-hero-accent">We build the ecosystem.</span>
+            </h1>
+            <p className="lede">
+              Global Robotics Academy is a complete ecosystem for Robotics, STEM, and Competitive Innovation — empowering students to move beyond learning and become creators, builders and competitors.
+            </p>
           </div>
         </div>
       </section>
