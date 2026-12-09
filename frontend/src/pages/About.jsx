@@ -51,11 +51,22 @@ const About = () => {
       <section className="about-banner about-banner-clean" data-section="hero">
         <div className="wrap">
           <div className={`about-banner-inner ${visibleSections.has('hero') ? 'visible' : ''}`}>
-            <span className="about-pill-badge">ABOUT GRA</span>
-            <h1>We don&apos;t just teach robotics. We build the ecosystem.</h1>
-            <p className="lede">
-              Global Robotics Academy is a complete ecosystem for Robotics, STEM, and Competitive Innovation — empowering students to move beyond learning and become creators, builders and competitors.
-            </p>
+            <div className="about-banner-layout">
+              <div className="about-banner-copy">
+                <span className="about-pill-badge">ABOUT GRA</span>
+                <h1>
+                  We don&apos;t just teach robotics.
+                  <br />
+                  We build the ecosystem.
+                </h1>
+                <p className="lede">
+                  Global Robotics Academy is a complete ecosystem for Robotics, STEM, and Competitive Innovation — empowering students to move beyond learning and become creators, builders and competitors.
+                </p>
+              </div>
+              <div className="about-banner-media">
+                <img src="/about-hero-team.jpg" alt="Global Robotics Academy team at Converges '23" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -85,26 +96,34 @@ const About = () => {
       <section className="about-our-story-section" data-section="our-story">
         <div className="wrap">
           <div className={`about-our-story-inner ${visibleSections.has('our-story') ? 'visible' : ''}`}>
-            <span className="about-story-kicker">OUR STORY</span>
-            <h2>
-              We didn&apos;t start as an academy.
-              <br />
-              We started as a team that wanted to win.
-            </h2>
+            <div className="about-our-story-layout">
+              <div className="about-our-story-text">
+                <span className="about-story-kicker">OUR STORY</span>
+                <h2>
+                  We didn&apos;t start as an academy.
+                  <br />
+                  We started as a team.
+                </h2>
 
-            <div className="about-our-story-body">
-              <p>
-                In 2021, we proudly founded an Indian competitive robotics team and began competing at national-level events. As we built robots, faced challenges, and represented ourselves on bigger platforms, we discovered something that went beyond winning competitions. We realised that India&apos;s competitive robotics ecosystem lacked a standardised and structured foundation. Competition rules, robot specifications, arena designs, and building standards varied from event to event, making it difficult for teams to prepare, innovate, and compete on equal grounds.
-              </p>
-              <p>
-                We also dreamed of taking our robots to international competitions, but finding the right guidance, mentorship, and pathways was another challenge. We knew that countless talented students across India were facing the same barriers, with potential that often remained unexplored simply because they lacked the right platform.
-              </p>
-              <p>
-                That realisation became the foundation of Global Robotics Academy (GRA).
-              </p>
-              <p>
-                We envisioned a platform where students don&apos;t just learn robotics but build, innovate, compete, and represent themselves on national and international stages. At GRA, we are building a competitive robotics ecosystem backed by structured training, standardised infrastructure, expert mentorship, and globally aligned competition pathways.
-              </p>
+                <div className="about-our-story-body">
+                  <p>
+                    In 2021, we proudly founded an Indian competitive robotics team and began competing at national-level events. As we built robots, faced challenges, and represented ourselves on bigger platforms, we discovered something that went beyond winning competitions. We realised that India&apos;s competitive robotics ecosystem lacked a standardised and structured foundation. Competition rules, robot specifications, arena designs, and building standards varied from event to event, making it difficult for teams to prepare, innovate, and compete on equal grounds.
+                  </p>
+                  <p>
+                    We also dreamed of taking our robots to international competitions, but finding the right guidance, mentorship, and pathways was another challenge. We knew that countless talented students across India were facing the same barriers, with potential that often remained unexplored simply because they lacked the right platform.
+                  </p>
+                  <p>
+                    That realisation became the foundation of Global Robotics Academy (GRA).
+                  </p>
+                  <p>
+                    We envisioned a platform where students don&apos;t just learn robotics but build, innovate, compete, and represent themselves on national and international stages. At GRA, we are building a competitive robotics ecosystem backed by structured training, standardised infrastructure, expert mentorship, and globally aligned competition pathways.
+                  </p>
+                </div>
+              </div>
+
+              <div className="about-our-story-media">
+                <img src="/our-story-team.jpg" alt="Global Robotics Academy founding team with trophies and medals" />
+              </div>
             </div>
 
             <div className="about-quote-callout">
@@ -174,9 +193,14 @@ const About = () => {
       <section className="about-backed-section" data-section="backed">
         <div className="wrap">
           <div className={`about-backed-card ${visibleSections.has('backed') ? 'visible' : ''}`}>
-            <span className="about-eyebrow">BACKED BY STEMSAGE</span>
-            <h2>A brand of STEMSAGE Techworld LLP.</h2>
-            <p>Global Robotics Academy is built by STEMSAGE Techworld LLP</p>
+            <div className="about-backed-copy">
+              <span className="about-eyebrow">BACKED BY STEMSAGE</span>
+              <h2>A brand of STEMSAGE Techworld LLP.</h2>
+              <p>Global Robotics Academy is built by STEMSAGE Techworld LLP</p>
+            </div>
+            <div className="about-backed-logo">
+              <img src="/stemsage-logo.png" alt="STEMSAGE Techworld LLP" />
+            </div>
           </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ const SERVICES = [
     title: 'Society Residential Program',
     to: '/society-program',
     positionClass: 'service-pos-top',
-    delayMs: 1120,
+    delayMs: 3600,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <circle cx="48" cy="11" r="4" fill="#f59e0b" />
@@ -39,7 +39,7 @@ const SERVICES = [
     title: 'Competition-Specific Training',
     to: '/competitions',
     positionClass: 'service-pos-mid-left',
-    delayMs: 1680,
+    delayMs: 3600,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <path d="M12 18h14v7c0 4.5-3.1 8-7 8s-7-3.5-7-8v-7z" fill="#f59e0b" />
@@ -61,7 +61,7 @@ const SERVICES = [
     title: 'Online Robotics Workshops',
     to: '/online-workshops',
     positionClass: 'service-pos-mid-right',
-    delayMs: 1820,
+    delayMs: 3600,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <rect x="10" y="16" width="44" height="29" rx="3" fill="#0f2942" />
@@ -82,7 +82,7 @@ const SERVICES = [
     title: '1:1 Robotics Classes',
     to: '/guidance',
     positionClass: 'service-pos-bot-left',
-    delayMs: 2380,
+    delayMs: 3600,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <rect x="21" y="12" width="22" height="12" rx="4" fill="#ffffff" stroke="#0f2942" strokeWidth="2.5" />
@@ -103,7 +103,7 @@ const SERVICES = [
     title: 'Competition Management on Campus',
     to: '/schools-colleges',
     positionClass: 'service-pos-bot-right',
-    delayMs: 2540,
+    delayMs: 3600,
     icon: (
       <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
         <rect x="22" y="11" width="20" height="8" rx="1.5" fill="#0f2942" />
@@ -132,8 +132,8 @@ const BRANCHES = [
     endY: 146,
     lineClass: 'line-top',
     dotClass: 'dot-top',
-    botBegin: '0.72s',
-    pulseBegin: '3.0s',
+    botBegin: '2.0s',
+    pulseBegin: '5.2s',
     accent: '#0096B9',
   },
   {
@@ -143,8 +143,8 @@ const BRANCHES = [
     endY: 212,
     lineClass: 'line-mid-left',
     dotClass: 'dot-mid-left',
-    botBegin: '1.22s',
-    pulseBegin: '3.4s',
+    botBegin: '2.0s',
+    pulseBegin: '5.2s',
     accent: '#e86c2c',
   },
   {
@@ -154,8 +154,8 @@ const BRANCHES = [
     endY: 212,
     lineClass: 'line-mid-right',
     dotClass: 'dot-mid-right',
-    botBegin: '1.36s',
-    pulseBegin: '3.6s',
+    botBegin: '2.0s',
+    pulseBegin: '5.2s',
     accent: '#e86c2c',
   },
   {
@@ -165,8 +165,8 @@ const BRANCHES = [
     endY: 424,
     lineClass: 'line-bot-left',
     dotClass: 'dot-bot-left',
-    botBegin: '1.92s',
-    pulseBegin: '3.8s',
+    botBegin: '2.0s',
+    pulseBegin: '5.2s',
     accent: '#0096B9',
   },
   {
@@ -176,8 +176,8 @@ const BRANCHES = [
     endY: 424,
     lineClass: 'line-bot-right',
     dotClass: 'dot-bot-right',
-    botBegin: '2.08s',
-    pulseBegin: '4.0s',
+    botBegin: '2.0s',
+    pulseBegin: '5.2s',
     accent: '#0096B9',
   },
 ];
@@ -252,7 +252,7 @@ const ServicesEcosystem = () => {
                   <g opacity="0">
                     <animateMotion
                       path={branch.path}
-                      dur="0.52s"
+                      dur="1.5s"
                       begin={branch.botBegin}
                       fill="freeze"
                     />
@@ -260,7 +260,7 @@ const ServicesEcosystem = () => {
                       attributeName="opacity"
                       values="0;1;1;0"
                       keyTimes="0;0.15;0.85;1"
-                      dur="0.54s"
+                      dur="1.55s"
                       begin={branch.botBegin}
                       fill="freeze"
                     />
@@ -274,7 +274,7 @@ const ServicesEcosystem = () => {
                   <circle r="4" fill={branch.accent} opacity="0">
                     <animateMotion
                       path={branch.path}
-                      dur="2.2s"
+                      dur="7s"
                       begin={branch.pulseBegin}
                       repeatCount="indefinite"
                     />
@@ -282,7 +282,7 @@ const ServicesEcosystem = () => {
                       attributeName="opacity"
                       values="0;0.9;0.9;0"
                       keyTimes="0;0.15;0.8;1"
-                      dur="2.2s"
+                      dur="7s"
                       begin={branch.pulseBegin}
                       repeatCount="indefinite"
                     />
