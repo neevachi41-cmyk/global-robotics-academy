@@ -6335,7 +6335,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .about-banner.about-banner-clean .about-banner-inner {
-  max-width: 780px;
+  max-width: 1020px;
 }
 
 .about-banner.about-banner-clean .about-pill-badge {
@@ -6348,6 +6348,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .about-banner.about-banner-clean h1 {
   color: #ffffff;
+  font-size: clamp(1.85rem, 3.5vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.about-banner.about-banner-clean .lede {
+  max-width: 720px;
 }
 
 .about-banner.about-banner-clean .about-hero-accent {
@@ -6415,9 +6421,15 @@ h1, h2, h3, h4, h5, h6 {
 
 .about-our-story-inner h2 {
   color: var(--ink);
-  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
-  line-height: 1.15;
+  font-size: clamp(1.25rem, 1.85vw, 1.75rem);
+  line-height: 1.18;
   margin-bottom: 12px;
+}
+
+@media (min-width: 769px) {
+  .about-our-story-inner h2 {
+    white-space: nowrap;
+  }
 }
 
 .about-our-story-layout {
@@ -6462,12 +6474,20 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0;
 }
 
+.about-our-story-continuation {
+  color: #3f4750;
+  font-size: clamp(13px, 0.98vw, 14.5px);
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+
 .about-quote-callout {
   background: #141c24;
   color: #ffffff;
   border-radius: 12px;
   padding: clamp(14px, 2vw, 22px) clamp(18px, 2.6vw, 28px);
   margin-top: clamp(14px, 2vh, 20px);
+  text-align: center;
 }
 
 .about-quote-callout blockquote {
