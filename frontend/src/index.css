@@ -8301,3 +8301,32 @@ textarea,
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ======================================================
+   UNIFORM ROUNDED BUTTON FORMAT ACROSS ENTIRE WEBSITE
+   ====================================================== */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-edit,
+.btn-delete,
+.cta,
+.cta-btn,
+.nav-cta,
+.hero-btn-primary,
+.hero-btn-outline,
+.prog-hero-pills button,
+.prog-card-link,
+.prog-feature-btn,
+.prog-bottom-cta-btn,
+.cd-btn-primary,
+.cd-btn-outline,
+.cd-kit-btn,
+.comp-btn-primary,
+.comp-btn-secondary,
+.program-cta,
+.submit-btn,
+.main-content button[type="submit"] {
+  border-radius: 8px !important;
+}
