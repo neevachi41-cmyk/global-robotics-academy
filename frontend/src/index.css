@@ -8327,6 +8327,7 @@ textarea,
 .comp-btn-secondary,
 .program-cta,
 .submit-btn,
+.see-more-btn,
 .main-content button[type="submit"] {
   border-radius: 8px !important;
 }
