@@ -26,11 +26,13 @@ const STANDARD_FAQS = [
 
 const CourseDetail = () => {
   const { slug } = useParams();
-  const [course, setCourse] = useState(() => getCourseBySlug(slug));
+  const [course, setCourse] = useState(() => normalizeCourseRecord(getCourseBySlug(slug)));
+  const [selectedKits, setSelectedKits] = useState([]);
 
   useEffect(() => {
-    const fallback = getCourseBySlug(slug);
+    const fallback = normalizeCourseRecord(getCourseBySlug(slug));
     setCourse(fallback);
+    setSelectedKits([]);
 
     const loadCourseFromApi = async () => {
       try {
@@ -86,6 +88,9 @@ const CourseDetail = () => {
     setSubmitStatus('');
 
     try {
+      const kitsSummary =
+        selectedKits.length > 0 ? ` Selected Add-On Kits: ${selectedKits.join(', ')}.` : '';
+
       await contactAPI.create({
         parentName: formData.parentName,
         phone: formData.phone,
@@ -93,16 +98,23 @@ const CourseDetail = () => {
         city: formData.city || 'Not specified',
         schoolName: 'Course Enquiry',
         areaOfInterest: course.title,
-        message: `Quick course enquiry for ${course.title} (${course.badge}, Age ${course.age}, Duration ${course.duration}).`,
+        message: `Quick course enquiry for ${course.title} (${course.badge}, Age ${course.age}, Duration ${course.duration}, Fee ${course.price}).${kitsSummary}`,
       });
       setSubmitStatus('success');
       setFormData({ parentName: '', phone: '', email: '', city: '' });
+      setSelectedKits([]);
     } catch (error) {
       console.error('Error submitting course enquiry:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const toggleKit = (kitName) => {
+    setSelectedKits((prev) =>
+      prev.includes(kitName) ? prev.filter((k) => k !== kitName) : [...prev, kitName]
+    );
   };
 
   const scrollToSection = (id) => {
@@ -329,44 +341,23 @@ const CourseDetail = () => {
         </div>
       </section>
 
-      {/* 5. Program Duration & Implementation */}
-      <section className="cd-section">
-        <div className="wrap">
-          <span className="cd-kicker">PROGRAM DURATION &amp; IMPLEMENTATION</span>
-          <h2>Schedule, Delivery &amp; Included Benefits</h2>
-          <div className="cd-impl-grid">
-            <div className="cd-impl-card">
-              <span className="cd-impl-label">Total Duration</span>
-              <strong>{course.implementation.totalDuration}</strong>
-            </div>
-            <div className="cd-impl-card">
-              <span className="cd-impl-label">Format</span>
-              <strong>{course.implementation.format}</strong>
-            </div>
-            <div className="cd-impl-card">
-              <span className="cd-impl-label">Batch Size</span>
-              <strong>{course.implementation.batchSize}</strong>
-            </div>
-            <div className="cd-impl-card">
-              <span className="cd-impl-label">Mode</span>
-              <strong>{course.implementation.mode}</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Course Photos & Highlights */}
+      {/* 5. Course Photos & Highlights */}
       <section className="cd-section">
         <div className="wrap">
           <span className="cd-kicker">COURSE GALLERY</span>
           <h2>Photos &amp; Project Highlights</h2>
           <div className="cd-gallery-grid">
             {Array.isArray(course.images) && course.images.length > 0 ? (
-              course.images.map((imgSrc, idx) => (
-                <div key={idx} className="cd-gallery-card">
-                  <img src={imgSrc} alt={`${course.title} highlight ${idx + 1}`} />
-                </div>
-              ))
+              course.images.map((imgItem, idx) => {
+                const imgUrl = typeof imgItem === 'string' ? imgItem : imgItem?.url;
+                const imgDesc = typeof imgItem === 'string' ? '' : imgItem?.description;
+                return (
+                  <div key={idx} className="cd-gallery-card">
+                    <img src={imgUrl} alt={imgDesc || `${course.title} highlight ${idx + 1}`} />
+                    {imgDesc && <p className="cd-gallery-caption">{imgDesc}</p>}
+                  </div>
+                );
+              })
             ) : (
               <>
                 <div className="cd-gallery-slot">
@@ -387,7 +378,80 @@ const CourseDetail = () => {
         </div>
       </section>
 
-      {/* 6. Frequently Asked Questions */}
+      {/* 6. Meet Your Trainer */}
+      <section className="cd-section">
+        <div className="wrap">
+          <span className="cd-kicker">MEET YOUR TRAINER</span>
+          <h2>Learn from Experienced Robotics Mentors</h2>
+          <div className="cd-trainer-card">
+            <div className="cd-trainer-media">
+              {course.trainer?.photo ? (
+                <img src={course.trainer.photo} alt={course.trainer.name || 'Course Trainer'} />
+              ) : (
+                <div className="cd-trainer-placeholder">
+                  <i className="fa-solid fa-user-tie" aria-hidden="true"></i>
+                  <span>[TRAINER PHOTO]</span>
+                </div>
+              )}
+            </div>
+            <div className="cd-trainer-info">
+              <span className="cd-trainer-role">{course.trainer?.role || 'Competition & STEM Mentor'}</span>
+              <h3>{course.trainer?.name || 'GRA Lead Robotics Mentor'}</h3>
+              <p>
+                {course.trainer?.bio ||
+                  'Experienced robotics engineer and competition mentor guiding students through hands-on builds, debugging, and real-world problem solving.'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Add-On Kits */}
+      {Array.isArray(course.addonKits) && course.addonKits.length > 0 && (
+        <section className="cd-section">
+          <div className="wrap">
+            <span className="cd-kicker">ADD-ON KITS</span>
+            <h2>Hardware &amp; DIY Kits Available to Purchase</h2>
+            <div className="cd-kits-grid">
+              {course.addonKits.map((kit, idx) => {
+                const isSelected = selectedKits.includes(kit.name);
+                return (
+                  <article key={kit.name || idx} className={`cd-kit-card ${isSelected ? 'is-selected' : ''}`}>
+                    <div className="cd-kit-media">
+                      {kit.image ? (
+                        <img src={kit.image} alt={kit.name} />
+                      ) : (
+                        <div className="cd-kit-placeholder">
+                          <i className="fa-solid fa-box-open" aria-hidden="true"></i>
+                          <span>[KIT PHOTO]</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="cd-kit-body">
+                      <div className="cd-kit-top">
+                        <h3>{kit.name}</h3>
+                        <span className="cd-kit-price">{kit.price}</span>
+                      </div>
+                      <p>{kit.description}</p>
+                      <div className="cd-kit-actions">
+                        <button
+                          type="button"
+                          className={`cd-kit-btn ${isSelected ? 'is-selected' : ''}`}
+                          onClick={() => toggleKit(kit.name)}
+                        >
+                          {isSelected ? 'Added to Enquiry ✓' : 'Add Kit to Enquiry +'}
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 8. Frequently Asked Questions */}
       <section className="cd-section">
         <div className="wrap">
           <span className="cd-kicker">FAQS</span>

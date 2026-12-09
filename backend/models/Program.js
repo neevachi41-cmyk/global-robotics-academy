@@ -103,7 +103,19 @@ const programSchema = new mongoose.Schema({
     mode: { type: String, default: '' }
   },
   images: [{
-    type: String
+    type: mongoose.Schema.Types.Mixed
+  }],
+  trainer: {
+    name: { type: String, default: '' },
+    role: { type: String, default: '' },
+    bio: { type: String, default: '' },
+    photo: { type: String, default: '' }
+  },
+  addonKits: [{
+    name: { type: String, default: '' },
+    price: { type: String, default: '' },
+    description: { type: String, default: '' },
+    image: { type: String, default: '' }
   }],
   features: [{
     type: String

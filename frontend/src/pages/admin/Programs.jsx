@@ -74,7 +74,12 @@ const Programs = () => {
     format: '',
     batchSize: '',
     mode: '',
-    images: '',
+    images: [],
+    trainerName: '',
+    trainerRole: '',
+    trainerBio: '',
+    trainerPhoto: '',
+    addonKits: [],
     phases: emptyPhases(),
     order: 0,
     isActive: true,
@@ -184,7 +189,12 @@ const Programs = () => {
         format: norm.implementation?.format || '',
         batchSize: norm.implementation?.batchSize || '',
         mode: norm.implementation?.mode || '',
-        images: (norm.images || []).join('\n'),
+        images: Array.isArray(norm.images) ? norm.images : [],
+        trainerName: item.trainer?.name || norm.trainer?.name || '',
+        trainerRole: item.trainer?.role || norm.trainer?.role || '',
+        trainerBio: item.trainer?.bio || norm.trainer?.bio || '',
+        trainerPhoto: item.trainer?.photo || norm.trainer?.photo || '',
+        addonKits: Array.isArray(norm.addonKits) ? norm.addonKits : [],
         phases: paddedPhases,
         order: item.order ?? 0,
         isActive: item.isActive !== false,
@@ -213,7 +223,12 @@ const Programs = () => {
         format: 'Live Interactive Sessions',
         batchSize: 'Mentored Small Batches',
         mode: 'Online',
-        images: '',
+        images: [],
+        trainerName: 'GRA Lead Robotics Mentor',
+        trainerRole: 'Competition & STEM Mentor',
+        trainerBio: '',
+        trainerPhoto: '',
+        addonKits: [],
         phases: emptyPhases(),
         order: programs.length + 1,
         isActive: true,
@@ -243,13 +258,70 @@ const Programs = () => {
         if (typeof reader.result === 'string') {
           setFormData((prev) => ({
             ...prev,
-            images: prev.images ? `${prev.images}\n${reader.result}` : reader.result,
+            images: [...prev.images, { url: reader.result, description: '' }],
           }));
         }
       };
       reader.readAsDataURL(file);
     });
     e.target.value = '';
+  };
+
+  const handleAddImageRow = () => {
+    setFormData((prev) => ({
+      ...prev,
+      images: [...prev.images, { url: '', description: '' }],
+    }));
+  };
+
+  const handleImageItemChange = (idx, field, value) => {
+    setFormData((prev) => {
+      const updated = [...prev.images];
+      updated[idx] = { ...updated[idx], [field]: value };
+      return { ...prev, images: updated };
+    });
+  };
+
+  const handleRemoveImageItem = (idx) => {
+    setFormData((prev) => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== idx),
+    }));
+  };
+
+  const handleTrainerPhotoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setFormData((prev) => ({ ...prev, trainerPhoto: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  const handleAddKitRow = () => {
+    setFormData((prev) => ({
+      ...prev,
+      addonKits: [...prev.addonKits, { name: '', price: '₹999', description: '', image: '' }],
+    }));
+  };
+
+  const handleKitChange = (idx, field, value) => {
+    setFormData((prev) => {
+      const updated = [...prev.addonKits];
+      updated[idx] = { ...updated[idx], [field]: value };
+      return { ...prev, addonKits: updated };
+    });
+  };
+
+  const handleRemoveKit = (idx) => {
+    setFormData((prev) => ({
+      ...prev,
+      addonKits: prev.addonKits.filter((_, i) => i !== idx),
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -302,7 +374,23 @@ const Programs = () => {
           batchSize: formData.batchSize.trim(),
           mode: formData.mode.trim(),
         },
-        images: splitLines(formData.images),
+        images: formData.images
+          .map((img) => ({ url: (img.url || '').trim(), description: (img.description || '').trim() }))
+          .filter((img) => img.url),
+        trainer: {
+          name: formData.trainerName.trim(),
+          role: formData.trainerRole.trim(),
+          bio: formData.trainerBio.trim(),
+          photo: formData.trainerPhoto.trim(),
+        },
+        addonKits: formData.addonKits
+          .map((k) => ({
+            name: (k.name || '').trim(),
+            price: (k.price || '').trim(),
+            description: (k.description || '').trim(),
+            image: (k.image || '').trim(),
+          }))
+          .filter((k) => k.name),
         phases: phasesPayload,
         order: Number(formData.order) || 0,
         isActive: formData.isActive,
@@ -563,9 +651,155 @@ const Programs = () => {
               </div>
 
               <div className="form-group">
-                <label>Course Gallery Images (one URL per line, or upload below)</label>
-                <textarea name="images" rows="3" value={formData.images} onChange={handleChange} placeholder="https://... or /my-photo.jpg" />
-                <input type="file" accept="image/*" multiple onChange={handleImageFileUpload} style={{ marginTop: '6px' }} />
+                <label style={{ marginBottom: '8px', display: 'block' }}>
+                  Course Gallery Photos &amp; Descriptions
+                </label>
+                <div style={{ display: 'grid', gap: '10px', marginBottom: '10px' }}>
+                  {formData.images.map((imgItem, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '8px',
+                        padding: '10px',
+                        background: '#f8fafc',
+                        display: 'grid',
+                        gridTemplateColumns: '64px 1fr auto',
+                        gap: '10px',
+                        alignItems: 'center',
+                      }}
+                    >
+                      {imgItem.url ? (
+                        <img
+                          src={imgItem.url}
+                          alt={imgItem.description || `Photo ${idx + 1}`}
+                          style={{ width: '64px', height: '48px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                        />
+                      ) : (
+                        <div style={{ width: '64px', height: '48px', borderRadius: '6px', background: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', color: '#64748b' }}>
+                          No img
+                        </div>
+                      )}
+                      <div style={{ display: 'grid', gap: '6px' }}>
+                        <input
+                          type="text"
+                          placeholder="Image URL (or upload below)"
+                          value={imgItem.url}
+                          onChange={(e) => handleImageItemChange(idx, 'url', e.target.value)}
+                        />
+                        <input
+                          type="text"
+                          placeholder="Photo description / caption"
+                          value={imgItem.description}
+                          onChange={(e) => handleImageItemChange(idx, 'description', e.target.value)}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        className="btn-delete"
+                        onClick={() => handleRemoveImageItem(idx)}
+                        style={{ padding: '6px 10px' }}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <button type="button" className="btn-secondary" onClick={handleAddImageRow}>
+                    + Add Photo URL
+                  </button>
+                  <input type="file" accept="image/*" multiple onChange={handleImageFileUpload} />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label style={{ marginBottom: '8px', display: 'block' }}>Course Trainer</label>
+                <div className="form-row">
+                  <div className="form-group">
+                    <input
+                      type="text"
+                      name="trainerName"
+                      placeholder="Trainer Name"
+                      value={formData.trainerName}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <input
+                      type="text"
+                      name="trainerRole"
+                      placeholder="Trainer Role / Title"
+                      value={formData.trainerRole}
+                      onChange={handleChange}
+                    />
+                  </div>
+                </div>
+                <textarea
+                  name="trainerBio"
+                  rows="2"
+                  placeholder="Trainer Bio / Experience"
+                  value={formData.trainerBio}
+                  onChange={handleChange}
+                  style={{ width: '100%', marginTop: '6px' }}
+                />
+                <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginTop: '6px', flexWrap: 'wrap' }}>
+                  <input
+                    type="text"
+                    name="trainerPhoto"
+                    placeholder="Trainer Photo URL (or upload)"
+                    value={formData.trainerPhoto}
+                    onChange={handleChange}
+                    style={{ flex: 1, minWidth: '220px' }}
+                  />
+                  <input type="file" accept="image/*" onChange={handleTrainerPhotoUpload} />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label style={{ marginBottom: '8px', display: 'block' }}>Add-On Kits (Sold with Course)</label>
+                <div style={{ display: 'grid', gap: '10px', marginBottom: '10px' }}>
+                  {formData.addonKits.map((kit, idx) => (
+                    <div key={idx} style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '10px', background: '#f8fafc' }}>
+                      <div className="form-row">
+                        <input
+                          type="text"
+                          placeholder="Kit Name"
+                          value={kit.name}
+                          onChange={(e) => handleKitChange(idx, 'name', e.target.value)}
+                        />
+                        <input
+                          type="text"
+                          placeholder="Price (e.g. ₹1,499)"
+                          value={kit.price}
+                          onChange={(e) => handleKitChange(idx, 'price', e.target.value)}
+                        />
+                      </div>
+                      <input
+                        type="text"
+                        placeholder="Kit Description"
+                        value={kit.description}
+                        onChange={(e) => handleKitChange(idx, 'description', e.target.value)}
+                        style={{ width: '100%', marginTop: '6px' }}
+                      />
+                      <div style={{ display: 'flex', gap: '8px', marginTop: '6px', alignItems: 'center' }}>
+                        <input
+                          type="text"
+                          placeholder="Kit Image URL (optional)"
+                          value={kit.image}
+                          onChange={(e) => handleKitChange(idx, 'image', e.target.value)}
+                          style={{ flex: 1 }}
+                        />
+                        <button type="button" className="btn-delete" onClick={() => handleRemoveKit(idx)} style={{ padding: '6px 10px' }}>
+                          ✕
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <button type="button" className="btn-secondary" onClick={handleAddKitRow}>
+                  + Add Kit
+                </button>
               </div>
 
               <div className="form-group">

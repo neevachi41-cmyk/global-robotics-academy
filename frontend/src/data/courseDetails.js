@@ -1238,6 +1238,47 @@ export const normalizeCourseRecord = (item) => {
       batchSize: item.implementation?.batchSize || baseMatch?.implementation?.batchSize || 'Mentored Small Batches',
       mode: item.implementation?.mode || baseMatch?.implementation?.mode || (variant === 'offline' ? 'On-Campus / GRA Lab' : 'Online'),
     },
-    images: Array.isArray(item.images) ? item.images.filter(Boolean) : [],
+    images: Array.isArray(item.images)
+      ? item.images
+          .map((img) =>
+            typeof img === 'string'
+              ? { url: img.trim(), description: '' }
+              : img && img.url
+                ? { url: img.url.trim(), description: (img.description || '').trim() }
+                : null
+          )
+          .filter((img) => img && img.url)
+      : [],
+    trainer: {
+      name: item.trainer?.name || 'GRA Lead Robotics Mentor',
+      role: item.trainer?.role || 'Competition & STEM Mentor',
+      bio:
+        item.trainer?.bio ||
+        'Experienced robotics engineer and competition mentor guiding students through hands-on builds, debugging, and real-world problem solving.',
+      photo: item.trainer?.photo || '',
+    },
+    addonKits:
+      Array.isArray(item.addonKits) && item.addonKits.length > 0
+        ? item.addonKits
+        : baseMatch?.addonKits || [
+            {
+              name: `${title} Practical Hardware Kit`,
+              price: '₹1,499',
+              description: 'Complete plug-and-play components, sensors, and cables curated for hands-on practice at home.',
+              image: '',
+            },
+            {
+              name: 'Sensor & Module Expansion Pack',
+              price: '₹899',
+              description: 'Extra IR, ultrasonic, LDR, servo, and OLED display modules for building advanced mini projects.',
+              image: '',
+            },
+            {
+              name: 'DIY Robotics Chassis & Battery Pack',
+              price: '₹1,199',
+              description: 'Sturdy robot chassis, geared motors, wheels, and rechargeable power pack for competition builds.',
+              image: '',
+            },
+          ],
   };
 };

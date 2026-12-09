@@ -3,6 +3,12 @@ import Footer from '../components/Footer.jsx';
 import { staffAPI } from '../services/api';
 import { DEFAULT_STAFF } from '../data/defaultStaff';
 
+const LEGACY_STAFF_PHOTO_MAP = {
+  '/20261004_184340.jpg.jpeg': '/staff-founder.jpg',
+  '/ChatGPT Image Sep 9, 2026, 11_51_14 PM.png': '/staff-curriculum.jpg',
+  '/WhatsApp Image 2026-10-04 at 21.44.33.jpeg': '/staff-operations.jpg',
+};
+
 const About = () => {
   const [staffMembers, setStaffMembers] = useState(DEFAULT_STAFF);
   const [visibleSections, setVisibleSections] = useState(new Set(['hero']));
@@ -13,7 +19,23 @@ const About = () => {
       .getAll()
       .then((res) => {
         if (isMounted && Array.isArray(res.data) && res.data.length > 0) {
-          setStaffMembers(res.data);
+          const normalized = res.data.map((member) => {
+            const replacement = LEGACY_STAFF_PHOTO_MAP[member.imageUrl];
+            return replacement ? { ...member, imageUrl: replacement } : member;
+          });
+          const existingNames = new Set(normalized.map((m) => (m.name || '').toLowerCase()));
+          const missingDefaults = DEFAULT_STAFF.filter(
+            (d) => !existingNames.has(d.name.toLowerCase())
+          );
+          const orderLookup = new Map(
+            DEFAULT_STAFF.map((d) => [d.name.toLowerCase(), d.order])
+          );
+          const combined = [...normalized, ...missingDefaults].sort((a, b) => {
+            const oa = orderLookup.get((a.name || '').toLowerCase()) ?? a.order ?? 99;
+            const ob = orderLookup.get((b.name || '').toLowerCase()) ?? b.order ?? 99;
+            return oa - ob;
+          });
+          setStaffMembers(combined);
         }
       })
       .catch((error) => {
