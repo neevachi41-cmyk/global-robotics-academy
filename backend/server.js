@@ -10,13 +10,36 @@ app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/robotics-academy', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-.then(() => console.log('MongoDB connected successfully'))
-.catch((err) => console.error('MongoDB connection error:', err));
+// MongoDB Connection (falls back to in-memory MongoDB in local dev if localhost:27017 is unavailable)
+async function connectDatabase() {
+  const targetUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/robotics-academy';
+  try {
+    await mongoose.connect(targetUri, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+      serverSelectionTimeoutMS: process.env.MONGODB_URI ? 10000 : 2500,
+    });
+    console.log('MongoDB connected successfully');
+  } catch (err) {
+    if (!process.env.MONGODB_URI && process.env.NODE_ENV !== 'production') {
+      try {
+        const { MongoMemoryServer } = require('mongodb-memory-server');
+        const memServer = await MongoMemoryServer.create();
+        await mongoose.connect(memServer.getUri(), {
+          useNewUrlParser: true,
+          useUnifiedTopology: true,
+        });
+        console.log('Local MongoDB not found — connected to in-memory MongoDB for local testing');
+        return;
+      } catch (memErr) {
+        console.error('MongoDB memory fallback error:', memErr);
+      }
+    }
+    console.error('MongoDB connection error:', err);
+  }
+}
+
+connectDatabase();
 
 // Routes
 app.use('/api/competitions', require('./routes/competitions'));

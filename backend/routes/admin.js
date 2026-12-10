@@ -3,9 +3,29 @@ const router = express.Router();
 const Admin = require('../models/Admin');
 const jwt = require('jsonwebtoken');
 
+let defaultAdminPromise = null;
+
+async function ensureDefaultAdmin() {
+  const count = await Admin.countDocuments();
+  if (count > 0) return;
+
+  if (!defaultAdminPromise) {
+    defaultAdminPromise = Admin.create({
+      username: process.env.DEFAULT_ADMIN_USERNAME || 'admin',
+      email: process.env.DEFAULT_ADMIN_EMAIL || 'gra.stemsage@gmail.com',
+      password: process.env.DEFAULT_ADMIN_PASSWORD || 'Gra@2026',
+      role: 'super-admin'
+    }).finally(() => {
+      defaultAdminPromise = null;
+    });
+  }
+  await defaultAdminPromise;
+}
+
 // Admin login
 router.post('/login', async (req, res) => {
   try {
+    await ensureDefaultAdmin();
     const { username, password } = req.body;
     
     // Find admin by username or email
