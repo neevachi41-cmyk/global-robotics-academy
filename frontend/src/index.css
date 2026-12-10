@@ -5743,6 +5743,15 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
 }
 
+.service-hub-icon img {
+  width: clamp(72px, 7.8vw, 112px);
+  height: clamp(48px, 5.2vw, 74px);
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+  mix-blend-mode: multiply;
+}
+
 .services-hub-stage.is-entered .service-hub-card {
   opacity: 1;
   transform: translateY(0) scale(1);

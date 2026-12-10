@@ -49,9 +49,42 @@ router.get('/admin', async (req, res) => {
   }
 });
 
+function buildTestimonialPayload(body = {}, isUpdate = false) {
+  const payload = {};
+  if (!isUpdate || body.name !== undefined) {
+    payload.name = typeof body.name === 'string' ? body.name.trim() : '';
+  }
+  if (!isUpdate || body.role !== undefined) {
+    payload.role = typeof body.role === 'string' ? body.role.trim() : '';
+  }
+  if (!isUpdate || body.quote !== undefined) {
+    payload.quote = typeof body.quote === 'string' ? body.quote.trim() : '';
+  }
+  if (!isUpdate || body.imageUrl !== undefined) {
+    payload.imageUrl = typeof body.imageUrl === 'string' ? body.imageUrl.trim() : '';
+  }
+  if (!isUpdate || body.videoUrl !== undefined) {
+    payload.videoUrl = typeof body.videoUrl === 'string' ? body.videoUrl.trim() : '';
+  }
+  if (!isUpdate || body.order !== undefined) {
+    payload.order = Number(body.order) || 0;
+  }
+  if (!isUpdate || body.isActive !== undefined) {
+    payload.isActive = body.isActive !== false;
+  }
+  return payload;
+}
+
 router.post('/', async (req, res) => {
   try {
-    const item = new Testimonial(req.body);
+    const payload = buildTestimonialPayload(req.body, false);
+    if (!payload.name) {
+      return res.status(400).json({ message: 'Reviewer name is required' });
+    }
+    if (!payload.quote && !payload.videoUrl) {
+      return res.status(400).json({ message: 'Please provide a written quote or a review video' });
+    }
+    const item = new Testimonial(payload);
     await item.save();
     res.status(201).json(item);
   } catch (error) {
@@ -61,14 +94,23 @@ router.post('/', async (req, res) => {
 
 router.put('/:id', async (req, res) => {
   try {
-    const item = await Testimonial.findByIdAndUpdate(
-      req.params.id,
-      { ...req.body, updatedAt: Date.now() },
-      { new: true, runValidators: true }
-    );
-    if (!item) {
+    const existing = await Testimonial.findById(req.params.id);
+    if (!existing) {
       return res.status(404).json({ message: 'Testimonial not found' });
     }
+
+    const updates = buildTestimonialPayload(req.body, true);
+    const mergedQuote = updates.quote !== undefined ? updates.quote : existing.quote;
+    const mergedVideo = updates.videoUrl !== undefined ? updates.videoUrl : existing.videoUrl;
+    if (!mergedQuote && !mergedVideo) {
+      return res.status(400).json({ message: 'Please provide a written quote or a review video' });
+    }
+
+    const item = await Testimonial.findByIdAndUpdate(
+      req.params.id,
+      { ...updates, updatedAt: Date.now() },
+      { new: true, runValidators: true }
+    );
     res.json(item);
   } catch (error) {
     res.status(400).json({ message: 'Error updating testimonial', error: error.message });

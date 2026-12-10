@@ -6,7 +6,11 @@ require('dotenv').config();
 const app = express();
 
 // Middleware
-app.use(cors());
+const allowedOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+app.use(cors(allowedOrigins.length > 0 ? { origin: allowedOrigins } : undefined));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
@@ -44,6 +48,7 @@ connectDatabase();
 // Routes
 app.use('/api/competitions', require('./routes/competitions'));
 app.use('/api/programs', require('./routes/programs'));
+app.use('/api/services', require('./routes/services'));
 app.use('/api/pathway', require('./routes/pathway'));
 app.use('/api/stats', require('./routes/stats'));
 app.use('/api/slides', require('./routes/slides'));

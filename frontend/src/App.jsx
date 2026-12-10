@@ -24,6 +24,8 @@ import ServiceDetail from './pages/ServiceDetail.jsx';
 import TeamsPage from './pages/Teams.jsx';
 import Impact from './pages/Impact.jsx';
 import Partners from './pages/Partners.jsx';
+import ServicesPartnership from './pages/ServicesPartnership.jsx';
+import PartnerWithUs from './pages/PartnerWithUs.jsx';
 import GalleryPage from './pages/Gallery.jsx';
 import Videos from './pages/Videos.jsx';
 import ContactPage from './pages/Contact.jsx';
@@ -38,9 +40,9 @@ import AdminDashboard from './pages/admin/Dashboard.jsx';
 import AdminHeroMedia from './pages/admin/HeroMedia.jsx';
 import AdminCompetitions from './pages/admin/Competitions.jsx';
 import AdminPrograms from './pages/admin/Programs.jsx';
+import AdminServices from './pages/admin/Services.jsx';
 import AdminPathway from './pages/admin/Pathway.jsx';
 import AdminStats from './pages/admin/Stats.jsx';
-import AdminSlideshows from './pages/admin/Slideshows.jsx';
 import AdminTeams from './pages/admin/Teams.jsx';
 import AdminStaff from './pages/admin/Staff.jsx';
 import AdminTestimonials from './pages/admin/Testimonials.jsx';
@@ -219,6 +221,8 @@ function App() {
             <Route path="/teams" element={<TeamsPage />} />
             <Route path="/impact" element={<Impact />} />
             <Route path="/partners" element={<SchoolsColleges />} />
+            <Route path="/services-partnership" element={<ServicesPartnership />} />
+            <Route path="/partner-with-us" element={<PartnerWithUs />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/videos" element={<Videos />} />
             <Route path="/contact" element={<ContactPage />} />
@@ -271,10 +275,10 @@ function App() {
                 </AdminLayout>
               </ProtectedRoute>
             } />
-            <Route path="/admin/slideshows" element={
+            <Route path="/admin/services" element={
               <ProtectedRoute>
                 <AdminLayout>
-                  <AdminSlideshows />
+                  <AdminServices />
                 </AdminLayout>
               </ProtectedRoute>
             } />

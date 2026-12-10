@@ -84,8 +84,8 @@ const Dashboard = () => {
           <Link to="/admin/stats" className="action-btn">
             <span>📈</span> Edit Impact Stats
           </Link>
-          <Link to="/admin/slideshows" className="action-btn">
-            <span>🎞️</span> Edit Slideshow Images
+          <Link to="/admin/services" className="action-btn">
+            <span>⚙️</span> Edit Our Services
           </Link>
           <Link to="/admin/teams" className="action-btn">
             <span>➕</span> Add Team

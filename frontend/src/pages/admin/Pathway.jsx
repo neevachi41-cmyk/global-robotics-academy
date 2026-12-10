@@ -1,7 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { pathwayAPI } from '../../services/api';
 import { DEFAULT_PATHWAY_STEPS } from '../../data/defaultPathway';
+import PathwayFlowchart, { normalizePathwaySteps } from '../../components/Pathway';
 import './shared.css';
+
+const sortAdminSteps = (list) => {
+  if (!Array.isArray(list)) return [];
+  return [...list]
+    .map((item, idx) => ({ item, idx }))
+    .sort((a, b) => {
+      const activeA = a.item.isActive !== false ? 0 : 1;
+      const activeB = b.item.isActive !== false ? 0 : 1;
+      if (activeA !== activeB) return activeA - activeB;
+      const orderA = Number.isFinite(Number(a.item.order)) ? Number(a.item.order) : a.idx + 1;
+      const orderB = Number.isFinite(Number(b.item.order)) ? Number(b.item.order) : b.idx + 1;
+      if (orderA !== orderB) return orderA - orderB;
+      return a.idx - b.idx;
+    })
+    .map(({ item }) => item);
+};
 
 const Pathway = () => {
   const [steps, setSteps] = useState([]);
@@ -13,7 +30,7 @@ const Pathway = () => {
     title: '',
     description: '',
     phase: '',
-    order: 0,
+    order: 1,
     isActive: true,
   });
 
@@ -21,34 +38,60 @@ const Pathway = () => {
     loadPathway();
   }, []);
 
+  const activeSteps = useMemo(() => normalizePathwaySteps(steps), [steps]);
+
   const loadPathway = async () => {
     setLoading(true);
     setApiError('');
     try {
       const response = await pathwayAPI.getAdminAll();
-      setSteps(response.data);
+      setSteps(sortAdminSteps(response.data));
     } catch (error) {
       console.error('Error loading pathway boxes:', error);
-      setApiError('Unable to reach backend API. Showing default pathway boxes (connect backend to save edits).');
-      setSteps(DEFAULT_PATHWAY_STEPS);
+      setApiError(
+        'Unable to reach backend API. Showing default pathway boxes in local preview mode (connect backend to persist changes).'
+      );
+      setSteps(
+        DEFAULT_PATHWAY_STEPS.map((step, idx) => ({
+          ...step,
+          order: step.order ?? idx + 1,
+          isActive: step.isActive !== false,
+        }))
+      );
     } finally {
       setLoading(false);
     }
   };
 
-  const handleOpenModal = (item = null) => {
-    if (item && !item._id) {
-      alert('Backend API is not connected. Start/configure the backend server to edit pathway boxes.');
-      return;
-    }
+  const reindexActiveBackendSteps = async (currentList) => {
+    const active = sortAdminSteps(currentList).filter((s) => s && s.isActive !== false && s._id);
+    const updates = active
+      .map((step, idx) => ({ step, desiredOrder: idx + 1 }))
+      .filter(({ step, desiredOrder }) => Number(step.order) !== desiredOrder);
 
+    if (updates.length > 0) {
+      await Promise.all(
+        updates.map(({ step, desiredOrder }) =>
+          pathwayAPI.update(step._id, {
+            title: step.title,
+            description: step.description,
+            phase: step.phase || '',
+            order: desiredOrder,
+            isActive: true,
+          })
+        )
+      );
+    }
+  };
+
+  const handleOpenModal = (item = null) => {
     if (item) {
       setEditingItem(item);
       setFormData({
         title: item.title,
         description: item.description,
         phase: item.phase || '',
-        order: item.order ?? 0,
+        order: item.order ?? activeSteps.length + 1,
         isActive: item.isActive !== false,
       });
     } else {
@@ -57,7 +100,7 @@ const Pathway = () => {
         title: '',
         description: '',
         phase: '',
-        order: steps.length + 1,
+        order: activeSteps.length + 1,
         isActive: true,
       });
     }
@@ -71,20 +114,44 @@ const Pathway = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const payload = {
-        ...formData,
-        order: Number(formData.order) || 0,
-      };
+    const payload = {
+      ...formData,
+      order: Number(formData.order) || activeSteps.length + 1,
+    };
 
-      if (editingItem) {
+    // Offline preview fallback when backend is unreachable
+    if (apiError && (!editingItem || !editingItem._id)) {
+      setSteps((prev) => {
+        let next;
+        if (editingItem) {
+          next = prev.map((s) => (s === editingItem ? { ...s, ...payload } : s));
+        } else {
+          next = [...prev, { ...payload, _localId: `local-${Date.now()}` }];
+        }
+        let activeCounter = 0;
+        return sortAdminSteps(next).map((s) => {
+          if (s.isActive !== false) {
+            activeCounter += 1;
+            return { ...s, order: activeCounter };
+          }
+          return s;
+        });
+      });
+      handleCloseModal();
+      return;
+    }
+
+    try {
+      if (editingItem && editingItem._id) {
         await pathwayAPI.update(editingItem._id, payload);
       } else {
         await pathwayAPI.create(payload);
       }
 
+      const refreshed = await pathwayAPI.getAdminAll();
+      await reindexActiveBackendSteps(refreshed.data);
       handleCloseModal();
-      loadPathway();
+      await loadPathway();
     } catch (error) {
       console.error('Error saving pathway box:', error);
       alert('Error saving pathway box. Please try again.');
@@ -92,15 +159,66 @@ const Pathway = () => {
   };
 
   const handleDelete = async (item) => {
+    if (!window.confirm(`Are you sure you want to remove "${item.title}" from the pathway?`)) {
+      return;
+    }
+
+    if (apiError && !item._id) {
+      setSteps((prev) => {
+        const next = prev.filter((s) => s !== item);
+        let activeCounter = 0;
+        return sortAdminSteps(next).map((s) => {
+          if (s.isActive !== false) {
+            activeCounter += 1;
+            return { ...s, order: activeCounter };
+          }
+          return s;
+        });
+      });
+      return;
+    }
+
     if (!item._id) return;
-    if (!window.confirm(`Are you sure you want to deactivate "${item.title}"?`)) return;
 
     try {
       await pathwayAPI.delete(item._id);
-      loadPathway();
+      const refreshed = await pathwayAPI.getAdminAll();
+      await reindexActiveBackendSteps(refreshed.data);
+      await loadPathway();
     } catch (error) {
       console.error('Error deleting pathway box:', error);
       alert('Error deleting pathway box. Please try again.');
+    }
+  };
+
+  const handleRestore = async (item) => {
+    const nextOrder = activeSteps.length + 1;
+
+    if (apiError && !item._id) {
+      setSteps((prev) =>
+        sortAdminSteps(
+          prev.map((s) => (s === item ? { ...s, isActive: true, order: nextOrder } : s))
+        )
+      );
+      return;
+    }
+
+    if (!item._id) return;
+
+    try {
+      await pathwayAPI.update(item._id, {
+        title: item.title,
+        description: item.description,
+        phase: item.phase || '',
+        order: nextOrder,
+        isActive: true,
+      });
+      const refreshed = await pathwayAPI.getAdminAll();
+      await reindexActiveBackendSteps(refreshed.data);
+      await loadPathway();
+    } catch (error) {
+      console.error('Error restoring pathway box:', error);
+      alert('Error restoring pathway box. Please try again.');
     }
   };
 
@@ -115,6 +233,8 @@ const Pathway = () => {
   if (loading) {
     return <div className="admin-loading">Loading pathway boxes...</div>;
   }
+
+  let activeStepCounter = 0;
 
   return (
     <div className="admin-page">
@@ -140,11 +260,27 @@ const Pathway = () => {
         </div>
       )}
 
+      <div style={{ marginBottom: '24px' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: '10px',
+          }}
+        >
+          <strong style={{ fontSize: '14px', color: '#334155', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            Live Centered Flowchart Preview ({activeSteps.length} Active {activeSteps.length === 1 ? 'Box' : 'Boxes'})
+          </strong>
+        </div>
+        <PathwayFlowchart items={steps} isPreview />
+      </div>
+
       <div className="admin-table-container">
         <table className="admin-table">
           <thead>
             <tr>
-              <th>Order</th>
+              <th>Step #</th>
               <th>Title</th>
               <th>Description</th>
               <th>Phase</th>
@@ -153,35 +289,50 @@ const Pathway = () => {
             </tr>
           </thead>
           <tbody>
-            {steps.map((step, index) => (
-              <tr key={step._id || index}>
-                <td>{step.order ?? index + 1}</td>
-                <td><strong>{step.title}</strong></td>
-                <td>{step.description}</td>
-                <td>{step.phase || '-'}</td>
-                <td>
-                  <span className={`status-badge ${step.isActive !== false ? 'active' : 'inactive'}`}>
-                    {step.isActive !== false ? 'Active' : 'Inactive'}
-                  </span>
-                </td>
-                <td>
-                  <button
-                    className="btn-edit"
-                    onClick={() => handleOpenModal(step)}
-                  >
-                    ✏️ Edit
-                  </button>
-                  {step._id && (
+            {steps.map((step, index) => {
+              const isActive = step.isActive !== false;
+              if (isActive) activeStepCounter += 1;
+              const displayOrder = isActive
+                ? String(activeStepCounter).padStart(2, '0')
+                : '—';
+
+              return (
+                <tr key={step._id || step._localId || index}>
+                  <td><strong>{displayOrder}</strong></td>
+                  <td><strong>{step.title}</strong></td>
+                  <td>{step.description}</td>
+                  <td>{step.phase || '-'}</td>
+                  <td>
+                    <span className={`status-badge ${isActive ? 'active' : 'inactive'}`}>
+                      {isActive ? 'Active' : 'Inactive'}
+                    </span>
+                  </td>
+                  <td>
                     <button
-                      className="btn-delete"
-                      onClick={() => handleDelete(step)}
+                      className="btn-edit"
+                      onClick={() => handleOpenModal(step)}
                     >
-                      🗑️ Delete
+                      ✏️ Edit
                     </button>
-                  )}
-                </td>
-              </tr>
-            ))}
+                    {isActive ? (
+                      <button
+                        className="btn-delete"
+                        onClick={() => handleDelete(step)}
+                      >
+                        🗑️ Remove
+                      </button>
+                    ) : (
+                      <button
+                        className="btn-edit"
+                        onClick={() => handleRestore(step)}
+                      >
+                        ♻️ Restore
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -234,7 +385,7 @@ const Pathway = () => {
                     name="order"
                     value={formData.order}
                     onChange={handleChange}
-                    min="0"
+                    min="1"
                   />
                 </div>
                 <div className="form-group checkbox-group">

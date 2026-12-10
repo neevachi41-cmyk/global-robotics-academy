@@ -12,10 +12,6 @@ const Competitions = () => {
     name: '',
     description: '',
     category: 'Robotics',
-    eligibility: '',
-    ageGroups: '',
-    registrationRequirements: '',
-    competitionDetails: '',
     image: '',
     officialUrl: '',
     order: 0,
@@ -44,10 +40,6 @@ const Competitions = () => {
         name: item.name,
         description: item.description,
         category: item.category,
-        eligibility: item.eligibility || '',
-        ageGroups: item.ageGroups ? item.ageGroups.join(', ') : '',
-        registrationRequirements: item.registrationRequirements || '',
-        competitionDetails: item.competitionDetails || '',
         image: item.image || '',
         officialUrl: item.officialUrl || '',
         order: item.order || 0,
@@ -59,10 +51,6 @@ const Competitions = () => {
         name: '',
         description: '',
         category: 'Robotics',
-        eligibility: '',
-        ageGroups: '',
-        registrationRequirements: '',
-        competitionDetails: '',
         image: '',
         officialUrl: '',
         order: competitions.length + 1,
@@ -80,10 +68,7 @@ const Competitions = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const data = {
-        ...formData,
-        ageGroups: formData.ageGroups.split(',').map(s => s.trim()).filter(s => s),
-      };
+      const data = { ...formData };
 
       if (editingItem) {
         await competitionsAPI.update(editingItem._id, data);
@@ -233,43 +218,6 @@ const Competitions = () => {
                   <option value="Drone">Drone</option>
                   <option value="Innovation">Innovation</option>
                 </select>
-              </div>
-              <div className="form-group">
-                <label>Eligibility</label>
-                <input
-                  type="text"
-                  name="eligibility"
-                  value={formData.eligibility}
-                  onChange={handleChange}
-                />
-              </div>
-              <div className="form-group">
-                <label>Age Groups (comma-separated)</label>
-                <input
-                  type="text"
-                  name="ageGroups"
-                  value={formData.ageGroups}
-                  onChange={handleChange}
-                  placeholder="e.g., 8-10, 11-13, 14-16"
-                />
-              </div>
-              <div className="form-group">
-                <label>Registration Requirements</label>
-                <textarea
-                  name="registrationRequirements"
-                  value={formData.registrationRequirements}
-                  onChange={handleChange}
-                  rows={3}
-                />
-              </div>
-              <div className="form-group">
-                <label>Competition Details</label>
-                <textarea
-                  name="competitionDetails"
-                  value={formData.competitionDetails}
-                  onChange={handleChange}
-                  rows={4}
-                />
               </div>
               <div className="form-row">
                 <div className="form-group">

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { statsAPI } from '../services/api';
 import { DEFAULT_STATS } from '../data/defaultStats';
+import AutoFitText, { AutoFitGroup } from './AutoFitText.jsx';
 
 const KnowGraBand = () => {
   const [stats, setStats] = useState(DEFAULT_STATS);
@@ -42,14 +43,23 @@ const KnowGraBand = () => {
               </p>
             </div>
 
-            <div className="numbers-kpi-grid">
-              {stats.slice(0, 4).map((stat, idx) => (
-                <div className="numbers-kpi-item" key={stat._id || idx}>
-                  <div className="numbers-kpi-value">{stat.number}</div>
-                  <div className="numbers-kpi-label">{stat.label}</div>
-                </div>
-              ))}
-            </div>
+            <AutoFitGroup>
+              <div className="numbers-kpi-grid">
+                {stats.slice(0, 4).map((stat, idx) => (
+                  <div className="numbers-kpi-item" key={stat._id || idx} style={{ minWidth: 0, overflow: 'hidden' }}>
+                    <AutoFitText
+                      className="numbers-kpi-value"
+                      maxPx={42}
+                      minPx={14}
+                      style={{ width: '100%' }}
+                    >
+                      {stat.number}
+                    </AutoFitText>
+                    <div className="numbers-kpi-label">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </AutoFitGroup>
           </div>
         </div>
       </div>

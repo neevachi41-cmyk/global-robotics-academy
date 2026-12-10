@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
 import ProgramIllustration from '../components/ProgramIllustration.jsx';
+import DemoLectureForm from '../components/DemoLectureForm.jsx';
 import { getCourseBySlug, normalizeCourseRecord } from '../data/courseDetails';
 import { contactAPI, programsAPI } from '../services/api';
 
@@ -42,6 +43,7 @@ const CourseDetail = () => {
   const [course, setCourse] = useState(() => normalizeCourseRecord(getCourseBySlug(slug)));
   const [selectedKits, setSelectedKits] = useState([]);
   const [showTrialAlert, setShowTrialAlert] = useState(() => Boolean(FREE_TRIAL_ALERTS[slug]));
+  const [showDemoModal, setShowDemoModal] = useState(false);
 
   useEffect(() => {
     setShowTrialAlert(Boolean(FREE_TRIAL_ALERTS[slug]));
@@ -163,7 +165,7 @@ const CourseDetail = () => {
               style={{ border: 'none', cursor: 'pointer' }}
               onClick={() => {
                 setShowTrialAlert(false);
-                scrollToSection('course-enquiry-top');
+                setShowDemoModal(true);
               }}
             >
               Book Free Trial &rarr;
@@ -570,6 +572,13 @@ const CourseDetail = () => {
       </section>
 
       <Footer />
+      {showDemoModal && (
+        <DemoLectureForm
+          isModal
+          programName={course.title}
+          onClose={() => setShowDemoModal(false)}
+        />
+      )}
     </div>
   );
 };

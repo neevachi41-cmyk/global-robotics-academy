@@ -123,6 +123,16 @@ export const staffAPI = {
   delete: (id) => api.delete(`/staff/${id}`),
 };
 
+// Our Services Boxes API
+export const servicesAPI = {
+  getAll: () => api.get('/services'),
+  getAdminAll: () => api.get('/services/admin'),
+  getById: (id) => api.get(`/services/${id}`),
+  create: (data) => api.post('/services', data),
+  update: (id, data) => api.put(`/services/${id}`, data),
+  delete: (id) => api.delete(`/services/${id}`),
+};
+
 // Site Settings API (Hero video / poster)
 export const settingsAPI = {
   get: () => api.get('/settings'),

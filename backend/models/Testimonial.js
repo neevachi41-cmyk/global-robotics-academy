@@ -13,10 +13,15 @@ const testimonialSchema = new mongoose.Schema({
   },
   quote: {
     type: String,
-    required: true,
+    default: '',
     trim: true,
   },
   imageUrl: {
+    type: String,
+    default: '',
+    trim: true,
+  },
+  videoUrl: {
     type: String,
     default: '',
     trim: true,

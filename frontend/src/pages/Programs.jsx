@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer.jsx';
 import ProgramIllustration from '../components/ProgramIllustration.jsx';
+import DemoLectureForm from '../components/DemoLectureForm.jsx';
 import { ONLINE_COURSES, OFFLINE_WORKSHOPS, normalizeCourseRecord } from '../data/courseDetails';
 import { programsAPI } from '../services/api';
 
@@ -22,6 +23,7 @@ const Programs = () => {
   const [onlineCourses, setOnlineCourses] = useState(ONLINE_COURSES);
   const [offlineWorkshops, setOfflineWorkshops] = useState(OFFLINE_WORKSHOPS);
   const [trialAlert, setTrialAlert] = useState(null);
+  const [demoModalProgram, setDemoModalProgram] = useState(null);
   const dismissedRef = useRef(new Set());
   const hideTimerRef = useRef(null);
 
@@ -124,9 +126,17 @@ const Programs = () => {
             <span className="prog-trial-alert-badge">{trialAlert.badge}</span>
             <h4>{trialAlert.title}</h4>
             <p>{trialAlert.message}</p>
-            <Link to="/contact" className="prog-trial-alert-cta">
+            <button
+              type="button"
+              className="prog-trial-alert-cta"
+              style={{ border: 'none', cursor: 'pointer' }}
+              onClick={() => {
+                setDemoModalProgram(trialAlert.title);
+                dismissTrialAlert();
+              }}
+            >
               Book Free Trial &rarr;
-            </Link>
+            </button>
           </div>
           <button
             type="button"
@@ -352,6 +362,13 @@ const Programs = () => {
       </section>
 
       <Footer />
+      {demoModalProgram && (
+        <DemoLectureForm
+          isModal
+          programName={demoModalProgram}
+          onClose={() => setDemoModalProgram(null)}
+        />
+      )}
     </div>
   );
 };

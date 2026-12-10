@@ -1,132 +1,20 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { servicesAPI } from '../services/api';
+import { DEFAULT_SERVICES } from '../data/defaultServices';
 
-const SERVICES = [
-  {
-    id: 'society',
-    title: 'Society Residential Program',
-    to: '/society-program',
-    positionClass: 'service-pos-top',
-    delayMs: 3600,
-    icon: (
-      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-        <circle cx="48" cy="11" r="4" fill="#f59e0b" />
-        <rect x="8" y="20" width="16" height="34" rx="2" fill="#0f2942" />
-        <rect x="26" y="13" width="16" height="41" rx="2" fill="#1e3a5f" />
-        <rect x="44" y="23" width="13" height="31" rx="2" fill="#0f2942" />
-        <rect x="11" y="24" width="4" height="4" fill="#fbbf24" />
-        <rect x="17" y="24" width="4" height="4" fill="#fbbf24" />
-        <rect x="11" y="31" width="4" height="4" fill="#38bdf8" />
-        <rect x="17" y="31" width="4" height="4" fill="#38bdf8" />
-        <rect x="29" y="18" width="4" height="4" fill="#38bdf8" />
-        <rect x="35" y="18" width="4" height="4" fill="#fbbf24" />
-        <rect x="29" y="25" width="4" height="4" fill="#fbbf24" />
-        <rect x="35" y="25" width="4" height="4" fill="#38bdf8" />
-        <rect x="47" y="27" width="3" height="3" fill="#fbbf24" />
-        <rect x="52" y="27" width="3" height="3" fill="#38bdf8" />
-        <rect x="47" y="33" width="3" height="3" fill="#38bdf8" />
-        <rect x="52" y="33" width="3" height="3" fill="#fbbf24" />
-        <rect x="27" y="38" width="14" height="12" rx="3" fill="#e86c2c" />
-        <circle cx="31" cy="43" r="1.8" fill="#ffffff" />
-        <circle cx="37" cy="43" r="1.8" fill="#ffffff" />
-        <line x1="34" y1="38" x2="34" y2="34" stroke="#0096B9" strokeWidth="2" />
-        <circle cx="34" cy="33" r="2" fill="#0096B9" />
-      </svg>
-    ),
-  },
-  {
-    id: 'competition-training',
-    title: 'Competition-Specific Training',
-    to: '/competitions',
-    positionClass: 'service-pos-mid-left',
-    delayMs: 3600,
-    icon: (
-      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-        <path d="M12 18h14v7c0 4.5-3.1 8-7 8s-7-3.5-7-8v-7z" fill="#f59e0b" />
-        <rect x="17.5" y="33" width="3" height="6" fill="#d97706" />
-        <rect x="13" y="39" width="12" height="3" rx="1.5" fill="#0f2942" />
-        <rect x="12" y="45" width="14" height="10" rx="2.5" fill="#1e3a5f" />
-        <circle cx="16.5" cy="49.5" r="1.5" fill="#fbbf24" />
-        <circle cx="21.5" cy="49.5" r="1.5" fill="#fbbf24" />
-        <circle cx="43" cy="31" r="15" fill="#ffffff" stroke="#0f2942" strokeWidth="3.5" />
-        <circle cx="43" cy="31" r="10" fill="#ffffff" stroke="#0096B9" strokeWidth="3" />
-        <circle cx="43" cy="31" r="5" fill="#e86c2c" />
-        <line x1="43" y1="31" x2="57" y2="17" stroke="#0f2942" strokeWidth="2.5" strokeLinecap="round" />
-        <polygon points="57,17 51,17 57,23" fill="#e86c2c" />
-      </svg>
-    ),
-  },
-  {
-    id: 'online-workshops',
-    title: 'Online Robotics Workshops',
-    to: '/online-workshops',
-    positionClass: 'service-pos-mid-right',
-    delayMs: 3600,
-    icon: (
-      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-        <rect x="10" y="16" width="44" height="29" rx="3" fill="#0f2942" />
-        <rect x="13.5" y="19.5" width="37" height="22" rx="1.5" fill="#e0f2fe" />
-        <path d="M5 47h54l-4 5H9l-4-5z" fill="#1e3a5f" />
-        <rect x="26" y="27" width="12" height="10" rx="2" fill="#0096B9" />
-        <rect x="28" y="22" width="8" height="5" rx="1.5" fill="#0f2942" />
-        <circle cx="30" cy="24.5" r="1" fill="#ffffff" />
-        <circle cx="34" cy="24.5" r="1" fill="#ffffff" />
-        <circle cx="48" cy="14" r="6" fill="#e86c2c" />
-        <polygon points="46.5,11.5 51,14 46.5,16.5" fill="#ffffff" />
-        <circle cx="11" cy="23" r="2.2" fill="#0096B9" />
-      </svg>
-    ),
-  },
-  {
-    id: 'guidance',
-    title: '1:1 Robotics Classes',
-    to: '/guidance',
-    positionClass: 'service-pos-bot-left',
-    delayMs: 3600,
-    icon: (
-      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-        <rect x="21" y="12" width="22" height="12" rx="4" fill="#ffffff" stroke="#0f2942" strokeWidth="2.5" />
-        <circle cx="27" cy="18" r="1.4" fill="#0f2942" />
-        <circle cx="32" cy="18" r="1.4" fill="#0f2942" />
-        <circle cx="37" cy="18" r="1.4" fill="#0f2942" />
-        <circle cx="16" cy="31" r="4.5" fill="#e86c2c" />
-        <path d="M10 43c0-3.5 2.7-6 6-6s6 2.5 6 6v9H10v-9z" fill="#0f2942" />
-        <circle cx="48" cy="31" r="4.5" fill="#e86c2c" />
-        <path d="M42 43c0-3.5 2.7-6 6-6s6 2.5 6 6v9H42v-9z" fill="#1e3a5f" />
-        <rect x="27" y="34" width="10" height="9" rx="2" fill="#fbbf24" stroke="#0f2942" strokeWidth="1.5" />
-        <rect x="8" y="44" width="48" height="3.5" rx="1.5" fill="#0096B9" />
-      </svg>
-    ),
-  },
-  {
-    id: 'campus-management',
-    title: 'Competition Management on Campus',
-    to: '/schools-colleges',
-    positionClass: 'service-pos-bot-right',
-    delayMs: 3600,
-    icon: (
-      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-        <rect x="22" y="11" width="20" height="8" rx="1.5" fill="#0f2942" />
-        <text x="32" y="17" textAnchor="middle" fill="#fbbf24" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">
-          3 : 2
-        </text>
-        <polygon points="16,23 48,23 55,46 9,46" fill="#0096B9" stroke="#0f2942" strokeWidth="2.5" />
-        <line x1="32" y1="23" x2="32" y2="46" stroke="#ffffff" strokeWidth="1.8" strokeDasharray="3 2" />
-        <circle cx="32" cy="34.5" r="4.5" fill="none" stroke="#ffffff" strokeWidth="1.8" />
-        <rect x="19" y="30" width="7" height="8" rx="1.5" fill="#fbbf24" />
-        <rect x="38" y="30" width="7" height="8" rx="1.5" fill="#e86c2c" />
-        <polygon points="10,16 17,18 10,21" fill="#0096B9" />
-        <line x1="10" y1="15" x2="10" y2="26" stroke="#0f2942" strokeWidth="2" />
-        <polygon points="54,16 47,18 54,21" fill="#e86c2c" />
-        <line x1="54" y1="15" x2="54" y2="26" stroke="#0f2942" strokeWidth="2" />
-      </svg>
-    ),
-  },
+const HUB_SLOTS = [
+  'service-pos-top',
+  'service-pos-mid-left',
+  'service-pos-mid-right',
+  'service-pos-bot-left',
+  'service-pos-bot-right',
 ];
 
 const BRANCHES = [
   {
     id: 'top',
+    slot: 'service-pos-top',
     path: 'M 550 205 L 550 152',
     endX: 550,
     endY: 146,
@@ -138,6 +26,7 @@ const BRANCHES = [
   },
   {
     id: 'mid-left',
+    slot: 'service-pos-mid-left',
     path: 'M 428 310 L 340 310 L 340 212 L 292 212',
     endX: 286,
     endY: 212,
@@ -149,6 +38,7 @@ const BRANCHES = [
   },
   {
     id: 'mid-right',
+    slot: 'service-pos-mid-right',
     path: 'M 672 310 L 760 310 L 760 212 L 808 212',
     endX: 814,
     endY: 212,
@@ -160,6 +50,7 @@ const BRANCHES = [
   },
   {
     id: 'bot-left',
+    slot: 'service-pos-bot-left',
     path: 'M 452 378 L 395 378 L 395 418',
     endX: 395,
     endY: 424,
@@ -171,6 +62,7 @@ const BRANCHES = [
   },
   {
     id: 'bot-right',
+    slot: 'service-pos-bot-right',
     path: 'M 648 378 L 705 378 L 705 418',
     endX: 705,
     endY: 424,
@@ -182,9 +74,31 @@ const BRANCHES = [
   },
 ];
 
+const isExternalUrl = (url = '') => /^(https?:\/\/|mailto:|tel:)/i.test(url);
+
 const ServicesEcosystem = () => {
   const stageRef = useRef(null);
   const [isEntered, setIsEntered] = useState(false);
+  const [services, setServices] = useState(DEFAULT_SERVICES);
+  const [failedImages, setFailedImages] = useState({});
+
+  useEffect(() => {
+    let mounted = true;
+    servicesAPI
+      .getAll()
+      .then((res) => {
+        if (mounted && Array.isArray(res.data)) {
+          setServices(res.data);
+        }
+      })
+      .catch(() => {
+        // Keep DEFAULT_SERVICES fallback if API is unreachable
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -204,6 +118,168 @@ const ServicesEcosystem = () => {
     return () => observer.disconnect();
   }, []);
 
+  const { hubCards, overflowCards, activeBranches } = useMemo(() => {
+    const activeList = services.filter((item) => item && item.isActive !== false);
+    const usedSlots = new Set();
+    const assigned = new Array(activeList.length).fill(null);
+
+    // First honor explicit valid non-duplicate hub slot assignments
+    activeList.forEach((item, idx) => {
+      if (item.positionClass && HUB_SLOTS.includes(item.positionClass) && !usedSlots.has(item.positionClass)) {
+        usedSlots.add(item.positionClass);
+        assigned[idx] = item.positionClass;
+      }
+    });
+
+    // Assign remaining items up to 5 hub slots in order
+    activeList.forEach((item, idx) => {
+      if (assigned[idx]) return;
+      const availableSlot = HUB_SLOTS.find((slot) => !usedSlots.has(slot));
+      if (availableSlot) {
+        usedSlots.add(availableSlot);
+        assigned[idx] = availableSlot;
+      }
+    });
+
+    const primary = [];
+    const extra = [];
+
+    activeList.forEach((item, idx) => {
+      if (assigned[idx]) {
+        primary.push({ ...item, resolvedPositionClass: assigned[idx] });
+      } else {
+        extra.push(item);
+      }
+    });
+
+    const branches = BRANCHES.filter((branch) => usedSlots.has(branch.slot));
+
+    return {
+      hubCards: primary,
+      overflowCards: extra,
+      activeBranches: branches,
+    };
+  }, [services]);
+
+  const renderCardContent = (service, cardKey) => {
+    const rawImg = typeof service.image === 'string' ? service.image.trim() : '';
+    const imgFailKey = `${cardKey}:${rawImg}`;
+    const hasValidImage = Boolean(rawImg) && !failedImages[imgFailKey];
+    const isVectorIcon = rawImg.startsWith('data:image/svg+xml');
+
+    return (
+      <>
+        {service.subtitle && (
+          <span
+            style={{
+              display: 'inline-block',
+              padding: '2px 8px',
+              borderRadius: '999px',
+              background: '#e0f2fe',
+              color: '#0096B9',
+              fontSize: '10px',
+              fontWeight: 700,
+              letterSpacing: '0.04em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {service.subtitle}
+          </span>
+        )}
+
+        {hasValidImage && (
+          <div className="service-hub-icon">
+            <img
+              src={rawImg}
+              alt={service.title}
+              onError={() =>
+                setFailedImages((prev) => ({
+                  ...prev,
+                  [imgFailKey]: true,
+                }))
+              }
+              style={
+                isVectorIcon
+                  ? {
+                      width: 'clamp(32px, 4.2vw, 52px)',
+                      height: 'clamp(32px, 4.2vw, 52px)',
+                      objectFit: 'contain',
+                      display: 'block',
+                    }
+                  : {
+                      width: 'clamp(44px, 5.2vw, 68px)',
+                      height: 'clamp(44px, 5.2vw, 68px)',
+                      maxWidth: '100%',
+                      objectFit: 'contain',
+                      borderRadius: '8px',
+                      display: 'block',
+                    }
+              }
+            />
+          </div>
+        )}
+
+        <h4>{service.title}</h4>
+
+        {service.description && (
+          <p
+            style={{
+              margin: 0,
+              fontSize: 'clamp(10.5px, 0.9vw, 12px)',
+              color: '#5a6067',
+              lineHeight: 1.35,
+            }}
+          >
+            {service.description}
+          </p>
+        )}
+
+        {Array.isArray(service.bullets) && service.bullets.length > 0 && (
+          <ul
+            style={{
+              listStyle: 'none',
+              margin: '2px 0 0',
+              padding: 0,
+              fontSize: '11px',
+              color: '#475569',
+              lineHeight: 1.35,
+            }}
+          >
+            {service.bullets.slice(0, 3).map((point, idx) => (
+              <li key={idx}>• {point}</li>
+            ))}
+          </ul>
+        )}
+
+        {service.ctaText && <span className="service-hub-link">{service.ctaText}</span>}
+      </>
+    );
+  };
+
+  const renderCardElement = (service, cardKey, className, inlineStyle) => {
+    const targetLink = service.link || service.to || '/programs';
+    if (isExternalUrl(targetLink)) {
+      return (
+        <a
+          key={cardKey}
+          href={targetLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={className}
+          style={inlineStyle}
+        >
+          {renderCardContent(service, cardKey)}
+        </a>
+      );
+    }
+
+    return (
+      <Link key={cardKey} to={targetLink} className={className} style={inlineStyle}>
+        {renderCardContent(service, cardKey)}
+      </Link>
+    );
+  };
+
   return (
     <section className="services-ecosystem-section" id="services">
       {/* Subtle corner blobs matching reference motion video */}
@@ -220,14 +296,14 @@ const ServicesEcosystem = () => {
         {/* Desktop Hub-and-Spoke Ecosystem Graphic */}
         <div ref={stageRef} className={`services-hub-stage ${isEntered ? 'is-entered' : ''}`}>
           {/* Circuit / Spoke Connector Lines + Mini-Bot Runners + Live Signal Pulses */}
-          {isEntered && (
+          {isEntered && activeBranches.length > 0 && (
             <svg
               className="services-connectors-svg"
               viewBox="0 0 1100 620"
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              {BRANCHES.map((branch) => (
+              {activeBranches.map((branch) => (
                 <g key={branch.id}>
                   <path
                     className={`services-connector-line ${branch.lineClass}`}
@@ -302,19 +378,44 @@ const ServicesEcosystem = () => {
             </div>
           </div>
 
-          {/* 5 Clickable Service Cards */}
-          {SERVICES.map((service) => (
-            <Link
-              key={service.id}
-              to={service.to}
-              className={`service-hub-card ${service.positionClass}`}
-              style={{ '--service-delay': `${service.delayMs}ms` }}
-            >
-              <div className="service-hub-icon">{service.icon}</div>
-              <h4>{service.title}</h4>
-            </Link>
-          ))}
+          {/* Hub Service Cards */}
+          {hubCards.map((service, index) => {
+            const cardKey = service._id || service.slug || `hub-${index}`;
+            const delayMs = service.delayMs ?? 3600;
+            return renderCardElement(
+              service,
+              cardKey,
+              `service-hub-card ${service.resolvedPositionClass}`,
+              { '--service-delay': `${delayMs}ms` }
+            );
+          })}
         </div>
+
+        {/* Additional Service Cards if more than 5 boxes are added in Admin */}
+        {overflowCards.length > 0 && (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 240px))',
+              justifyContent: 'center',
+              gap: '20px',
+              marginTop: '28px',
+              position: 'relative',
+              zIndex: 2,
+            }}
+          >
+            {overflowCards.map((service, index) => {
+              const cardKey = service._id || service.slug || `extra-${index}`;
+              return renderCardElement(service, cardKey, 'service-hub-card', {
+                position: 'static',
+                width: '100%',
+                opacity: 1,
+                transform: 'none',
+                transition: 'box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease',
+              });
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
