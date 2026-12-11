@@ -41,6 +41,7 @@ import AdminHeroMedia from './pages/admin/HeroMedia.jsx';
 import AdminCompetitions from './pages/admin/Competitions.jsx';
 import AdminPrograms from './pages/admin/Programs.jsx';
 import AdminServices from './pages/admin/Services.jsx';
+import AdminPartnerCulture from './pages/admin/PartnerCulture.jsx';
 import AdminPathway from './pages/admin/Pathway.jsx';
 import AdminStats from './pages/admin/Stats.jsx';
 import AdminTeams from './pages/admin/Teams.jsx';
@@ -279,6 +280,13 @@ function App() {
               <ProtectedRoute>
                 <AdminLayout>
                   <AdminServices />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/partner-culture" element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminPartnerCulture />
                 </AdminLayout>
               </ProtectedRoute>
             } />

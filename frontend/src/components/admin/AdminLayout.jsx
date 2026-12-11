@@ -26,6 +26,7 @@ const AdminLayout = ({ children }) => {
     { path: '/admin/competitions', label: 'Competitions', icon: '🏆' },
     { path: '/admin/programs', label: 'Programs', icon: '📚' },
     { path: '/admin/services', label: 'Our Services', icon: '⚙️' },
+    { path: '/admin/partner-culture', label: 'Partner Culture', icon: '🤝' },
     { path: '/admin/pathway', label: 'Pathway Boxes', icon: '🧭' },
     { path: '/admin/stats', label: 'Impact Stats', icon: '📈' },
     { path: '/admin/teams', label: 'Teams', icon: '👥' },

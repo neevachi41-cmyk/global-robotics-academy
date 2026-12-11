@@ -1,13 +1,27 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { staffAPI } from '../../services/api';
-import ImageInput from '../../components/admin/ImageInput';
+import ImageEditorModal from '../../components/admin/ImageEditorModal';
 import './shared.css';
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) {
+      reject(new Error('No file selected'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read image file'));
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.readAsDataURL(file);
+  });
+}
 
 const Staff = () => {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
+  const [busyMemberId, setBusyMemberId] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     role: '',
@@ -17,6 +31,14 @@ const Staff = () => {
     isActive: true,
   });
 
+  // Shared Gallery-style image editor state:
+  // { mode: 'row' | 'modal', member?: object, imageSrc: string, title: string, isUploadFlow: boolean }
+  const [imageEditorState, setImageEditorState] = useState(null);
+
+  const rowFileInputRef = useRef(null);
+  const modalFileInputRef = useRef(null);
+  const quickUploadTargetRef = useRef(null);
+
   useEffect(() => {
     loadMembers();
   }, []);
@@ -24,7 +46,7 @@ const Staff = () => {
   const loadMembers = async () => {
     try {
       const response = await staffAPI.getAdminAll();
-      setMembers(response.data);
+      setMembers(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error('Error loading GRA people:', error);
     } finally {
@@ -55,6 +77,88 @@ const Staff = () => {
       });
     }
     setShowModal(true);
+  };
+
+  const persistMemberImage = async (member, nextImageUrl) => {
+    setBusyMemberId(member._id);
+    try {
+      const response = await staffAPI.update(member._id, {
+        ...member,
+        imageUrl: nextImageUrl,
+      });
+      setMembers((prev) =>
+        prev.map((m) => (m._id === member._id ? response.data : m))
+      );
+    } catch (error) {
+      console.error('Error updating member image:', error);
+      alert('Failed to update photo. Please try again.');
+    } finally {
+      setBusyMemberId(null);
+    }
+  };
+
+  const triggerQuickRowUpload = (member) => {
+    quickUploadTargetRef.current = member;
+    rowFileInputRef.current?.click();
+  };
+
+  const handleQuickRowFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    const target = quickUploadTargetRef.current;
+    e.target.value = '';
+    quickUploadTargetRef.current = null;
+    if (!file || !target) return;
+
+    try {
+      const rawDataUrl = await readFileAsDataUrl(file);
+      setImageEditorState({
+        mode: 'row',
+        member: target,
+        imageSrc: rawDataUrl,
+        title: target.name || 'GRA Team Member',
+        isUploadFlow: true,
+      });
+    } catch (error) {
+      console.error('Row photo upload error:', error);
+      alert('Could not read the selected image.');
+    }
+  };
+
+  const handleModalFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    try {
+      const rawDataUrl = await readFileAsDataUrl(file);
+      setImageEditorState({
+        mode: 'modal',
+        imageSrc: rawDataUrl,
+        title: formData.name || 'GRA Team Member',
+        isUploadFlow: true,
+      });
+    } catch (error) {
+      console.error('Modal photo upload error:', error);
+      alert('Could not read the selected image.');
+    }
+  };
+
+  const handleQuickRemoveImage = async (member) => {
+    if (!member.imageUrl) return;
+    if (!window.confirm(`Remove the photo for "${member.name}"?`)) return;
+    await persistMemberImage(member, '');
+  };
+
+  const handleEditorFinish = async (finalDataUrl) => {
+    if (!imageEditorState) return;
+    const current = imageEditorState;
+    setImageEditorState(null);
+
+    if (current.mode === 'modal') {
+      setFormData((prev) => ({ ...prev, imageUrl: finalDataUrl }));
+    } else if (current.mode === 'row' && current.member) {
+      await persistMemberImage(current.member, finalDataUrl);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -100,18 +204,32 @@ const Staff = () => {
 
   return (
     <div className="admin-page">
-      <div className="admin-page-header">
-        <h2>GRA People (About Page Team)</h2>
+      <div className="admin-page-header" style={{ flexWrap: 'wrap', gap: '12px' }}>
+        <div>
+          <h2>GRA People (The People Behind GRA)</h2>
+          <p style={{ margin: '4px 0 0', fontSize: '0.88rem', color: '#64748b' }}>
+            Upload, crop/zoom, change, or remove photos for the &ldquo;The people behind GRA.&rdquo; section on the About page.
+          </p>
+        </div>
         <button className="btn-primary" onClick={() => handleOpenModal()}>
           ➕ Add Person
         </button>
       </div>
 
+      {/* Hidden quick-upload file input for table rows */}
+      <input
+        ref={rowFileInputRef}
+        type="file"
+        accept="image/*"
+        style={{ display: 'none' }}
+        onChange={handleQuickRowFileChange}
+      />
+
       <div className="admin-table-container">
         <table className="admin-table">
           <thead>
             <tr>
-              <th>Photo</th>
+              <th>Photo &amp; Image Controls</th>
               <th>Name</th>
               <th>Role</th>
               <th>Order</th>
@@ -120,33 +238,147 @@ const Staff = () => {
             </tr>
           </thead>
           <tbody>
-            {members.map((member) => (
-              <tr key={member._id}>
-                <td>
-                  {member.imageUrl ? (
-                    <img src={member.imageUrl} alt={member.name} className="gallery-preview" />
-                  ) : (
-                    <span className="no-preview">👤</span>
-                  )}
-                </td>
-                <td>{member.name}</td>
-                <td>{member.role}</td>
-                <td>{member.order}</td>
-                <td>
-                  <span className={`status-badge ${member.isActive ? 'active' : 'inactive'}`}>
-                    {member.isActive ? 'Active' : 'Inactive'}
-                  </span>
-                </td>
-                <td>
-                  <button className="btn-edit" onClick={() => handleOpenModal(member)}>
-                    ✏️ Edit
-                  </button>
-                  <button className="btn-delete" onClick={() => handleDelete(member._id)}>
-                    🗑️ Delete
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {members.map((member) => {
+              const isBusy = busyMemberId === member._id;
+              return (
+                <tr key={member._id}>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                      {member.imageUrl ? (
+                        <img
+                          src={member.imageUrl}
+                          alt={member.name}
+                          className="gallery-preview"
+                          title="Click to crop / edit photo"
+                          onClick={() =>
+                            setImageEditorState({
+                              mode: 'row',
+                              member,
+                              imageSrc: member.imageUrl,
+                              title: member.name,
+                              isUploadFlow: false,
+                            })
+                          }
+                          style={{
+                            width: '64px',
+                            height: '64px',
+                            objectFit: 'cover',
+                            borderRadius: '10px',
+                            border: '1px solid #cbd5e1',
+                            cursor: 'pointer',
+                          }}
+                        />
+                      ) : (
+                        <span
+                          className="no-preview"
+                          style={{
+                            width: '64px',
+                            height: '64px',
+                            borderRadius: '10px',
+                            background: '#f1f5f9',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '1.5rem',
+                          }}
+                        >
+                          👤
+                        </span>
+                      )}
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                        <button
+                          type="button"
+                          onClick={() => triggerQuickRowUpload(member)}
+                          disabled={isBusy}
+                          style={{
+                            padding: '4px 9px',
+                            fontSize: '0.78rem',
+                            fontWeight: 600,
+                            borderRadius: '5px',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            color: '#1e293b',
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {isBusy ? 'Saving...' : member.imageUrl ? '📁 Change Image' : '📁 Upload Image'}
+                        </button>
+
+                        {member.imageUrl && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setImageEditorState({
+                                  mode: 'row',
+                                  member,
+                                  imageSrc: member.imageUrl,
+                                  title: member.name,
+                                  isUploadFlow: false,
+                                })
+                              }
+                              disabled={isBusy}
+                              style={{
+                                padding: '4px 9px',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                borderRadius: '5px',
+                                border: '1px solid #bae6fd',
+                                background: '#f0f9ff',
+                                color: '#0369a1',
+                                cursor: 'pointer',
+                                textAlign: 'left',
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              ✂️ Edit Image
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleQuickRemoveImage(member)}
+                              disabled={isBusy}
+                              style={{
+                                padding: '4px 9px',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                borderRadius: '5px',
+                                border: '1px solid #fecaca',
+                                background: '#fef2f2',
+                                color: '#b91c1c',
+                                cursor: 'pointer',
+                                textAlign: 'left',
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              🚫 Remove Image
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </td>
+                  <td>{member.name}</td>
+                  <td>{member.role}</td>
+                  <td>{member.order}</td>
+                  <td>
+                    <span className={`status-badge ${member.isActive ? 'active' : 'inactive'}`}>
+                      {member.isActive ? 'Active' : 'Inactive'}
+                    </span>
+                  </td>
+                  <td style={{ whiteSpace: 'nowrap' }}>
+                    <button className="btn-edit" onClick={() => handleOpenModal(member)}>
+                      ✏️ Edit
+                    </button>
+                    <button className="btn-delete" onClick={() => handleDelete(member._id)}>
+                      🗑️ Delete
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -177,12 +409,90 @@ const Staff = () => {
                 <label>Short Bio</label>
                 <textarea name="bio" rows={3} value={formData.bio} onChange={handleChange} />
               </div>
-              <ImageInput
-                label="Person Photo"
-                value={formData.imageUrl}
-                onChange={(imageUrl) => setFormData((prev) => ({ ...prev, imageUrl }))}
-                placeholder="Upload headshot or paste URL"
-              />
+
+              <div className="form-group">
+                <label>Photo</label>
+                <input
+                  ref={modalFileInputRef}
+                  type="file"
+                  accept="image/*"
+                  style={{ display: 'none' }}
+                  onChange={handleModalFileChange}
+                />
+
+                {formData.imageUrl && (
+                  <div style={{ marginBottom: '10px' }}>
+                    <img
+                      src={formData.imageUrl}
+                      alt={formData.name || 'Preview'}
+                      onClick={() =>
+                        setImageEditorState({
+                          mode: 'modal',
+                          imageSrc: formData.imageUrl,
+                          title: formData.name || 'GRA Team Member',
+                          isUploadFlow: false,
+                        })
+                      }
+                      title="Click to crop / edit photo"
+                      style={{
+                        width: '120px',
+                        height: '120px',
+                        objectFit: 'cover',
+                        borderRadius: '12px',
+                        border: '1px solid #cbd5e1',
+                        cursor: 'pointer',
+                        display: 'block',
+                      }}
+                    />
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => modalFileInputRef.current?.click()}
+                  >
+                    {formData.imageUrl ? '📁 Change / Upload Image' : '📁 Upload Image'}
+                  </button>
+                  {formData.imageUrl && (
+                    <>
+                      <button
+                        type="button"
+                        className="btn-edit"
+                        onClick={() =>
+                          setImageEditorState({
+                            mode: 'modal',
+                            imageSrc: formData.imageUrl,
+                            title: formData.name || 'GRA Team Member',
+                            isUploadFlow: false,
+                          })
+                        }
+                        style={{ margin: 0, padding: '8px 14px' }}
+                      >
+                        ✂️ Edit / Crop Image
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-delete"
+                        onClick={() => setFormData((prev) => ({ ...prev, imageUrl: '' }))}
+                        style={{ padding: '8px 14px' }}
+                      >
+                        🚫 Remove Image
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                <input
+                  type="text"
+                  name="imageUrl"
+                  value={formData.imageUrl}
+                  onChange={handleChange}
+                  placeholder="/staff-photo.jpg or paste image URL"
+                />
+              </div>
+
               <div className="form-row">
                 <div className="form-group">
                   <label>Order</label>
@@ -190,7 +500,12 @@ const Staff = () => {
                 </div>
                 <div className="form-group checkbox-group">
                   <label>
-                    <input type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} />
+                    <input
+                      type="checkbox"
+                      name="isActive"
+                      checked={formData.isActive}
+                      onChange={handleChange}
+                    />
                     Active
                   </label>
                 </div>
@@ -207,6 +522,21 @@ const Staff = () => {
           </div>
         </div>
       )}
+
+      {/* Shared Gallery-Style Crop / Zoom / Rotate / Flip / Brightness Editor Modal */}
+      <ImageEditorModal
+        isOpen={Boolean(imageEditorState)}
+        imageSrc={imageEditorState?.imageSrc || ''}
+        title={
+          imageEditorState?.isUploadFlow
+            ? `Edit Uploaded Photo — ${imageEditorState?.title || 'GRA Person'}`
+            : `Edit Photo — ${imageEditorState?.title || 'GRA Person'}`
+        }
+        isUploadFlow={Boolean(imageEditorState?.isUploadFlow)}
+        onCancel={() => setImageEditorState(null)}
+        onUseOriginal={handleEditorFinish}
+        onApply={handleEditorFinish}
+      />
     </div>
   );
 };

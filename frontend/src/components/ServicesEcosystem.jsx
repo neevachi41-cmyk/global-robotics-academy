@@ -201,19 +201,12 @@ const ServicesEcosystem = () => {
               style={
                 isVectorIcon
                   ? {
-                      width: 'clamp(32px, 4.2vw, 52px)',
-                      height: 'clamp(32px, 4.2vw, 52px)',
+                      width: 'clamp(48px, 5.5vw, 72px)',
+                      height: 'clamp(48px, 5.5vw, 72px)',
                       objectFit: 'contain',
                       display: 'block',
                     }
-                  : {
-                      width: 'clamp(44px, 5.2vw, 68px)',
-                      height: 'clamp(44px, 5.2vw, 68px)',
-                      maxWidth: '100%',
-                      objectFit: 'contain',
-                      borderRadius: '8px',
-                      display: 'block',
-                    }
+                  : undefined
               }
             />
           </div>
@@ -289,8 +282,7 @@ const ServicesEcosystem = () => {
       <div className="wrap">
         <div className="services-header">
           <span className="services-eyebrow">OUR SERVICES</span>
-          <h2>Our Services</h2>
-          <p className="lede">One ecosystem. Every way to learn, build &amp; compete.</p>
+          <h2>One ecosystem. Every way to learn, build &amp; compete.</h2>
         </div>
 
         {/* Desktop Hub-and-Spoke Ecosystem Graphic */}

@@ -20,12 +20,11 @@ const About = () => {
           const normalized = res.data.map((member) => {
             const nameKey = (member.name || '').trim().toLowerCase();
             const canonicalPhoto = DEFAULT_PHOTO_BY_NAME.get(nameKey);
-            const hasCustomRemoteOrUpload =
-              member.imageUrl &&
-              (member.imageUrl.startsWith('http') || member.imageUrl.startsWith('data:'));
+            const resolvedImageUrl =
+              member.imageUrl !== undefined ? member.imageUrl : canonicalPhoto || '';
             return {
               ...member,
-              imageUrl: hasCustomRemoteOrUpload ? member.imageUrl : canonicalPhoto || member.imageUrl,
+              imageUrl: resolvedImageUrl,
             };
           });
           const existingNames = new Set(normalized.map((m) => (m.name || '').toLowerCase()));
@@ -216,8 +215,11 @@ const About = () => {
           <div className={`about-backed-card ${visibleSections.has('backed') ? 'visible' : ''}`}>
             <div className="about-backed-copy">
               <span className="about-eyebrow">BACKED BY STEMSAGE</span>
-              <h2>A brand of STEMSAGE Techworld LLP.</h2>
-              <p>Global Robotics Academy is built by STEMSAGE Techworld LLP</p>
+              <h2>
+                A brand of
+                <br />
+                STEMSAGE Techworld LLP.
+              </h2>
             </div>
             <div className="about-backed-logo">
               <img src="/stemsage-logo.jpg" alt="STEMSAGE Techworld LLP" />

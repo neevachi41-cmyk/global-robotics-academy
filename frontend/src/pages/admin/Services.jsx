@@ -5,72 +5,8 @@ import {
   DEFAULT_SERVICE_ICONS,
   SERVICE_HUB_POSITIONS,
 } from '../../data/defaultServices';
+import ImageEditorModal from '../../components/admin/ImageEditorModal';
 import './shared.css';
-
-const MAX_UPLOAD_DIMENSION = 1400;
-
-/**
- * Compress an uploaded File into a compact Data URL (max 1400px)
- * while preserving SVG vectors and PNG/WebP transparency.
- */
-function compressImageFile(file, maxDimension = MAX_UPLOAD_DIMENSION) {
-  return new Promise((resolve, reject) => {
-    if (!file) {
-      reject(new Error('No file selected'));
-      return;
-    }
-
-    if (file.type === 'image/svg+xml') {
-      const textReader = new FileReader();
-      textReader.onerror = () => reject(new Error('Failed to read SVG file'));
-      textReader.onload = () => {
-        const svgText = String(textReader.result || '').trim();
-        resolve(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgText)}`);
-      };
-      textReader.readAsText(file);
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Failed to read image file'));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('Invalid image file'));
-      img.onload = () => {
-        const scale = Math.min(1, maxDimension / Math.max(img.width || 1, img.height || 1));
-        const width = Math.max(1, Math.round(img.width * scale));
-        const height = Math.max(1, Math.round(img.height * scale));
-
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
-
-        const isJpeg = /image\/jpe?g/i.test(file.type);
-        if (isJpeg) {
-          resolve(canvas.toDataURL('image/jpeg', 0.86));
-          return;
-        }
-
-        const webpUrl = canvas.toDataURL('image/webp', 0.88);
-        if (webpUrl.startsWith('data:image/webp')) {
-          resolve(webpUrl);
-        } else {
-          resolve(canvas.toDataURL('image/png'));
-        }
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-const ASPECT_OPTIONS = [
-  { id: '1:1', label: '1:1 Square', width: 320, height: 320, exportWidth: 640, exportHeight: 640 },
-  { id: '4:3', label: '4:3 Box', width: 360, height: 270, exportWidth: 800, exportHeight: 600 },
-  { id: '16:9', label: '16:9 Wide', width: 368, height: 207, exportWidth: 896, exportHeight: 504 },
-];
 
 const BUILTIN_ICON_CHOICES = [
   { key: 'society', label: 'Residential', src: DEFAULT_SERVICE_ICONS.society },
@@ -80,372 +16,18 @@ const BUILTIN_ICON_CHOICES = [
   { key: 'campus-management', label: 'Campus Arena', src: DEFAULT_SERVICE_ICONS['campus-management'] },
 ];
 
-/**
- * Interactive Zoom / Pan / Rotate / Crop Canvas Modal for editing a service box image.
- */
-const ImageEditorModal = ({ imageSrc, title, onApply, onClose }) => {
-  const canvasRef = useRef(null);
-  const replaceInputRef = useRef(null);
-  const loadedImgRef = useRef(null);
-  const dragStateRef = useRef({ dragging: false, startX: 0, startY: 0, origPanX: 0, origPanY: 0 });
-
-  const [currentSrc, setCurrentSrc] = useState(imageSrc || '');
-  const [imgReady, setImgReady] = useState(false);
-  const [loadError, setLoadError] = useState('');
-  const [aspectId, setAspectId] = useState('1:1');
-  const [zoom, setZoom] = useState(1);
-  const [panX, setPanX] = useState(0);
-  const [panY, setPanY] = useState(0);
-  const [rotation, setRotation] = useState(0);
-  const [bgMode, setBgMode] = useState('transparent'); // 'transparent' | 'white'
-  const [saving, setSaving] = useState(false);
-
-  const aspect = ASPECT_OPTIONS.find((item) => item.id === aspectId) || ASPECT_OPTIONS[0];
-
-  useEffect(() => {
-    if (!currentSrc) {
-      setImgReady(false);
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) {
+      reject(new Error('No file selected'));
       return;
     }
-    setImgReady(false);
-    setLoadError('');
-
-    const img = new Image();
-    if (!currentSrc.startsWith('data:')) {
-      img.crossOrigin = 'anonymous';
-    }
-    img.onload = () => {
-      loadedImgRef.current = img;
-      setImgReady(true);
-    };
-    img.onerror = () => {
-      setLoadError(
-        'This external image blocks cross-origin canvas editing. Use "Replace Image File" below to upload a local image and edit it.'
-      );
-      setImgReady(false);
-    };
-    img.src = currentSrc;
-  }, [currentSrc]);
-
-  const renderToCanvas = (canvas, targetW, targetH, includeCheckerboard) => {
-    const ctx = canvas.getContext('2d');
-    canvas.width = targetW;
-    canvas.height = targetH;
-    ctx.clearRect(0, 0, targetW, targetH);
-
-    if (bgMode === 'white') {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, targetW, targetH);
-    } else if (includeCheckerboard) {
-      const tile = 14;
-      for (let y = 0; y < targetH; y += tile) {
-        for (let x = 0; x < targetW; x += tile) {
-          ctx.fillStyle = (Math.floor(x / tile) + Math.floor(y / tile)) % 2 === 0 ? '#f1f5f9' : '#e2e8f0';
-          ctx.fillRect(x, y, tile, tile);
-        }
-      }
-    }
-
-    const img = loadedImgRef.current;
-    if (!img) return;
-
-    const natW = img.naturalWidth || img.width || 64;
-    const natH = img.naturalHeight || img.height || 64;
-    const baseScale = Math.min(targetW / natW, targetH / natH);
-    const drawW = natW * baseScale * zoom;
-    const drawH = natH * baseScale * zoom;
-
-    const offsetX = (panX / 100) * (targetW * 0.6);
-    const offsetY = (panY / 100) * (targetH * 0.6);
-
-    ctx.save();
-    ctx.translate(targetW / 2 + offsetX, targetH / 2 + offsetY);
-    ctx.rotate((rotation * Math.PI) / 180);
-    ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-    ctx.restore();
-  };
-
-  useEffect(() => {
-    if (!canvasRef.current || !imgReady) return;
-    renderToCanvas(canvasRef.current, aspect.width, aspect.height, true);
-  }, [imgReady, aspect, zoom, panX, panY, rotation, bgMode]);
-
-  const handlePointerDown = (e) => {
-    if (!imgReady) return;
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    dragStateRef.current = {
-      dragging: true,
-      startX: clientX,
-      startY: clientY,
-      origPanX: panX,
-      origPanY: panY,
-    };
-  };
-
-  const handlePointerMove = (e) => {
-    if (!dragStateRef.current.dragging) return;
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    const dx = clientX - dragStateRef.current.startX;
-    const dy = clientY - dragStateRef.current.startY;
-
-    const nextX = Math.max(-150, Math.min(150, Math.round(dragStateRef.current.origPanX + (dx / (aspect.width * 0.6)) * 100)));
-    const nextY = Math.max(-150, Math.min(150, Math.round(dragStateRef.current.origPanY + (dy / (aspect.height * 0.6)) * 100)));
-    setPanX(nextX);
-    setPanY(nextY);
-  };
-
-  const handlePointerUp = () => {
-    dragStateRef.current.dragging = false;
-  };
-
-  const handleReset = () => {
-    setZoom(1);
-    setPanX(0);
-    setPanY(0);
-    setRotation(0);
-  };
-
-  const handleReplaceFile = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const compressed = await compressImageFile(file);
-      setCurrentSrc(compressed);
-      handleReset();
-    } catch (err) {
-      alert('Could not read image file. Please try another file.');
-    } finally {
-      e.target.value = '';
-    }
-  };
-
-  const handleApply = async () => {
-    if (!imgReady || !loadedImgRef.current) return;
-    setSaving(true);
-    try {
-      const outCanvas = document.createElement('canvas');
-      renderToCanvas(outCanvas, aspect.exportWidth, aspect.exportHeight, false);
-
-      let exportedUrl;
-      if (bgMode === 'white') {
-        exportedUrl = outCanvas.toDataURL('image/jpeg', 0.88);
-      } else {
-        const webp = outCanvas.toDataURL('image/webp', 0.9);
-        exportedUrl = webp.startsWith('data:image/webp') ? webp : outCanvas.toDataURL('image/png');
-      }
-      await onApply(exportedUrl);
-    } catch (err) {
-      console.error('Canvas export error:', err);
-      alert('Unable to export edited image. Please upload a local image file and try again.');
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <div className="modal-overlay" style={{ zIndex: 2200 }}>
-      <div className="modal-content modal-large">
-        <div className="modal-header">
-          <h3>✂️ Edit Box Image{title ? ` — ${title}` : ''}</h3>
-          <button type="button" className="modal-close" onClick={onClose}>
-            ✕
-          </button>
-        </div>
-
-        <div className="modal-body">
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '14px',
-              marginBottom: '18px',
-            }}
-          >
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
-              {ASPECT_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setAspectId(opt.id)}
-                  style={{
-                    padding: '6px 12px',
-                    borderRadius: '6px',
-                    border: aspectId === opt.id ? '2px solid #667eea' : '1px solid #cbd5e1',
-                    background: aspectId === opt.id ? '#eef2ff' : '#ffffff',
-                    color: '#1e293b',
-                    fontWeight: 600,
-                    fontSize: '0.85rem',
-                    cursor: 'pointer',
-                  }}
-                >
-                  {opt.label}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setRotation((prev) => (prev + 90) % 360)}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: '6px',
-                  border: '1px solid #cbd5e1',
-                  background: '#ffffff',
-                  color: '#1e293b',
-                  fontWeight: 600,
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                }}
-              >
-                ↻ Rotate 90°
-              </button>
-              <button
-                type="button"
-                onClick={() => setBgMode((prev) => (prev === 'transparent' ? 'white' : 'transparent'))}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: '6px',
-                  border: '1px solid #cbd5e1',
-                  background: '#ffffff',
-                  color: '#1e293b',
-                  fontWeight: 600,
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                }}
-              >
-                BG: {bgMode === 'transparent' ? 'Transparent' : 'White'}
-              </button>
-            </div>
-
-            {loadError ? (
-              <div
-                style={{
-                  padding: '24px',
-                  borderRadius: '10px',
-                  background: '#fff3cd',
-                  color: '#856404',
-                  textAlign: 'center',
-                  maxWidth: '420px',
-                }}
-              >
-                {loadError}
-              </div>
-            ) : (
-              <div
-                style={{
-                  border: '2px solid #cbd5e1',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  boxShadow: '0 4px 14px rgba(15, 23, 42, 0.08)',
-                  cursor: imgReady ? 'grab' : 'default',
-                  touchAction: 'none',
-                  userSelect: 'none',
-                }}
-                onMouseDown={handlePointerDown}
-                onMouseMove={handlePointerMove}
-                onMouseUp={handlePointerUp}
-                onMouseLeave={handlePointerUp}
-                onTouchStart={handlePointerDown}
-                onTouchMove={handlePointerMove}
-                onTouchEnd={handlePointerUp}
-              >
-                <canvas
-                  ref={canvasRef}
-                  width={aspect.width}
-                  height={aspect.height}
-                  style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
-                />
-              </div>
-            )}
-
-            <span style={{ fontSize: '0.82rem', color: '#64748b' }}>
-              Drag directly on the preview to reposition, or use the zoom &amp; pan sliders below.
-            </span>
-          </div>
-
-          <div className="form-row" style={{ marginBottom: '12px' }}>
-            <div className="form-group" style={{ marginBottom: '8px' }}>
-              <label>Zoom ({Math.round(zoom * 100)}%)</label>
-              <input
-                type="range"
-                min="0.35"
-                max="3.5"
-                step="0.05"
-                value={zoom}
-                onChange={(e) => setZoom(parseFloat(e.target.value))}
-              />
-            </div>
-            <div className="form-group" style={{ marginBottom: '8px' }}>
-              <label>Horizontal Pan ({panX}%)</label>
-              <input
-                type="range"
-                min="-150"
-                max="150"
-                step="1"
-                value={panX}
-                onChange={(e) => setPanX(parseInt(e.target.value, 10))}
-              />
-            </div>
-          </div>
-
-          <div className="form-row" style={{ alignItems: 'end' }}>
-            <div className="form-group" style={{ marginBottom: 0 }}>
-              <label>Vertical Pan ({panY}%)</label>
-              <input
-                type="range"
-                min="-150"
-                max="150"
-                step="1"
-                value={panY}
-                onChange={(e) => setPanY(parseInt(e.target.value, 10))}
-              />
-            </div>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <input
-                ref={replaceInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleReplaceFile}
-                style={{ display: 'none' }}
-              />
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => replaceInputRef.current?.click()}
-                style={{ padding: '9px 14px' }}
-              >
-                📁 Replace File
-              </button>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={handleReset}
-                style={{ padding: '9px 14px' }}
-              >
-                🔄 Reset
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="modal-footer">
-          <button type="button" className="btn-secondary" onClick={onClose}>
-            Cancel
-          </button>
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={handleApply}
-            disabled={!imgReady || saving}
-          >
-            {saving ? 'Applying...' : '✅ Apply Edited Image'}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read image file'));
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.readAsDataURL(file);
+  });
+}
 
 const EMPTY_FORM = {
   slug: '',
@@ -556,11 +138,16 @@ const AdminServices = () => {
     if (!file) return;
     setUploadingModalImg(true);
     try {
-      const dataUrl = await compressImageFile(file);
-      setFormData((prev) => ({ ...prev, image: dataUrl }));
+      const rawDataUrl = await readFileAsDataUrl(file);
+      setImageEditorState({
+        mode: 'modal',
+        imageSrc: rawDataUrl,
+        title: formData.title || 'Service Box Image',
+        isUploadFlow: true,
+      });
     } catch (error) {
       console.error('Image upload error:', error);
-      alert('Could not process this image. Please try another file or paste an image URL.');
+      alert('Could not read this image. Please try another file or paste an image URL.');
     } finally {
       setUploadingModalImg(false);
       e.target.value = '';
@@ -577,18 +164,21 @@ const AdminServices = () => {
     const file = e.target.files?.[0];
     const target = quickUploadTarget;
     e.target.value = '';
+    setQuickUploadTarget(null);
     if (!file || !target) return;
 
-    setBusyServiceId(target._id);
     try {
-      const dataUrl = await compressImageFile(file);
-      await persistImageChange(target, dataUrl);
+      const rawDataUrl = await readFileAsDataUrl(file);
+      setImageEditorState({
+        mode: 'row',
+        service: target,
+        imageSrc: rawDataUrl,
+        title: target.title || 'Service Box Image',
+        isUploadFlow: true,
+      });
     } catch (error) {
       console.error('Quick image change error:', error);
-      alert('Failed to update box image. Please try again.');
-    } finally {
-      setBusyServiceId(null);
-      setQuickUploadTarget(null);
+      alert('Failed to read image file. Please try again.');
     }
   };
 
@@ -1257,28 +847,48 @@ const AdminServices = () => {
         </div>
       )}
 
-      {/* Interactive Zoom / Pan / Crop Image Editor Modal */}
-      {imageEditorState && (
-        <ImageEditorModal
-          imageSrc={imageEditorState.imageSrc}
-          title={imageEditorState.title}
-          onClose={() => setImageEditorState(null)}
-          onApply={async (editedDataUrl) => {
-            if (imageEditorState.mode === 'modal') {
-              setFormData((prev) => ({ ...prev, image: editedDataUrl }));
+      {/* Shared Gallery-Style Crop / Zoom / Rotate / Flip / Brightness Editor Modal */}
+      <ImageEditorModal
+        isOpen={Boolean(imageEditorState)}
+        imageSrc={imageEditorState?.imageSrc || ''}
+        title={
+          imageEditorState?.isUploadFlow
+            ? `Edit Uploaded Image — ${imageEditorState?.title || 'Service Box'}`
+            : `Edit Image — ${imageEditorState?.title || 'Service Box'}`
+        }
+        isUploadFlow={Boolean(imageEditorState?.isUploadFlow)}
+        onCancel={() => setImageEditorState(null)}
+        onUseOriginal={async (originalDataUrl) => {
+          if (!imageEditorState) return;
+          if (imageEditorState.mode === 'modal') {
+            setFormData((prev) => ({ ...prev, image: originalDataUrl }));
+            setImageEditorState(null);
+          } else if (imageEditorState.mode === 'row' && imageEditorState.service) {
+            setBusyServiceId(imageEditorState.service._id);
+            try {
+              await persistImageChange(imageEditorState.service, originalDataUrl);
               setImageEditorState(null);
-            } else if (imageEditorState.mode === 'row' && imageEditorState.service) {
-              setBusyServiceId(imageEditorState.service._id);
-              try {
-                await persistImageChange(imageEditorState.service, editedDataUrl);
-                setImageEditorState(null);
-              } finally {
-                setBusyServiceId(null);
-              }
+            } finally {
+              setBusyServiceId(null);
             }
-          }}
-        />
-      )}
+          }
+        }}
+        onApply={async (editedDataUrl) => {
+          if (!imageEditorState) return;
+          if (imageEditorState.mode === 'modal') {
+            setFormData((prev) => ({ ...prev, image: editedDataUrl }));
+            setImageEditorState(null);
+          } else if (imageEditorState.mode === 'row' && imageEditorState.service) {
+            setBusyServiceId(imageEditorState.service._id);
+            try {
+              await persistImageChange(imageEditorState.service, editedDataUrl);
+              setImageEditorState(null);
+            } finally {
+              setBusyServiceId(null);
+            }
+          }
+        }}
+      />
     </div>
   );
 };
