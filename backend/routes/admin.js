@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const Admin = require('../models/Admin');
 const jwt = require('jsonwebtoken');
 const { requireAuth, requireSuperAdmin, canAccessRow } = require('../middleware/auth');
@@ -50,9 +51,24 @@ function issueFullSession(admin) {
   };
 }
 
+async function waitForDbReady(maxWaitMs = 5000) {
+  if (mongoose.connection.readyState === 1) return true;
+  const started = Date.now();
+  while (mongoose.connection.readyState === 2 && Date.now() - started < maxWaitMs) {
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return mongoose.connection.readyState === 1;
+}
+
 // Step 1: Admin login (returns requires2FA + tempToken when 2FA is enabled)
 router.post('/login', async (req, res) => {
   try {
+    const dbReady = await waitForDbReady(5000);
+    if (!dbReady) {
+      return res.status(503).json({
+        message: 'Database is not connected yet. Check MONGODB_URI and Atlas Network Access (0.0.0.0/0) on your backend.',
+      });
+    }
     await ensureDefaultAdmin();
     const { username, password } = req.body;
 

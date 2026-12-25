@@ -7374,13 +7374,13 @@ footer p,
 /* ======================================================
    SITE-WIDE ALTERNATING WHITE & BLUE SECTION BACKGROUNDS
    ====================================================== */
-.main-content > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):nth-of-type(even),
-.main-content > .page > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):nth-of-type(even) {
+.main-content > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):not(.g11-bg-dark):not(.g11-hero):nth-of-type(even),
+.main-content > .page > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):not(.g11-bg-dark):not(.g11-hero):nth-of-type(even) {
   background: #ffffff !important;
 }
 
-.main-content > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):nth-of-type(odd),
-.main-content > .page > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):nth-of-type(odd) {
+.main-content > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):not(.g11-bg-dark):not(.g11-hero):nth-of-type(odd),
+.main-content > .page > section:not(:first-of-type):not(.hero-video-section):not(.about-banner-clean):not(.prog-hero):not(.prog-section-dark):not(.g11-bg-dark):not(.g11-hero):nth-of-type(odd) {
   background: #E3F2FD !important;
 }
 
@@ -8881,6 +8881,9 @@ textarea,
 .about-page .about-banner.about-banner-clean .about-pill-badge,
 .prog-page .prog-hero .prog-eyebrow {
   display: inline-block !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  align-self: flex-start !important;
   padding: 6px 14px !important;
   margin: 0 0 18px !important;
   border-radius: 999px !important;

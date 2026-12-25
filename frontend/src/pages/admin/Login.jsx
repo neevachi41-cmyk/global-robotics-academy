@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { adminAPI } from '../../services/api';
+import api, { adminAPI } from '../../services/api';
 import { useToast } from '../../components/ToastProvider.jsx';
 import './Login.css';
 
@@ -19,6 +19,11 @@ const AdminLogin = () => {
   const [twoFactorStep, setTwoFactorStep] = useState(false);
   const [tempToken, setTempToken] = useState('');
   const [otpCode, setOtpCode] = useState('');
+
+  // Wake up sleeping cloud backend (Render/Railway) as soon as login page opens
+  useEffect(() => {
+    api.get('/health/live', { timeout: 25000 }).catch(() => {});
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -56,7 +61,10 @@ const AdminLogin = () => {
       navigate('/admin');
     } catch (err) {
       console.error('Login error:', err);
-      const msg = err.response?.data?.message || 'Invalid credentials. Please try again.';
+      const isTimeout = err.code === 'ECONNABORTED' || /timeout/i.test(err.message || '');
+      const msg = isTimeout
+        ? 'Server took too long to respond (it may be waking up or database is unreachable). Please wait a few seconds and try again.'
+        : err.response?.data?.message || 'Invalid credentials. Please try again.';
       setError(msg);
       toast.error(msg);
     } finally {

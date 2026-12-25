@@ -7,7 +7,7 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 15000, // Further increased timeout to handle slow database connections
+  timeout: 45000, // Allow time for cold-starting cloud backends (Render/Railway)
 });
 
 // Add auth token to requests for admin operations
