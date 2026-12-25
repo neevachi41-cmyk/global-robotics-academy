@@ -7,12 +7,27 @@ const errorsRoute = require('./routes/errors');
 
 const app = express();
 
-// Middleware
+// Middleware — supports exact origins, *.vercel.app previews, or empty CORS_ORIGIN (allow all)
 const allowedOrigins = (process.env.CORS_ORIGIN || '')
   .split(',')
   .map((o) => o.trim())
   .filter(Boolean);
-app.use(cors(allowedOrigins.length > 0 ? { origin: allowedOrigins } : undefined));
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // Allow server-to-server / curl / healthchecks or when CORS_ORIGIN is not restricted
+      if (!origin || allowedOrigins.length === 0) return callback(null, true);
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      // Allow Vercel preview & branch URLs for this project
+      if (/^https:\/\/global-robotics-academy[a-z0-9-]*\.vercel\.app$/i.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked origin: ${origin}`));
+    },
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
