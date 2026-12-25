@@ -151,11 +151,25 @@ export const contactAPI = {
 // Admin API
 export const adminAPI = {
   login: (credentials) => api.post('/admin/login', credentials),
+  verify2FA: (data) => api.post('/admin/verify-2fa', data),
+  getMe: () => api.get('/admin/me'),
+  setup2FA: () => api.post('/admin/2fa/setup'),
+  enable2FA: (code) => api.post('/admin/2fa/enable', { code }),
+  disable2FA: (password) => api.post('/admin/2fa/disable', { password }),
   create: (data) => api.post('/admin', data),
   getAll: () => api.get('/admin'),
   getById: (id) => api.get(`/admin/${id}`),
   update: (id, data) => api.put(`/admin/${id}`, data),
   delete: (id) => api.delete(`/admin/${id}`),
+};
+
+// Error Tracking API
+export const errorsAPI = {
+  report: (data) => api.post('/errors/report', data),
+  getAll: () => api.get('/errors'),
+  resolve: (id) => api.put(`/errors/${id}/resolve`),
+  delete: (id) => api.delete(`/errors/${id}`),
+  clearResolved: () => api.delete('/errors/resolved/all'),
 };
 
 export default api;

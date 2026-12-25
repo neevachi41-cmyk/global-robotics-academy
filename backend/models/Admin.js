@@ -21,6 +21,17 @@ const adminSchema = new mongoose.Schema({
     enum: ['admin', 'super-admin'],
     default: 'admin'
   },
+  twoFactorEnabled: {
+    type: Boolean,
+    default: false
+  },
+  twoFactorSecret: {
+    type: String,
+    default: ''
+  },
+  twoFactorBackupCodes: [{
+    type: String
+  }],
   createdAt: {
     type: Date,
     default: Date.now

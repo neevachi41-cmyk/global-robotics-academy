@@ -21,8 +21,25 @@ const contactSchema = new mongoose.Schema({
   },
   areaOfInterest: {
     type: String,
-    enum: ['Robotics Competition Training', 'AI Competition Preparation', 'STEM Competition Preparation', 'Coding Competition Preparation', 'Drone Competition Preparation', 'School Partnership'],
+    enum: [
+      'Robotics Competition Training',
+      'AI Competition Preparation',
+      'STEM Competition Preparation',
+      'Coding Competition Preparation',
+      'Drone Competition Preparation',
+      'School Partnership',
+      '1:1 Guidance',
+      'Free Demo Class',
+      'Course Enquiry',
+      'Society Residential Program',
+    ],
+    default: 'Course Enquiry',
     required: true
+  },
+  ownerId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Admin',
+    default: null
   },
   message: {
     type: String

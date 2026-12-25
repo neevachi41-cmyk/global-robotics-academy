@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { contactAPI } from '../services/api';
+import { useToast } from './ToastProvider.jsx';
+import { validateDemoForm } from '../utils/formValidation';
 import './DemoLectureForm.css';
 
 const CITY_LOCALITIES = {
@@ -32,7 +34,9 @@ const DemoLectureForm = ({
     level: '',
     requirements: '',
   });
+  const toast = useToast();
   const [submitting, setSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [status, setStatus] = useState({ type: '', message: '' });
 
   useEffect(() => {
@@ -55,15 +59,23 @@ const DemoLectureForm = ({
       [name]: value,
       ...(name === 'city' ? { locality: '' } : {}),
     }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => ({ ...prev, [name]: '' }));
+    }
     if (status.message) setStatus({ type: '', message: '' });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim()) {
-      setStatus({ type: 'error', message: 'Please fill in all required fields.' });
+    const errors = validateDemoForm(formData);
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      const firstErr = Object.values(errors)[0];
+      setStatus({ type: 'error', message: 'Please fix the highlighted fields below.' });
+      toast.error(firstErr);
       return;
     }
+    setFieldErrors({});
 
     setSubmitting(true);
     setStatus({ type: '', message: '' });
@@ -95,6 +107,7 @@ const DemoLectureForm = ({
         type: 'success',
         message: 'Thank you! Your free demo class request has been submitted. Our Robo Guru team will reach out within 24 hours.',
       });
+      toast.success('Free demo class booked! Our Robo Guru team will contact you within 24 hours.');
       setFormData({
         name: '',
         email: '',
@@ -113,6 +126,7 @@ const DemoLectureForm = ({
         type: 'error',
         message: 'Could not submit right now. Please try again or call +91 9922552891.',
       });
+      toast.error('Could not submit your request. Please try again or call +91 9922552891.');
     } finally {
       setSubmitting(false);
     }
@@ -144,7 +158,7 @@ const DemoLectureForm = ({
         </ul>
       </div>
 
-      <form className="dlf-form" onSubmit={handleSubmit}>
+      <form className="dlf-form" onSubmit={handleSubmit} noValidate>
         <div className="dlf-row">
           <div className="dlf-field">
             <label htmlFor={`${id}-name`}>Parent / student name *</label>
@@ -155,8 +169,11 @@ const DemoLectureForm = ({
               placeholder="Your full name"
               value={formData.name}
               onChange={handleChange}
+              className={fieldErrors.name ? 'gra-input-invalid' : ''}
+              aria-invalid={Boolean(fieldErrors.name)}
               required
             />
+            {fieldErrors.name && <span className="gra-field-error">{fieldErrors.name}</span>}
           </div>
           <div className="dlf-field">
             <label htmlFor={`${id}-email`}>Email address *</label>
@@ -167,8 +184,11 @@ const DemoLectureForm = ({
               placeholder="you@example.com"
               value={formData.email}
               onChange={handleChange}
+              className={fieldErrors.email ? 'gra-input-invalid' : ''}
+              aria-invalid={Boolean(fieldErrors.email)}
               required
             />
+            {fieldErrors.email && <span className="gra-field-error">{fieldErrors.email}</span>}
           </div>
         </div>
 
@@ -182,8 +202,11 @@ const DemoLectureForm = ({
               placeholder="Your mobile number"
               value={formData.phone}
               onChange={handleChange}
+              className={fieldErrors.phone ? 'gra-input-invalid' : ''}
+              aria-invalid={Boolean(fieldErrors.phone)}
               required
             />
+            {fieldErrors.phone && <span className="gra-field-error">{fieldErrors.phone}</span>}
           </div>
           <div className="dlf-field">
             <label htmlFor={`${id}-city`}>City *</label>
@@ -192,6 +215,8 @@ const DemoLectureForm = ({
               name="city"
               value={formData.city}
               onChange={handleChange}
+              className={fieldErrors.city ? 'gra-input-invalid' : ''}
+              aria-invalid={Boolean(fieldErrors.city)}
               required
             >
               <option value="">Select your city</option>
@@ -201,6 +226,7 @@ const DemoLectureForm = ({
                 </option>
               ))}
             </select>
+            {fieldErrors.city && <span className="gra-field-error">{fieldErrors.city}</span>}
           </div>
         </div>
 
@@ -212,6 +238,8 @@ const DemoLectureForm = ({
               name="locality"
               value={formData.locality}
               onChange={handleChange}
+              className={fieldErrors.locality ? 'gra-input-invalid' : ''}
+              aria-invalid={Boolean(fieldErrors.locality)}
               required
             >
               <option value="">Select your locality</option>
@@ -224,6 +252,7 @@ const DemoLectureForm = ({
                 <option value="Online / Any Locality">Online / Any Locality</option>
               )}
             </select>
+            {fieldErrors.locality && <span className="gra-field-error">{fieldErrors.locality}</span>}
           </div>
           <div className="dlf-field">
             <label htmlFor={`${id}-classType`}>Class type *</label>
@@ -232,6 +261,8 @@ const DemoLectureForm = ({
               name="classType"
               value={formData.classType}
               onChange={handleChange}
+              className={fieldErrors.classType ? 'gra-input-invalid' : ''}
+              aria-invalid={Boolean(fieldErrors.classType)}
               required
             >
               <option value="">Online or offline?</option>
@@ -240,6 +271,7 @@ const DemoLectureForm = ({
               <option value="Society Residential Batch">Society Residential Batch</option>
               <option value="Either Online or Offline">Either Online or Offline</option>
             </select>
+            {fieldErrors.classType && <span className="gra-field-error">{fieldErrors.classType}</span>}
           </div>
         </div>
 
@@ -251,6 +283,8 @@ const DemoLectureForm = ({
               name="grade"
               value={formData.grade}
               onChange={handleChange}
+              className={fieldErrors.grade ? 'gra-input-invalid' : ''}
+              aria-invalid={Boolean(fieldErrors.grade)}
               required
             >
               <option value="">Select student&rsquo;s grade</option>
@@ -261,6 +295,7 @@ const DemoLectureForm = ({
               <option value="Jr. College (Grade 11–12)">Jr. College (Grade 11&ndash;12)</option>
               <option value="Engineering / College">Engineering / College</option>
             </select>
+            {fieldErrors.grade && <span className="gra-field-error">{fieldErrors.grade}</span>}
           </div>
           <div className="dlf-field">
             <label htmlFor={`${id}-domain`}>Robotics domain</label>

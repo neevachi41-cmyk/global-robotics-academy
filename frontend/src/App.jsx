@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './index.css';
@@ -11,48 +11,54 @@ import Pathway from './components/Pathway.jsx';
 import Competitions from './components/Competitions.jsx';
 import SchoolsCollegesBand from './components/SchoolsCollegesBand.jsx';
 import Testimonials from './components/Testimonials.jsx';
-import TeamSection from './components/TeamSection.jsx';
 import Gallery from './components/Gallery.jsx';
 import Footer from './components/Footer.jsx';
-import About from './pages/About.jsx';
-import CompetitionsPage from './pages/Competitions.jsx';
-import Programs from './pages/Programs.jsx';
-import CourseDetail from './pages/CourseDetail.jsx';
-import SchoolsColleges from './pages/SchoolsColleges.jsx';
-import Guidance from './pages/Guidance.jsx';
-import ServiceDetail from './pages/ServiceDetail.jsx';
-import TeamsPage from './pages/Teams.jsx';
-import Impact from './pages/Impact.jsx';
-import Partners from './pages/Partners.jsx';
-import ServicesPartnership from './pages/ServicesPartnership.jsx';
-import PartnerWithUs from './pages/PartnerWithUs.jsx';
-import GalleryPage from './pages/Gallery.jsx';
-import Videos from './pages/Videos.jsx';
-import ContactPage from './pages/Contact.jsx';
-import Login from './pages/Login.jsx';
-import Signup from './pages/Signup.jsx';
-import TeamForm from './pages/TeamForm.jsx';
-import ForgotPassword from './pages/ForgotPassword.jsx';
-import AdminLayout from './components/admin/AdminLayout.jsx';
-import ProtectedRoute from './components/admin/ProtectedRoute.jsx';
-import AdminLogin from './pages/admin/Login.jsx';
-import AdminDashboard from './pages/admin/Dashboard.jsx';
-import AdminHeroMedia from './pages/admin/HeroMedia.jsx';
-import AdminCompetitions from './pages/admin/Competitions.jsx';
-import AdminPrograms from './pages/admin/Programs.jsx';
-import AdminServices from './pages/admin/Services.jsx';
-import AdminPartnerCulture from './pages/admin/PartnerCulture.jsx';
-import AdminPathway from './pages/admin/Pathway.jsx';
-import AdminStats from './pages/admin/Stats.jsx';
-import AdminTeams from './pages/admin/Teams.jsx';
-import AdminStaff from './pages/admin/Staff.jsx';
-import AdminTestimonials from './pages/admin/Testimonials.jsx';
-import AdminGallery from './pages/admin/Gallery.jsx';
-import AdminContact from './pages/admin/Contact.jsx';
-import AdminUsers from './pages/admin/Users.jsx';
-import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
-import TermsAndConditions from './pages/TermsAndConditions.jsx';
-import NotFound from './pages/NotFound.jsx';
+import ErrorBoundary, { attachGlobalErrorTracking } from './components/ErrorBoundary.jsx';
+import ToastProvider from './components/ToastProvider.jsx';
+import FeatureFlagsProvider, { useFeatureFlags } from './context/FeatureFlagsContext.jsx';
+
+// Route-level code splitting so the Home page loads fast on all devices
+const About = lazy(() => import('./pages/About.jsx'));
+const CompetitionsPage = lazy(() => import('./pages/Competitions.jsx'));
+const Programs = lazy(() => import('./pages/Programs.jsx'));
+const CourseDetail = lazy(() => import('./pages/CourseDetail.jsx'));
+const SchoolsColleges = lazy(() => import('./pages/SchoolsColleges.jsx'));
+const Guidance = lazy(() => import('./pages/Guidance.jsx'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'));
+const TeamsPage = lazy(() => import('./pages/Teams.jsx'));
+const Impact = lazy(() => import('./pages/Impact.jsx'));
+const ServicesPartnership = lazy(() => import('./pages/ServicesPartnership.jsx'));
+const PartnerWithUs = lazy(() => import('./pages/PartnerWithUs.jsx'));
+const GalleryPage = lazy(() => import('./pages/Gallery.jsx'));
+const Videos = lazy(() => import('./pages/Videos.jsx'));
+const ContactPage = lazy(() => import('./pages/Contact.jsx'));
+const Login = lazy(() => import('./pages/Login.jsx'));
+const Signup = lazy(() => import('./pages/Signup.jsx'));
+const TeamForm = lazy(() => import('./pages/TeamForm.jsx'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword.jsx'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'));
+const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions.jsx'));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout.jsx'));
+const ProtectedRoute = lazy(() => import('./components/admin/ProtectedRoute.jsx'));
+const AdminLogin = lazy(() => import('./pages/admin/Login.jsx'));
+const AdminDashboard = lazy(() => import('./pages/admin/Dashboard.jsx'));
+const AdminHeroMedia = lazy(() => import('./pages/admin/HeroMedia.jsx'));
+const AdminCompetitions = lazy(() => import('./pages/admin/Competitions.jsx'));
+const AdminPrograms = lazy(() => import('./pages/admin/Programs.jsx'));
+const AdminServices = lazy(() => import('./pages/admin/Services.jsx'));
+const AdminPartnerCulture = lazy(() => import('./pages/admin/PartnerCulture.jsx'));
+const AdminPathway = lazy(() => import('./pages/admin/Pathway.jsx'));
+const AdminStats = lazy(() => import('./pages/admin/Stats.jsx'));
+const AdminTeams = lazy(() => import('./pages/admin/Teams.jsx'));
+const AdminStaff = lazy(() => import('./pages/admin/Staff.jsx'));
+const AdminTestimonials = lazy(() => import('./pages/admin/Testimonials.jsx'));
+const AdminGallery = lazy(() => import('./pages/admin/Gallery.jsx'));
+const AdminContact = lazy(() => import('./pages/admin/Contact.jsx'));
+const AdminFeatureFlags = lazy(() => import('./pages/admin/FeatureFlags.jsx'));
+const AdminErrorLogs = lazy(() => import('./pages/admin/ErrorLogs.jsx'));
+const AdminUsers = lazy(() => import('./pages/admin/Users.jsx'));
 
 // Page metadata configuration
 const pageMetadata = {
@@ -188,29 +194,79 @@ function PageMetadata() {
   return null;
 }
 
-function App() {
+const PageLoader = () => (
+  <div
+    style={{
+      minHeight: '55vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: '#0096B9',
+      fontWeight: 700,
+      fontSize: '0.95rem',
+    }}
+  >
+    Loading...
+  </div>
+);
+
+function HomePage() {
+  const { isEnabled } = useFeatureFlags();
   return (
-    <Router>
-      <div className="App">
-        <ScrollToTop />
-        <PageMetadata />
-        <Navbar />
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={
-              <>
-                <Hero />
-                <Pathway />
-                <KnowGraBand />
-                <ServicesEcosystem />
-                <Competitions showAllCompetitions={false} />
-                <SchoolsCollegesBand />
-                <Gallery showAll={false} />
-                <Testimonials />
-                <PartnerBand />
-                <Footer />
-              </>
-            } />
+    <>
+      <Hero />
+      <Pathway />
+      <KnowGraBand />
+      <ServicesEcosystem />
+      <Competitions showAllCompetitions={false} />
+      <SchoolsCollegesBand />
+      <Gallery showAll={false} />
+      <Testimonials />
+      {isEnabled('partnerCultureSlider') && <PartnerBand />}
+      <Footer />
+    </>
+  );
+}
+
+function MaintenanceNotice() {
+  const { isEnabled } = useFeatureFlags();
+  if (!isEnabled('maintenanceBanner')) return null;
+  return (
+    <div
+      style={{
+        background: '#091322',
+        color: '#38bdf8',
+        textAlign: 'center',
+        padding: '8px 16px',
+        fontSize: '0.85rem',
+        fontWeight: 600,
+        borderBottom: '1px solid rgba(56, 189, 248, 0.25)',
+      }}
+    >
+      Scheduled maintenance notice: Some features may refresh briefly. Call +91 9922552891 for urgent enquiries.
+    </div>
+  );
+}
+
+function App() {
+  useEffect(() => {
+    attachGlobalErrorTracking();
+  }, []);
+
+  return (
+    <ErrorBoundary>
+      <ToastProvider>
+        <FeatureFlagsProvider>
+          <Router>
+            <div className="App">
+              <ScrollToTop />
+              <PageMetadata />
+              <MaintenanceNotice />
+              <Navbar />
+              <main className="main-content">
+                <Suspense fallback={<PageLoader />}>
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<About />} />
             <Route path="/programs" element={<Programs />} />
             <Route path="/programs/:slug" element={<CourseDetail />} />
@@ -325,6 +381,20 @@ function App() {
                 </AdminLayout>
               </ProtectedRoute>
             } />
+            <Route path="/admin/feature-flags" element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminFeatureFlags />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/errors" element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminErrorLogs />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
             <Route path="/admin/users" element={
               <ProtectedRoute>
                 <AdminLayout>
@@ -333,10 +403,14 @@ function App() {
               </ProtectedRoute>
             } />
             <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-      </div>
-    </Router>
+                  </Routes>
+                </Suspense>
+              </main>
+            </div>
+          </Router>
+        </FeatureFlagsProvider>
+      </ToastProvider>
+    </ErrorBoundary>
   );
 }
 

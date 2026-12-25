@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const SiteSettings = require('../models/SiteSettings');
+const { requireAuth } = require('../middleware/auth');
 
 async function getOrCreateSettings() {
   let settings = await SiteSettings.findOne({ key: 'main' });
@@ -23,9 +24,9 @@ router.get('/', async (req, res) => {
   }
 });
 
-router.put('/', async (req, res) => {
+router.put('/', requireAuth, async (req, res) => {
   try {
-    const { heroVideoUrl, heroPosterUrl, partnerBandImages } = req.body;
+    const { heroVideoUrl, heroPosterUrl, partnerBandImages, featureFlags } = req.body;
     const settings = await SiteSettings.findOneAndUpdate(
       { key: 'main' },
       {
@@ -33,6 +34,7 @@ router.put('/', async (req, res) => {
           ...(heroVideoUrl !== undefined ? { heroVideoUrl } : {}),
           ...(heroPosterUrl !== undefined ? { heroPosterUrl } : {}),
           ...(Array.isArray(partnerBandImages) ? { partnerBandImages } : {}),
+          ...(featureFlags && typeof featureFlags === 'object' ? { featureFlags } : {}),
           updatedAt: Date.now(),
         },
       },

@@ -1,23 +1,28 @@
 const express = require('express');
 const router = express.Router();
 const Contact = require('../models/Contact');
+const { requireAuth, applyRowScope, canAccessRow } = require('../middleware/auth');
 
-// Get all contact submissions (admin only)
-router.get('/', async (req, res) => {
+// Get all contact submissions (authenticated + Row-Level Security)
+router.get('/', requireAuth, async (req, res) => {
   try {
-    const contacts = await Contact.find().sort({ createdAt: -1 });
+    const filter = applyRowScope(req);
+    const contacts = await Contact.find(filter).sort({ createdAt: -1 });
     res.json(contacts);
   } catch (error) {
     res.status(500).json({ message: 'Error fetching contact submissions', error: error.message });
   }
 });
 
-// Get single contact submission (admin only)
-router.get('/:id', async (req, res) => {
+// Get single contact submission (authenticated + Row-Level Security)
+router.get('/:id', requireAuth, async (req, res) => {
   try {
     const contact = await Contact.findById(req.params.id);
     if (!contact) {
       return res.status(404).json({ message: 'Contact submission not found' });
+    }
+    if (!canAccessRow(req, contact.ownerId)) {
+      return res.status(403).json({ message: 'Forbidden: You do not have access to this record.' });
     }
     res.json(contact);
   } catch (error) {
@@ -28,7 +33,14 @@ router.get('/:id', async (req, res) => {
 // Create contact submission (public)
 router.post('/', async (req, res) => {
   try {
-    const contact = new Contact(req.body);
+    const body = { ...req.body };
+    if (!body.parentName && body.name) {
+      body.parentName = body.name;
+    }
+    if (!body.areaOfInterest) {
+      body.areaOfInterest = 'Course Enquiry';
+    }
+    const contact = new Contact(body);
     await contact.save();
     res.status(201).json({ message: 'Contact form submitted successfully', contact });
   } catch (error) {
@@ -36,30 +48,38 @@ router.post('/', async (req, res) => {
   }
 });
 
-// Update contact status (admin only)
-router.put('/:id', async (req, res) => {
+// Update contact status (authenticated + Row-Level Security)
+router.put('/:id', requireAuth, async (req, res) => {
   try {
+    const existing = await Contact.findById(req.params.id);
+    if (!existing) {
+      return res.status(404).json({ message: 'Contact submission not found' });
+    }
+    if (!canAccessRow(req, existing.ownerId)) {
+      return res.status(403).json({ message: 'Forbidden: You do not have access to update this record.' });
+    }
     const contact = await Contact.findByIdAndUpdate(
       req.params.id,
       { ...req.body, updatedAt: Date.now() },
       { new: true, runValidators: true }
     );
-    if (!contact) {
-      return res.status(404).json({ message: 'Contact submission not found' });
-    }
     res.json(contact);
   } catch (error) {
     res.status(400).json({ message: 'Error updating contact submission', error: error.message });
   }
 });
 
-// Delete contact submission (admin only)
-router.delete('/:id', async (req, res) => {
+// Delete contact submission (authenticated + Row-Level Security)
+router.delete('/:id', requireAuth, async (req, res) => {
   try {
-    const contact = await Contact.findByIdAndDelete(req.params.id);
-    if (!contact) {
+    const existing = await Contact.findById(req.params.id);
+    if (!existing) {
       return res.status(404).json({ message: 'Contact submission not found' });
     }
+    if (!canAccessRow(req, existing.ownerId)) {
+      return res.status(403).json({ message: 'Forbidden: You do not have access to delete this record.' });
+    }
+    await Contact.findByIdAndDelete(req.params.id);
     res.json({ message: 'Contact submission deleted successfully' });
   } catch (error) {
     res.status(500).json({ message: 'Error deleting contact submission', error: error.message });

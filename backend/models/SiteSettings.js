@@ -31,6 +31,14 @@ const siteSettingsSchema = new mongoose.Schema({
       { title: 'ABU Robocon India', image: '/P 4.jpeg' },
     ],
   },
+  featureFlags: {
+    freeTrialPopup: { type: Boolean, default: true },
+    demoLectureForm: { type: Boolean, default: true },
+    videoTestimonials: { type: Boolean, default: true },
+    partnerCultureSlider: { type: Boolean, default: true },
+    servicesPartnershipPages: { type: Boolean, default: true },
+    maintenanceBanner: { type: Boolean, default: false },
+  },
   updatedAt: {
     type: Date,
     default: Date.now,

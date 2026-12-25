@@ -3,6 +3,8 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
 
+const errorsRoute = require('./routes/errors');
+
 const app = express();
 
 // Middleware
@@ -13,6 +15,23 @@ const allowedOrigins = (process.env.CORS_ORIGIN || '')
 app.use(cors(allowedOrigins.length > 0 ? { origin: allowedOrigins } : undefined));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Security & CDN edge-caching headers for public GET requests
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  if (
+    req.method === 'GET' &&
+    req.path.startsWith('/api/') &&
+    !req.path.includes('/admin') &&
+    !req.path.startsWith('/api/contact') &&
+    !req.path.startsWith('/api/errors') &&
+    !req.path.startsWith('/api/health')
+  ) {
+    res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=120');
+  }
+  next();
+});
 
 // MongoDB Connection (falls back to in-memory MongoDB in local dev if localhost:27017 is unavailable)
 async function connectDatabase() {
@@ -59,10 +78,62 @@ app.use('/api/staff', require('./routes/staff'));
 app.use('/api/settings', require('./routes/settings'));
 app.use('/api/contact', require('./routes/contact'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/errors', errorsRoute);
 
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'OK', message: 'Global Robotics Academy API is running' });
+// Health Checks (liveness + readiness for Railway / orchestrator auto-restart)
+const DB_STATES = { 0: 'disconnected', 1: 'connected', 2: 'connecting', 3: 'disconnecting' };
+
+app.get('/api/health/live', (req, res) => {
+  res.status(200).json({ status: 'ALIVE', uptimeSeconds: Math.round(process.uptime()) });
+});
+
+app.get(['/api/health', '/api/health/ready'], (req, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
+  const payload = {
+    status: dbReady ? 'OK' : 'DEGRADED',
+    message: dbReady ? 'Global Robotics Academy API is healthy' : 'Database disconnected',
+    dbState: DB_STATES[mongoose.connection.readyState] || 'unknown',
+    uptimeSeconds: Math.round(process.uptime()),
+    memoryMb: Math.round(process.memoryUsage().rss / (1024 * 1024)),
+    env: process.env.NODE_ENV || 'development',
+    timestamp: new Date().toISOString(),
+  };
+  res.status(dbReady ? 200 : 503).json(payload);
+});
+
+// Global Express Error Tracking Middleware
+app.use((err, req, res, next) => {
+  console.error('Unhandled backend error:', err);
+  if (mongoose.connection.readyState === 1 && errorsRoute.recordError) {
+    errorsRoute
+      .recordError({
+        source: 'backend',
+        severity: 'error',
+        message: err.message || 'Unhandled server error',
+        stack: err.stack || '',
+        url: `${req.method} ${req.originalUrl}`,
+        userAgent: req.headers['user-agent'] || '',
+      })
+      .catch(() => {});
+  }
+  res.status(err.status || 500).json({
+    message: err.message || 'Internal Server Error',
+  });
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Promise Rejection:', reason);
+  if (mongoose.connection.readyState === 1 && errorsRoute.recordError) {
+    errorsRoute
+      .recordError({
+        source: 'backend',
+        severity: 'fatal',
+        message: reason?.message || String(reason),
+        stack: reason?.stack || '',
+        url: 'process:unhandledRejection',
+      })
+      .catch(() => {});
+  }
 });
 
 const PORT = process.env.PORT || 5000;
