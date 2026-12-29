@@ -24,14 +24,31 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Add response interceptor for better error handling
+// Add response interceptor with automatic cold-start retry for sleeping cloud backends (Render)
 api.interceptors.response.use(
-  response => response,
-  error => {
-    if (error.code === 'ECONNABORTED' || error.code === 'ERR_NETWORK') {
+  (response) => response,
+  async (error) => {
+    const config = error?.config;
+    const method = (config?.method || 'get').toLowerCase();
+    const isTransientNetwork =
+      error.code === 'ERR_NETWORK' ||
+      error.code === 'ECONNABORTED' ||
+      (error.response?.status >= 502 && error.response?.status <= 504);
+
+    if (config && method === 'get' && isTransientNetwork && (config._retryCount || 0) < 3) {
+      config._retryCount = (config._retryCount || 0) + 1;
+      await new Promise((resolve) => setTimeout(resolve, config._retryCount * 4000));
+      return api(config);
+    }
+
+    if (isTransientNetwork) {
       console.warn('API connection failed - using fallback data');
     }
-    if (error.response?.status === 401) {
+    if (
+      error.response?.status === 401 &&
+      typeof window !== 'undefined' &&
+      !window.location.pathname.startsWith('/admin/login')
+    ) {
       localStorage.removeItem('adminToken');
       localStorage.removeItem('adminUser');
       window.location.href = '/admin/login';
