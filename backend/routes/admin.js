@@ -22,7 +22,7 @@ async function ensureDefaultAdmin() {
   if (!defaultAdminPromise) {
     defaultAdminPromise = Admin.create({
       username: process.env.DEFAULT_ADMIN_USERNAME || 'admin',
-      email: process.env.DEFAULT_ADMIN_EMAIL || 'gra.stemsage@gmail.com',
+      email: process.env.DEFAULT_ADMIN_EMAIL || 'neevachi41@gmail.com',
       password: process.env.DEFAULT_ADMIN_PASSWORD || 'Gra@2026',
       role: 'super-admin',
     }).finally(() => {
