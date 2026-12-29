@@ -49,17 +49,46 @@ app.use((req, res, next) => {
 });
 
 // MongoDB Connection (falls back to in-memory MongoDB in local dev if localhost:27017 is unavailable)
+let lastDbHint = '';
+
+function classifyDbError(err, uri) {
+  if (!uri) return 'MONGODB_URI environment variable is not set.';
+  if (uri.includes('<db_password>') || uri.includes('<password>')) {
+    return 'MONGODB_URI still contains placeholder <db_password>. Replace it with your real Atlas password.';
+  }
+  const msg = String(err?.message || err || '');
+  if (/auth|bad auth|Authentication failed/i.test(msg)) {
+    return 'MongoDB authentication failed — check your Atlas username/password (and URL-encode special characters like @ as %40).';
+  }
+  if (/ENOTFOUND|querySrv/i.test(msg)) {
+    return 'Invalid MongoDB Atlas hostname in MONGODB_URI.';
+  }
+  if (/ServerSelectionError|timed out|whitelist|ECONNREFUSED/i.test(msg)) {
+    return 'Could not reach MongoDB Atlas — check Network Access in Atlas and allow 0.0.0.0/0.';
+  }
+  return msg.slice(0, 180);
+}
+
 async function connectDatabase() {
-  const targetUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/robotics-academy';
+  const rawUri = (process.env.MONGODB_URI || '').trim();
+  const targetUri = rawUri || 'mongodb://localhost:27017/robotics-academy';
+
+  if (process.env.NODE_ENV === 'production' && (!rawUri || rawUri.includes('<db_password>'))) {
+    lastDbHint = classifyDbError(null, rawUri);
+    console.error('MongoDB configuration issue:', lastDbHint);
+    return;
+  }
+
   try {
     await mongoose.connect(targetUri, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
-      serverSelectionTimeoutMS: process.env.MONGODB_URI ? 10000 : 2500,
+      serverSelectionTimeoutMS: rawUri ? 10000 : 2500,
     });
+    lastDbHint = '';
     console.log('MongoDB connected successfully');
   } catch (err) {
-    if (!process.env.MONGODB_URI && process.env.NODE_ENV !== 'production') {
+    if (!rawUri && process.env.NODE_ENV !== 'production') {
       try {
         const { MongoMemoryServer } = require('mongodb-memory-server');
         const memServer = await MongoMemoryServer.create();
@@ -67,13 +96,21 @@ async function connectDatabase() {
           useNewUrlParser: true,
           useUnifiedTopology: true,
         });
+        lastDbHint = '';
         console.log('Local MongoDB not found — connected to in-memory MongoDB for local testing');
         return;
       } catch (memErr) {
         console.error('MongoDB memory fallback error:', memErr);
       }
     }
-    console.error('MongoDB connection error:', err);
+    lastDbHint = classifyDbError(err, rawUri);
+    console.error('MongoDB connection error:', err.message || err);
+    // Retry periodically so recovering Atlas network access connects without manual restart
+    setTimeout(() => {
+      if (mongoose.connection.readyState === 0) {
+        connectDatabase();
+      }
+    }, 15000);
   }
 }
 
@@ -117,6 +154,8 @@ app.get(['/api/health', '/api/health/ready'], (req, res) => {
     status: dbReady ? 'OK' : 'DEGRADED',
     message: dbReady ? 'Global Robotics Academy API is healthy' : 'Database disconnected',
     dbState: DB_STATES[mongoose.connection.readyState] || 'unknown',
+    hasMongoUri: Boolean((process.env.MONGODB_URI || '').trim()),
+    ...(!dbReady && lastDbHint ? { dbHint: lastDbHint } : {}),
     uptimeSeconds: Math.round(process.uptime()),
     memoryMb: Math.round(process.memoryUsage().rss / (1024 * 1024)),
     env: process.env.NODE_ENV || 'development',
