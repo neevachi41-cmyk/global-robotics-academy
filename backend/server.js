@@ -79,6 +79,15 @@ async function connectDatabase() {
 
 connectDatabase();
 
+// Root status route so opening the base URL shows a friendly status instead of "Cannot GET /"
+app.get('/', (req, res) => {
+  res.json({
+    status: 'OK',
+    message: 'Global Robotics Academy API is running',
+    health: '/api/health',
+  });
+});
+
 // Routes
 app.use('/api/competitions', require('./routes/competitions'));
 app.use('/api/programs', require('./routes/programs'));
