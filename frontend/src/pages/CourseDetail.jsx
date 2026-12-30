@@ -4,7 +4,14 @@ import Footer from '../components/Footer.jsx';
 import ProgramIllustration from '../components/ProgramIllustration.jsx';
 import DemoLectureForm from '../components/DemoLectureForm.jsx';
 import { getCourseBySlug, normalizeCourseRecord } from '../data/courseDetails';
-import { contactAPI, programsAPI } from '../services/api';
+import { contactAPI, programsAPI, studentAPI } from '../services/api';
+import {
+  getStoredStudentProfile,
+  getStudentToken,
+  isStudentLoggedIn,
+  updateStoredStudentProfile,
+} from '../utils/studentAuth';
+import { useToast } from '../components/ToastProvider.jsx';
 
 const STANDARD_FAQS = [
   {
@@ -40,10 +47,68 @@ const FREE_TRIAL_ALERTS = {
 
 const CourseDetail = () => {
   const { slug } = useParams();
+  const toast = useToast();
   const [course, setCourse] = useState(() => normalizeCourseRecord(getCourseBySlug(slug)));
   const [selectedKits, setSelectedKits] = useState([]);
   const [showTrialAlert, setShowTrialAlert] = useState(() => Boolean(FREE_TRIAL_ALERTS[slug]));
   const [showDemoModal, setShowDemoModal] = useState(false);
+  const [enrolling, setEnrolling] = useState(false);
+  const [studentProfile, setStudentProfile] = useState(() => getStoredStudentProfile());
+
+  const loggedIn = isStudentLoggedIn();
+  const purchasedRecord = Array.isArray(studentProfile?.purchasedCourses)
+    ? studentProfile.purchasedCourses.find((c) => c.programSlug === slug)
+    : null;
+
+  const handleEnrollInCourse = async () => {
+    if (!loggedIn || !course) return;
+    setEnrolling(true);
+    try {
+      if (getStudentToken()) {
+        const res = await studentAPI.enrollCourse({
+          programSlug: course.slug,
+          title: course.title,
+          badge: course.badge || 'Course',
+          category: course.section || 'Robotics',
+          price: course.price || '',
+          duration: course.duration || '',
+          totalPhases: Array.isArray(course.phases) && course.phases.length > 0 ? course.phases.length : 4,
+        });
+        setStudentProfile(res.data);
+        updateStoredStudentProfile(res.data);
+      } else {
+        const existing = Array.isArray(studentProfile?.purchasedCourses) ? studentProfile.purchasedCourses : [];
+        if (!existing.some((c) => c.programSlug === course.slug)) {
+          const updated = {
+            ...(studentProfile || {}),
+            purchasedCourses: [
+              ...existing,
+              {
+                programSlug: course.slug,
+                title: course.title,
+                badge: course.badge || 'Course',
+                category: course.section || 'Robotics',
+                price: course.price || '',
+                duration: course.duration || '',
+                totalPhases: Array.isArray(course.phases) && course.phases.length > 0 ? course.phases.length : 4,
+                completionPercent: 0,
+                completedPhases: [],
+                status: 'In Progress',
+                purchasedAt: new Date().toISOString(),
+              },
+            ],
+          };
+          setStudentProfile(updated);
+          updateStoredStudentProfile(updated);
+        }
+      }
+      toast.success(`Added "${course.title}" to your purchased courses!`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not add course to your profile.');
+    } finally {
+      setEnrolling(false);
+    }
+  };
 
   useEffect(() => {
     setShowTrialAlert(Boolean(FREE_TRIAL_ALERTS[slug]));
@@ -229,7 +294,7 @@ const CourseDetail = () => {
                 </div>
               </div>
 
-              <div className="cd-hero-actions">
+              <div className="cd-hero-actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
                 <button
                   type="button"
                   className="cd-btn-primary cd-btn-reset"
@@ -237,6 +302,22 @@ const CourseDetail = () => {
                 >
                   Explore Curriculum &darr;
                 </button>
+                {loggedIn && (
+                  purchasedRecord ? (
+                    <Link to="/profile" className="cd-btn-outline">
+                      ✓ Enrolled ({purchasedRecord.completionPercent || 0}% Complete) · View in Profile &rarr;
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      className="cd-btn-outline cd-btn-reset"
+                      onClick={handleEnrollInCourse}
+                      disabled={enrolling}
+                    >
+                      {enrolling ? 'Adding Course...' : '+ Add to My Purchased Courses'}
+                    </button>
+                  )
+                )}
               </div>
             </div>
 

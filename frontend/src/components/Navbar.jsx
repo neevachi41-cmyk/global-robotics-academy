@@ -1,6 +1,17 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { ALL_COURSES } from '../data/courseDetails';
+import { studentAPI } from '../services/api';
+import {
+  AUTH_CHANGED_EVENT,
+  clearStudentSession,
+  computeOverallCompletion,
+  getStoredStudentProfile,
+  getStudentToken,
+  getUserInitials,
+  isStudentLoggedIn,
+  updateStoredStudentProfile,
+} from '../utils/studentAuth';
 
 const QUICK_PAGES = [
   { title: 'Online & Offline Programs', meta: 'All robotics & coding tracks', to: '/programs', badge: 'Programs' },
@@ -15,25 +26,54 @@ const QUICK_PAGES = [
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => isStudentLoggedIn());
+  const [studentProfile, setStudentProfile] = useState(() => getStoredStudentProfile());
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // 1. Search Expand state
+  // Search Expand state
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchWrapRef = useRef(null);
   const searchInputRef = useRef(null);
 
+  // Sync auth & profile state across route transitions, same-tab login/logout, and other tabs
   useEffect(() => {
-    const checkAuth = () => {
-      const auth = localStorage.getItem('isAuthenticated');
-      setIsAuthenticated(auth === 'true');
+    const syncAuth = () => {
+      const loggedIn = isStudentLoggedIn();
+      setIsAuthenticated(loggedIn);
+      setStudentProfile(loggedIn ? getStoredStudentProfile() : null);
     };
 
-    checkAuth();
-    window.addEventListener('storage', checkAuth);
-    return () => window.removeEventListener('storage', checkAuth);
-  }, []);
+    syncAuth();
+    window.addEventListener('storage', syncAuth);
+    window.addEventListener(AUTH_CHANGED_EVENT, syncAuth);
+    return () => {
+      window.removeEventListener('storage', syncAuth);
+      window.removeEventListener(AUTH_CHANGED_EVENT, syncAuth);
+    };
+  }, [location.pathname]);
+
+  // Refresh completion % from backend when logged in with a token
+  useEffect(() => {
+    if (!isAuthenticated || !getStudentToken()) return;
+    if (location.pathname.startsWith('/admin')) return;
+
+    let active = true;
+    studentAPI
+      .getMe()
+      .then((res) => {
+        if (active && res.data) {
+          setStudentProfile(res.data);
+          updateStoredStudentProfile(res.data);
+        }
+      })
+      .catch(() => {
+        // Silently keep cached profile if offline
+      });
+    return () => {
+      active = false;
+    };
+  }, [isAuthenticated, location.pathname]);
 
   // Close mobile menu or search dropdown when clicking outside
   useEffect(() => {
@@ -95,11 +135,25 @@ const Navbar = () => {
 
   const isActive = (path) => location.pathname === path;
 
+  const overallCompletion = useMemo(() => {
+    if (!studentProfile) return 0;
+    if (studentProfile.overallCompletion !== undefined) {
+      return Number(studentProfile.overallCompletion) || 0;
+    }
+    return computeOverallCompletion(studentProfile.purchasedCourses);
+  }, [studentProfile]);
+
+  const displayFirstName = useMemo(() => {
+    const raw = studentProfile?.name || localStorage.getItem('userName') || 'Profile';
+    return String(raw).trim().split(/\s+/)[0] || 'Profile';
+  }, [studentProfile]);
+
+  const initials = getUserInitials(studentProfile?.name, studentProfile?.email);
+
   const handleLogout = () => {
-    localStorage.removeItem('isAuthenticated');
-    localStorage.removeItem('userEmail');
-    localStorage.removeItem('userName');
+    clearStudentSession();
     setIsAuthenticated(false);
+    setStudentProfile(null);
     navigate('/');
     setIsMobileMenuOpen(false);
   };
@@ -131,7 +185,7 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* Search Expand + Mobile Menu */}
+        {/* Search Expand + Mobile Profile Symbol + Mobile Menu */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div className="gra-nav-search-wrap" ref={searchWrapRef}>
             <div className={`gra-nav-search-box ${searchOpen ? 'is-open' : ''}`}>
@@ -203,6 +257,21 @@ const Navbar = () => {
             )}
           </div>
 
+          {isAuthenticated && (
+            <Link
+              to="/profile"
+              className="nav-mobile-user-btn"
+              onClick={closeMobileMenu}
+              title={`Profile & Course Completion (${overallCompletion}%)`}
+              aria-label={`Open student profile (${overallCompletion}% course completion)`}
+            >
+              <span className="nav-user-avatar" aria-hidden="true">
+                <i className="fa-solid fa-user"></i>
+              </span>
+              <span className="nav-user-pct">{overallCompletion}%</span>
+            </Link>
+          )}
+
           <button
             className={`mobile-menu-btn ${isMobileMenuOpen ? 'open' : ''}`}
             onClick={toggleMobileMenu}
@@ -228,17 +297,50 @@ const Navbar = () => {
           )}
           <div className="mobile-auth">
             {isAuthenticated ? (
-              <button className="btn" onClick={handleLogout}>Logout ↗</button>
+              <div className="nav-mobile-auth-stack">
+                <Link className="nav-user-pill nav-user-pill-mobile" to="/profile" onClick={closeMobileMenu}>
+                  <span className="nav-user-avatar" aria-hidden="true">
+                    <i className="fa-solid fa-user"></i>
+                  </span>
+                  <span className="nav-user-name">{displayFirstName} &middot; My Profile</span>
+                  <span className="nav-user-pct">{overallCompletion}%</span>
+                </Link>
+                <button type="button" className="btn nav-mobile-logout-btn" onClick={handleLogout}>
+                  Logout &rarr;
+                </button>
+              </div>
             ) : (
               <Link className="btn" to="/login" onClick={closeMobileMenu}>Start Your Journey ↗</Link>
             )}
           </div>
         </nav>
 
-        {/* Desktop auth button */}
+        {/* Desktop auth button — User Symbol when logged in, Start Your Journey ONLY when logged out */}
         <div className="desktop-auth">
           {isAuthenticated ? (
-            <button className="btn" onClick={handleLogout}>Logout ↗</button>
+            <div className="nav-user-actions">
+              <Link
+                to="/profile"
+                className={`nav-user-pill ${isActive('/profile') ? 'is-active' : ''}`}
+                title="View My Profile, Purchased Courses & Completion %"
+                aria-label={`Student Profile (${initials}) — ${overallCompletion}% course completion`}
+              >
+                <span className="nav-user-avatar" aria-hidden="true">
+                  <i className="fa-solid fa-user"></i>
+                </span>
+                <span className="nav-user-name">{displayFirstName}</span>
+                <span className="nav-user-pct">{overallCompletion}%</span>
+              </Link>
+              <button
+                type="button"
+                className="nav-logout-icon"
+                onClick={handleLogout}
+                title="Sign Out"
+                aria-label="Sign Out"
+              >
+                <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+              </button>
+            </div>
           ) : (
             <Link className="btn" to="/login">Start Your Journey ↗</Link>
           )}

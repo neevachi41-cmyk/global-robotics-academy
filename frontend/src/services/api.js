@@ -54,6 +54,7 @@ api.interceptors.response.use(
     if (
       error.response?.status === 401 &&
       typeof window !== 'undefined' &&
+      window.location.pathname.startsWith('/admin') &&
       !window.location.pathname.startsWith('/admin/login')
     ) {
       localStorage.removeItem('adminToken');
@@ -199,6 +200,33 @@ export const errorsAPI = {
   resolve: (id) => api.put(`/errors/${id}/resolve`),
   delete: (id) => api.delete(`/errors/${id}`),
   clearResolved: () => api.delete('/errors/resolved/all'),
+};
+
+const studentHeaders = () => {
+  const token = typeof window !== 'undefined' ? localStorage.getItem('userToken') : '';
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
+// Student / User Account & Course Progress API
+export const studentAPI = {
+  signup: (data) => api.post('/users/signup', data),
+  login: (credentials) => api.post('/users/login', credentials),
+  getMe: () => api.get('/users/me', { headers: studentHeaders() }),
+  updateMe: (data) => api.put('/users/me', data, { headers: studentHeaders() }),
+  enrollCourse: (courseData) =>
+    api.post('/users/me/courses/enroll', courseData, { headers: studentHeaders() }),
+  updateCourseProgress: (slug, data) =>
+    api.put(`/users/me/courses/${encodeURIComponent(slug)}/progress`, data, {
+      headers: studentHeaders(),
+    }),
+  // Admin student management
+  getAllStudents: () => api.get('/users/admin/all'),
+  assignCourse: (userId, courseData) => api.post(`/users/admin/${userId}/courses`, courseData),
+  updateStudentCourse: (userId, courseId, data) =>
+    api.put(`/users/admin/${userId}/courses/${courseId}`, data),
+  removeStudentCourse: (userId, courseId) =>
+    api.delete(`/users/admin/${userId}/courses/${courseId}`),
+  deleteStudent: (userId) => api.delete(`/users/admin/${userId}`),
 };
 
 export default api;

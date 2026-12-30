@@ -39,6 +39,7 @@ app.use((req, res, next) => {
     req.method === 'GET' &&
     req.path.startsWith('/api/') &&
     !req.path.includes('/admin') &&
+    !req.path.startsWith('/api/users') &&
     !req.path.startsWith('/api/contact') &&
     !req.path.startsWith('/api/errors') &&
     !req.path.startsWith('/api/health')
@@ -139,6 +140,7 @@ app.use('/api/staff', require('./routes/staff'));
 app.use('/api/settings', require('./routes/settings'));
 app.use('/api/contact', require('./routes/contact'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/users', require('./routes/users'));
 app.use('/api/errors', errorsRoute);
 
 // Health Checks (liveness + readiness for Railway / orchestrator auto-restart)

@@ -36,6 +36,7 @@ const Videos = lazy(() => import('./pages/Videos.jsx'));
 const ContactPage = lazy(() => import('./pages/Contact.jsx'));
 const Login = lazy(() => import('./pages/Login.jsx'));
 const Signup = lazy(() => import('./pages/Signup.jsx'));
+const Profile = lazy(() => import('./pages/Profile.jsx'));
 const TeamForm = lazy(() => import('./pages/TeamForm.jsx'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword.jsx'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'));
@@ -61,6 +62,7 @@ const AdminContact = lazy(() => import('./pages/admin/Contact.jsx'));
 const AdminFeatureFlags = lazy(() => import('./pages/admin/FeatureFlags.jsx'));
 const AdminErrorLogs = lazy(() => import('./pages/admin/ErrorLogs.jsx'));
 const AdminUsers = lazy(() => import('./pages/admin/Users.jsx'));
+const AdminStudents = lazy(() => import('./pages/admin/Students.jsx'));
 
 // Page metadata configuration
 const pageMetadata = {
@@ -127,6 +129,10 @@ const pageMetadata = {
   '/signup': {
     title: 'Sign Up — Global Robotics Academy',
     description: 'Create an account with Global Robotics Academy to start your robotics journey and access our programs.'
+  },
+  '/profile': {
+    title: 'My Profile & Course Progress — Global Robotics Academy',
+    description: 'View your purchased robotics courses, track completion percentages, and manage your student profile.'
   },
   '/team-form': {
     title: 'Build Your Team — Global Robotics Academy',
@@ -273,6 +279,7 @@ function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/profile" element={<Profile />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/team-form" element={<TeamForm />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
@@ -387,6 +394,13 @@ function App() {
               <ProtectedRoute>
                 <AdminLayout>
                   <AdminUsers />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/students" element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminStudents />
                 </AdminLayout>
               </ProtectedRoute>
             } />

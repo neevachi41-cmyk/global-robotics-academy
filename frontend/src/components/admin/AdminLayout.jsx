@@ -34,6 +34,7 @@ const AdminLayout = ({ children }) => {
     { path: '/admin/testimonials', label: 'Testimonials', icon: '💬' },
     { path: '/admin/gallery', label: 'Our Impact / Gallery', icon: '🖼️' },
     { path: '/admin/contact', label: 'Contact Submissions', icon: '📧' },
+    { path: '/admin/students', label: 'Students & Progress', icon: '🎓' },
     { path: '/admin/feature-flags', label: 'Feature Flags', icon: '🚩' },
     { path: '/admin/errors', label: 'Error Tracking', icon: '🚨' },
     { path: '/admin/users', label: 'Admin Users & 2FA', icon: '👤' },

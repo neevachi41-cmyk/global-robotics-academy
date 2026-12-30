@@ -63,9 +63,34 @@ function canAccessRow(req, ownerId) {
   return Boolean(ownerId) && String(ownerId) === String(req.user.adminId);
 }
 
+function requireStudentAuth(req, res, next) {
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+
+  if (!token) {
+    return res.status(401).json({ message: 'Please sign in to view your profile.' });
+  }
+
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET());
+    if (!decoded.userId || decoded.role !== 'student') {
+      return res.status(401).json({ message: 'Invalid student session. Please sign in again.' });
+    }
+    req.student = {
+      userId: String(decoded.userId),
+      email: decoded.email || '',
+      name: decoded.name || '',
+    };
+    return next();
+  } catch (err) {
+    return res.status(401).json({ message: 'Session expired. Please sign in again.' });
+  }
+}
+
 module.exports = {
   requireAuth,
   requireSuperAdmin,
+  requireStudentAuth,
   applyRowScope,
   canAccessRow,
 };
