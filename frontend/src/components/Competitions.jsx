@@ -10,13 +10,13 @@ const LOGO_FALLBACKS = [
   { match: 'mekathlon', image: '/mekathlon.webp', url: 'https://www.mekathlon.com' },
 ];
 
-function normalizeCompetition(item, idx) {
+function normalizeCompetition(item) {
   const lower = String(item.name || '').toLowerCase();
   const matched = LOGO_FALLBACKS.find((entry) => lower.includes(entry.match));
   return {
     ...item,
-    image: item.image || matched?.image || DEFAULT_COMPETITIONS[idx % DEFAULT_COMPETITIONS.length].image,
-    officialUrl: item.officialUrl || matched?.url || DEFAULT_COMPETITIONS[idx % DEFAULT_COMPETITIONS.length].officialUrl,
+    image: item.image !== undefined && item.image !== '' ? item.image : matched?.image || '',
+    officialUrl: item.officialUrl !== undefined && item.officialUrl !== '' ? item.officialUrl : matched?.url || '',
   };
 }
 
@@ -95,15 +95,17 @@ const Competitions = ({ showAllCompetitions = false }) => {
                 key={competition._id || competition.name || index}
                 data-index={index}
               >
-                <div className="comp-logo-box">
-                  {competition.image && (
+                {competition.image && (
+                  <div className="comp-logo-box">
                     <img src={competition.image} alt={competition.name} />
-                  )}
-                </div>
+                  </div>
+                )}
 
                 <div className="comp-card-content">
                   <h4>{competition.name}</h4>
-                  <p className="comp-one-liner">{competition.description}</p>
+                  {competition.description && (
+                    <p className="comp-one-liner">{competition.description}</p>
+                  )}
 
                   <div className="comp-card-actions">
                     {competition.officialUrl && (
