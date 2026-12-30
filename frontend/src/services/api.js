@@ -5,21 +5,28 @@ function normalizeApiBaseUrl(raw) {
   return base.endsWith('/api') ? base : `${base}/api`;
 }
 
-const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
+// On Vercel deployments, route through same-origin /api rewrite (eliminates CORS & preflights completely)
+const isVercelHost =
+  typeof window !== 'undefined' && /\.vercel\.app$/i.test(window.location.hostname);
+
+const API_BASE_URL = isVercelHost
+  ? '/api'
+  : normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
   timeout: 45000, // Allow time for cold-starting cloud backends (Render/Railway)
 });
 
-// Add auth token to requests for admin operations
+// Add auth token and only attach Content-Type when sending a body (avoids unnecessary CORS preflights)
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('adminToken');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
+  }
+  const method = (config.method || 'get').toLowerCase();
+  if (method !== 'get' && method !== 'head' && !config.headers['Content-Type']) {
+    config.headers['Content-Type'] = 'application/json';
   }
   return config;
 });
