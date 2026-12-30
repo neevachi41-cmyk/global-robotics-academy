@@ -2574,6 +2574,21 @@ nav.links .special-link::after{background:var(--teal);}
   text-align:center;
 }
 
+.form-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:12px;
+  margin-bottom:20px;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--orange);
+}
+
 .field{margin-bottom:16px;}
 
 .field label{
