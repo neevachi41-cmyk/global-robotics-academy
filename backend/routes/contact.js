@@ -33,7 +33,18 @@ router.get('/:id', requireAuth, async (req, res) => {
 // Create contact submission (public)
 router.post('/', async (req, res) => {
   try {
-    const body = { ...req.body };
+    let rawBody = req.body;
+    if (typeof rawBody === 'string') {
+      try {
+        rawBody = JSON.parse(rawBody);
+      } catch {
+        return res.status(400).json({ message: 'Invalid JSON payload. Please submit valid form fields.' });
+      }
+    }
+    if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) {
+      return res.status(400).json({ message: 'Request body must be a JSON object.' });
+    }
+    const body = { ...rawBody };
     if (!body.parentName && body.name) {
       body.parentName = body.name;
     }

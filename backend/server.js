@@ -183,22 +183,32 @@ app.get('/api/health/ready', (req, res) => {
   res.status(dbReady ? 200 : 503).json(payload);
 });
 
-// Global Express Error Tracking Middleware
+// Global Express Error Tracking Middleware (handles malformed JSON 400s cleanly without polluting 5xx error logs)
 app.use((err, req, res, next) => {
-  console.error('Unhandled backend error:', err);
-  if (mongoose.connection.readyState === 1 && errorsRoute.recordError) {
-    errorsRoute
-      .recordError({
-        source: 'backend',
-        severity: 'error',
-        message: err.message || 'Unhandled server error',
-        stack: err.stack || '',
-        url: `${req.method} ${req.originalUrl}`,
-        userAgent: req.headers['user-agent'] || '',
-      })
-      .catch(() => {});
+  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+    return res.status(400).json({
+      message: 'Invalid JSON request body. Ensure property names and string values use double quotes.',
+    });
   }
-  res.status(err.status || 500).json({
+
+  const statusCode = err.status || err.statusCode || 500;
+  if (statusCode >= 500) {
+    console.error('Unhandled backend error:', err);
+    if (mongoose.connection.readyState === 1 && errorsRoute.recordError) {
+      errorsRoute
+        .recordError({
+          source: 'backend',
+          severity: 'error',
+          message: err.message || 'Unhandled server error',
+          stack: err.stack || '',
+          url: `${req.method} ${req.originalUrl}`,
+          userAgent: req.headers['user-agent'] || '',
+        })
+        .catch(() => {});
+    }
+  }
+
+  return res.status(statusCode).json({
     message: err.message || 'Internal Server Error',
   });
 });
