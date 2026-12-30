@@ -223,6 +223,8 @@ describe('Website Full Feature & Page Tests', () => {
     const profileLinks = screen.getAllByRole('link', { name: /student profile/i });
     expect(profileLinks.length).toBeGreaterThanOrEqual(2); // mobile top bar + desktop bar
     profileLinks.forEach((link) => expect(link).toHaveAttribute('href', '/profile'));
+    const userIcons = document.querySelectorAll('img[src="/user-solid-full.svg"]');
+    expect(userIcons.length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText('75%').length).toBeGreaterThan(0);
     expect(screen.getByText('Aarav')).toBeInTheDocument();
 

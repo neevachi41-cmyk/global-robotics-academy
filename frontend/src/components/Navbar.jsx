@@ -266,7 +266,7 @@ const Navbar = () => {
               aria-label={`Open student profile (${overallCompletion}% course completion)`}
             >
               <span className="nav-user-avatar" aria-hidden="true">
-                <i className="fa-solid fa-user"></i>
+                <img src="/user-solid-full.svg" alt="" className="nav-user-symbol-img" />
               </span>
               <span className="nav-user-pct">{overallCompletion}%</span>
             </Link>
@@ -300,7 +300,7 @@ const Navbar = () => {
               <div className="nav-mobile-auth-stack">
                 <Link className="nav-user-pill nav-user-pill-mobile" to="/profile" onClick={closeMobileMenu}>
                   <span className="nav-user-avatar" aria-hidden="true">
-                    <i className="fa-solid fa-user"></i>
+                    <img src="/user-solid-full.svg" alt="" className="nav-user-symbol-img" />
                   </span>
                   <span className="nav-user-name">{displayFirstName} &middot; My Profile</span>
                   <span className="nav-user-pct">{overallCompletion}%</span>
@@ -326,7 +326,7 @@ const Navbar = () => {
                 aria-label={`Student Profile (${initials}) — ${overallCompletion}% course completion`}
               >
                 <span className="nav-user-avatar" aria-hidden="true">
-                  <i className="fa-solid fa-user"></i>
+                  <img src="/user-solid-full.svg" alt="" className="nav-user-symbol-img" />
                 </span>
                 <span className="nav-user-name">{displayFirstName}</span>
                 <span className="nav-user-pct">{overallCompletion}%</span>

@@ -8976,6 +8976,13 @@ textarea,
   flex-shrink: 0;
 }
 
+.nav-user-symbol-img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+}
+
 .nav-user-name {
   max-width: 110px;
   overflow: hidden;

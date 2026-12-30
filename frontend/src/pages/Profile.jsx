@@ -222,8 +222,8 @@ const Profile = () => {
         <div className="wrap">
           <div className="profile-hero-card">
             <div className="profile-identity">
-              <div className="profile-avatar-circle" aria-hidden="true">
-                <span>{initials}</span>
+              <div className="profile-avatar-circle" aria-label={`User avatar ${initials}`}>
+                <img src="/user-solid-full.svg" alt="Student profile symbol" className="profile-avatar-svg" />
               </div>
               <div className="profile-identity-text">
                 <div className="profile-role-pill">
