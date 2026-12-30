@@ -225,19 +225,23 @@ const Teams = () => {
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label>Name *</label>
+                <label htmlFor="team-name">Name *</label>
                 <input
+                  id="team-name"
                   type="text"
                   name="name"
+                  autoComplete="off"
                   value={formData.name}
                   onChange={handleChange}
                   required
                 />
               </div>
               <div className="form-group">
-                <label>Description *</label>
+                <label htmlFor="team-desc">Description *</label>
                 <textarea
+                  id="team-desc"
                   name="description"
+                  autoComplete="off"
                   value={formData.description}
                   onChange={handleChange}
                   required
@@ -245,9 +249,11 @@ const Teams = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Category *</label>
+                <label htmlFor="team-category">Category *</label>
                 <select
+                  id="team-category"
                   name="category"
+                  autoComplete="off"
                   value={formData.category}
                   onChange={handleChange}
                   required
@@ -266,8 +272,9 @@ const Teams = () => {
               />
               <div className="form-row">
                 <div className="form-group">
-                  <label>Accent Color</label>
+                  <label htmlFor="team-color">Accent Color</label>
                   <input
+                    id="team-color"
                     type="color"
                     name="color"
                     value={formData.color}
@@ -276,8 +283,9 @@ const Teams = () => {
                   />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
+                  <label htmlFor="team-has-bg">
                     <input
+                      id="team-has-bg"
                       type="checkbox"
                       name="hasBackground"
                       checked={formData.hasBackground}
@@ -288,9 +296,11 @@ const Teams = () => {
                 </div>
               </div>
               <div className="form-group">
-                <label>Achievements (one per line)</label>
+                <label htmlFor="team-achievements">Achievements (one per line)</label>
                 <textarea
+                  id="team-achievements"
                   name="achievements"
+                  autoComplete="off"
                   value={formData.achievements}
                   onChange={handleChange}
                   rows={4}
@@ -298,9 +308,11 @@ const Teams = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Members (one per line: name,role)</label>
+                <label htmlFor="team-members">Members (one per line: name,role)</label>
                 <textarea
+                  id="team-members"
                   name="members"
+                  autoComplete="off"
                   value={formData.members}
                   onChange={handleChange}
                   rows={4}
@@ -309,18 +321,21 @@ const Teams = () => {
               </div>
               <div className="form-row">
                 <div className="form-group">
-                  <label>Order</label>
+                  <label htmlFor="team-order">Order</label>
                   <input
+                    id="team-order"
                     type="number"
                     name="order"
+                    autoComplete="off"
                     value={formData.order}
                     onChange={handleChange}
                     min="0"
                   />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
+                  <label htmlFor="team-active">
                     <input
+                      id="team-active"
                       type="checkbox"
                       name="isActive"
                       checked={formData.isActive}

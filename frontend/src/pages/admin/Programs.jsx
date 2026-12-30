@@ -571,19 +571,19 @@ const Programs = () => {
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-row">
                 <div className="form-group">
-                  <label>Course Name *</label>
-                  <input type="text" name="name" value={formData.name} onChange={handleChange} required />
+                  <label htmlFor="prog-name">Course Name *</label>
+                  <input id="prog-name" type="text" name="name" autoComplete="off" value={formData.name} onChange={handleChange} required />
                 </div>
                 <div className="form-group">
-                  <label>URL Slug (auto if blank)</label>
-                  <input type="text" name="slug" value={formData.slug} onChange={handleChange} placeholder="e.g. arduino-master-class" />
+                  <label htmlFor="prog-slug">URL Slug (auto if blank)</label>
+                  <input id="prog-slug" type="text" name="slug" autoComplete="off" value={formData.slug} onChange={handleChange} placeholder="e.g. arduino-master-class" />
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Section *</label>
-                  <select name="section" value={formData.section} onChange={handleChange}>
+                  <label htmlFor="prog-section">Section *</label>
+                  <select id="prog-section" name="section" autoComplete="off" value={formData.section} onChange={handleChange}>
                     <option value="Online Courses">Online Courses</option>
                     <option value="Society Residential Program">Society Residential Program</option>
                     <option value="1:1 Robotics Guidance Classes">1:1 Robotics Guidance Classes</option>
@@ -591,8 +591,8 @@ const Programs = () => {
                   </select>
                 </div>
                 <div className="form-group">
-                  <label>Badge *</label>
-                  <select name="badge" value={formData.badge} onChange={handleChange}>
+                  <label htmlFor="prog-badge">Badge *</label>
+                  <select id="prog-badge" name="badge" autoComplete="off" value={formData.badge} onChange={handleChange}>
                     <option value="Online">Online</option>
                     <option value="Online · Advanced">Online · Advanced</option>
                     <option value="Offline">Offline</option>
@@ -604,16 +604,16 @@ const Programs = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Illustration Style</label>
-                  <select name="kind" value={formData.kind} onChange={handleChange}>
+                  <label htmlFor="prog-kind">Illustration Style</label>
+                  <select id="prog-kind" name="kind" autoComplete="off" value={formData.kind} onChange={handleChange}>
                     {KIND_OPTIONS.map((k) => (
                       <option key={k.value} value={k.value}>{k.label}</option>
                     ))}
                   </select>
                 </div>
                 <div className="form-group">
-                  <label>Icon</label>
-                  <select name="icon" value={formData.icon} onChange={handleChange}>
+                  <label htmlFor="prog-icon">Icon</label>
+                  <select id="prog-icon" name="icon" autoComplete="off" value={formData.icon} onChange={handleChange}>
                     {ICON_OPTIONS.map((ic) => (
                       <option key={ic.value} value={ic.value}>{ic.label}</option>
                     ))}
@@ -623,81 +623,81 @@ const Programs = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Age Group *</label>
-                  <input type="text" name="ageGroup" value={formData.ageGroup} onChange={handleChange} required placeholder="e.g. 11+" />
+                  <label htmlFor="prog-ageGroup">Age Group *</label>
+                  <input id="prog-ageGroup" type="text" name="ageGroup" autoComplete="off" value={formData.ageGroup} onChange={handleChange} required placeholder="e.g. 11+" />
                 </div>
                 <div className="form-group">
-                  <label>Duration *</label>
-                  <input type="text" name="duration" value={formData.duration} onChange={handleChange} required placeholder="e.g. 1 Week or 12+ hrs" />
+                  <label htmlFor="prog-duration">Duration *</label>
+                  <input id="prog-duration" type="text" name="duration" autoComplete="off" value={formData.duration} onChange={handleChange} required placeholder="e.g. 1 Week or 12+ hrs" />
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Course Price *</label>
-                  <input type="text" name="price" value={formData.price} onChange={handleChange} required placeholder="e.g. ₹1,999 or Custom Quote" />
+                  <label htmlFor="prog-price">Course Price *</label>
+                  <input id="prog-price" type="text" name="price" autoComplete="off" value={formData.price} onChange={handleChange} required placeholder="e.g. ₹1,999 or Custom Quote" />
                 </div>
                 <div className="form-group">
-                  <label>Price Note</label>
-                  <input type="text" name="priceNote" value={formData.priceNote} onChange={handleChange} placeholder="e.g. Live sessions & certificate" />
+                  <label htmlFor="prog-priceNote">Price Note</label>
+                  <input id="prog-priceNote" type="text" name="priceNote" autoComplete="off" value={formData.priceNote} onChange={handleChange} placeholder="e.g. Live sessions & certificate" />
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Course Rating (e.g. 4.9)</label>
-                  <input type="text" name="rating" value={formData.rating} onChange={handleChange} placeholder="4.9" />
+                  <label htmlFor="prog-rating">Course Rating (e.g. 4.9)</label>
+                  <input id="prog-rating" type="text" name="rating" autoComplete="off" value={formData.rating} onChange={handleChange} placeholder="4.9" />
                 </div>
                 <div className="form-group">
-                  <label>Reviews Count (e.g. 120+)</label>
-                  <input type="text" name="ratingCount" value={formData.ratingCount} onChange={handleChange} placeholder="120+" />
+                  <label htmlFor="prog-ratingCount">Reviews Count (e.g. 120+)</label>
+                  <input id="prog-ratingCount" type="text" name="ratingCount" autoComplete="off" value={formData.ratingCount} onChange={handleChange} placeholder="120+" />
                 </div>
               </div>
 
               <div className="form-group">
-                <label>Tagline</label>
-                <input type="text" name="tagline" value={formData.tagline} onChange={handleChange} placeholder="Short hero subtitle" />
+                <label htmlFor="prog-tagline">Tagline</label>
+                <input id="prog-tagline" type="text" name="tagline" autoComplete="off" value={formData.tagline} onChange={handleChange} placeholder="Short hero subtitle" />
               </div>
 
               <div className="form-group">
-                <label>Short Description *</label>
-                <textarea name="description" rows="2" value={formData.description} onChange={handleChange} required />
+                <label htmlFor="prog-description">Short Description *</label>
+                <textarea id="prog-description" name="description" autoComplete="off" rows="2" value={formData.description} onChange={handleChange} required />
               </div>
 
               <div className="form-group">
-                <label>Highlights (comma-separated)</label>
-                <input type="text" name="highlights" value={formData.highlights} onChange={handleChange} placeholder="20+ Projects, Practical Kit, Certified Program" />
+                <label htmlFor="prog-highlights">Highlights (comma-separated)</label>
+                <input id="prog-highlights" type="text" name="highlights" autoComplete="off" value={formData.highlights} onChange={handleChange} placeholder="20+ Projects, Practical Kit, Certified Program" />
               </div>
 
               <div className="form-group">
-                <label>Executive Overview (separate paragraphs with a blank line)</label>
-                <textarea name="overview" rows="4" value={formData.overview} onChange={handleChange} />
+                <label htmlFor="prog-overview">Executive Overview (separate paragraphs with a blank line)</label>
+                <textarea id="prog-overview" name="overview" autoComplete="off" rows="4" value={formData.overview} onChange={handleChange} />
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Total Duration (Detail Page)</label>
-                  <input type="text" name="totalDuration" value={formData.totalDuration} onChange={handleChange} />
+                  <label htmlFor="prog-totalDuration">Total Duration (Detail Page)</label>
+                  <input id="prog-totalDuration" type="text" name="totalDuration" autoComplete="off" value={formData.totalDuration} onChange={handleChange} />
                 </div>
                 <div className="form-group">
-                  <label>Delivery Format</label>
-                  <input type="text" name="format" value={formData.format} onChange={handleChange} />
+                  <label htmlFor="prog-format">Delivery Format</label>
+                  <input id="prog-format" type="text" name="format" autoComplete="off" value={formData.format} onChange={handleChange} />
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Batch Size</label>
-                  <input type="text" name="batchSize" value={formData.batchSize} onChange={handleChange} />
+                  <label htmlFor="prog-batchSize">Batch Size</label>
+                  <input id="prog-batchSize" type="text" name="batchSize" autoComplete="off" value={formData.batchSize} onChange={handleChange} />
                 </div>
                 <div className="form-group">
-                  <label>Mode</label>
-                  <input type="text" name="mode" value={formData.mode} onChange={handleChange} />
+                  <label htmlFor="prog-mode">Mode</label>
+                  <input id="prog-mode" type="text" name="mode" autoComplete="off" value={formData.mode} onChange={handleChange} />
                 </div>
               </div>
 
               <div className="form-group">
-                <label style={{ marginBottom: '8px', display: 'block' }}>
+                <label htmlFor="prog-gallery-upload" style={{ marginBottom: '8px', display: 'block' }}>
                   Course Gallery Photos &amp; Descriptions
                 </label>
                 <div style={{ display: 'grid', gap: '10px', marginBottom: '10px' }}>
@@ -728,13 +728,21 @@ const Programs = () => {
                       )}
                       <div style={{ display: 'grid', gap: '6px' }}>
                         <input
+                          id={`prog-img-url-${idx}`}
+                          name={`imageUrl-${idx}`}
                           type="text"
+                          autoComplete="off"
+                          aria-label={`Photo ${idx + 1} URL`}
                           placeholder="Image URL (or upload below)"
                           value={imgItem.url}
                           onChange={(e) => handleImageItemChange(idx, 'url', e.target.value)}
                         />
                         <input
+                          id={`prog-img-desc-${idx}`}
+                          name={`imageDesc-${idx}`}
                           type="text"
+                          autoComplete="off"
+                          aria-label={`Photo ${idx + 1} description`}
                           placeholder="Photo description / caption"
                           value={imgItem.description}
                           onChange={(e) => handleImageItemChange(idx, 'description', e.target.value)}
@@ -755,17 +763,20 @@ const Programs = () => {
                   <button type="button" className="btn-secondary" onClick={handleAddImageRow}>
                     + Add Photo URL
                   </button>
-                  <input type="file" accept="image/*" multiple onChange={handleImageFileUpload} />
+                  <input id="prog-gallery-upload" name="galleryUpload" type="file" accept="image/*" multiple onChange={handleImageFileUpload} />
                 </div>
               </div>
 
               <div className="form-group">
-                <label style={{ marginBottom: '8px', display: 'block' }}>Course Trainer</label>
+                <label htmlFor="prog-trainer-name" style={{ marginBottom: '8px', display: 'block' }}>Course Trainer</label>
                 <div className="form-row">
                   <div className="form-group">
                     <input
+                      id="prog-trainer-name"
                       type="text"
                       name="trainerName"
+                      autoComplete="name"
+                      aria-label="Trainer Name"
                       placeholder="Trainer Name"
                       value={formData.trainerName}
                       onChange={handleChange}
@@ -773,8 +784,11 @@ const Programs = () => {
                   </div>
                   <div className="form-group">
                     <input
+                      id="prog-trainer-role"
                       type="text"
                       name="trainerRole"
+                      autoComplete="organization-title"
+                      aria-label="Trainer Role or Title"
                       placeholder="Trainer Role / Title"
                       value={formData.trainerRole}
                       onChange={handleChange}
@@ -782,7 +796,10 @@ const Programs = () => {
                   </div>
                 </div>
                 <textarea
+                  id="prog-trainer-bio"
                   name="trainerBio"
+                  autoComplete="off"
+                  aria-label="Trainer Bio or Experience"
                   rows="2"
                   placeholder="Trainer Bio / Experience"
                   value={formData.trainerBio}
@@ -791,38 +808,53 @@ const Programs = () => {
                 />
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginTop: '6px', flexWrap: 'wrap' }}>
                   <input
+                    id="prog-trainer-photo"
                     type="text"
                     name="trainerPhoto"
+                    autoComplete="off"
+                    aria-label="Trainer Photo URL"
                     placeholder="Trainer Photo URL (or upload)"
                     value={formData.trainerPhoto}
                     onChange={handleChange}
                     style={{ flex: 1, minWidth: '220px' }}
                   />
-                  <input type="file" accept="image/*" onChange={handleTrainerPhotoUpload} />
+                  <input id="prog-trainer-photo-file" name="trainerPhotoFile" type="file" accept="image/*" aria-label="Upload trainer photo" onChange={handleTrainerPhotoUpload} />
                 </div>
               </div>
 
               <div className="form-group">
-                <label style={{ marginBottom: '8px', display: 'block' }}>Course Hardware Kit (Included with Course)</label>
+                <span className="form-label-heading" style={{ marginBottom: '8px', display: 'block', fontWeight: 600 }}>Course Hardware Kit (Included with Course)</span>
                 <div style={{ display: 'grid', gap: '10px', marginBottom: '10px' }}>
                   {formData.addonKits.map((kit, idx) => (
                     <div key={idx} style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '10px', background: '#f8fafc' }}>
                       <div className="form-row">
                         <input
+                          id={`prog-kit-name-${idx}`}
+                          name={`kitName-${idx}`}
                           type="text"
+                          autoComplete="off"
+                          aria-label={`Kit ${idx + 1} Name`}
                           placeholder="Kit Name"
                           value={kit.name}
                           onChange={(e) => handleKitChange(idx, 'name', e.target.value)}
                         />
                         <input
+                          id={`prog-kit-price-${idx}`}
+                          name={`kitPrice-${idx}`}
                           type="text"
+                          autoComplete="off"
+                          aria-label={`Kit ${idx + 1} Reference Value`}
                           placeholder="Reference Value (optional)"
                           value={kit.price}
                           onChange={(e) => handleKitChange(idx, 'price', e.target.value)}
                         />
                       </div>
                       <input
+                        id={`prog-kit-desc-${idx}`}
+                        name={`kitDesc-${idx}`}
                         type="text"
+                        autoComplete="off"
+                        aria-label={`Kit ${idx + 1} Description`}
                         placeholder="Kit Description"
                         value={kit.description}
                         onChange={(e) => handleKitChange(idx, 'description', e.target.value)}
@@ -830,13 +862,17 @@ const Programs = () => {
                       />
                       <div style={{ display: 'flex', gap: '8px', marginTop: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
                         <input
+                          id={`prog-kit-img-${idx}`}
+                          name={`kitImg-${idx}`}
                           type="text"
+                          autoComplete="off"
+                          aria-label={`Kit ${idx + 1} Image URL`}
                           placeholder="Kit Image URL (or upload)"
                           value={kit.image}
                           onChange={(e) => handleKitChange(idx, 'image', e.target.value)}
                           style={{ flex: 1, minWidth: '180px' }}
                         />
-                        <input type="file" accept="image/*" onChange={(e) => handleKitImageUpload(idx, e)} />
+                        <input id={`prog-kit-img-file-${idx}`} name={`kitImgFile-${idx}`} type="file" accept="image/*" aria-label={`Upload kit ${idx + 1} image`} onChange={(e) => handleKitImageUpload(idx, e)} />
                         <button type="button" className="btn-delete" onClick={() => handleRemoveKit(idx)} style={{ padding: '6px 10px' }}>
                           ✕
                         </button>
@@ -850,10 +886,12 @@ const Programs = () => {
               </div>
 
               <div className="form-group">
-                <label>Kit Box Contents (&ldquo;What&rsquo;s in the box&rdquo; — one per line, optional &ldquo;| Qty&rdquo;)</label>
+                <label htmlFor="prog-toolkitText">Kit Box Contents (&ldquo;What&rsquo;s in the box&rdquo; — one per line, optional &ldquo;| Qty&rdquo;)</label>
                 <textarea
+                  id="prog-toolkitText"
                   rows="4"
                   name="toolkitText"
+                  autoComplete="off"
                   placeholder={"Arduino UNO R3 Board | 1\nUltrasonic Sensor (HC-SR04) | 1\nBreadboard & Jumper Wires | 1 Set"}
                   value={formData.toolkitText}
                   onChange={handleChange}
@@ -861,23 +899,27 @@ const Programs = () => {
               </div>
 
               <div className="form-group">
-                <label style={{ marginBottom: '8px', display: 'block' }}>Why This Program Matters</label>
+                <span className="form-label-heading" style={{ marginBottom: '8px', display: 'block', fontWeight: 600 }}>Why This Program Matters</span>
                 <div className="form-row">
                   <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label>Modern Education Demands (one per line)</label>
+                    <label htmlFor="prog-studentGains">Modern Education Demands (one per line)</label>
                     <textarea
+                      id="prog-studentGains"
                       rows="4"
                       name="studentGains"
+                      autoComplete="off"
                       placeholder="Practical exposure alongside theoretical concepts"
                       value={formData.studentGains}
                       onChange={handleChange}
                     />
                   </div>
                   <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label>This Program Enables (one per line)</label>
+                    <label htmlFor="prog-programEnables">This Program Enables (one per line)</label>
                     <textarea
+                      id="prog-programEnables"
                       rows="4"
                       name="programEnables"
+                      autoComplete="off"
                       placeholder="Strengthen foundational STEM & applied engineering skills"
                       value={formData.programEnables}
                       onChange={handleChange}
@@ -887,33 +929,49 @@ const Programs = () => {
               </div>
 
               <div className="form-group">
-                <label style={{ marginBottom: '8px', display: 'block' }}>Structured Learning Progression (5 Phases)</label>
+                <span className="form-label-heading" style={{ marginBottom: '8px', display: 'block', fontWeight: 600 }}>Structured Learning Progression (5 Phases)</span>
                 {formData.phases.map((phase, idx) => (
                   <div key={phase.number} style={{ border: '1px solid #e2e8f0', borderRadius: '8px', padding: '10px', marginBottom: '10px', background: '#f8fafc' }}>
                     <strong style={{ fontSize: '13px', color: '#0096B9' }}>{phase.number}</strong>
                     <div className="form-row" style={{ marginTop: '6px' }}>
                       <input
+                        id={`prog-phase-title-${idx}`}
+                        name={`phaseTitle-${idx}`}
                         type="text"
+                        autoComplete="off"
+                        aria-label={`${phase.number} Title`}
                         placeholder="Phase Title"
                         value={phase.title}
                         onChange={(e) => handlePhaseChange(idx, 'title', e.target.value)}
                       />
                       <input
+                        id={`prog-phase-sub-${idx}`}
+                        name={`phaseSubtitle-${idx}`}
                         type="text"
+                        autoComplete="off"
+                        aria-label={`${phase.number} Subtitle`}
                         placeholder="Phase Subtitle"
                         value={phase.subtitle}
                         onChange={(e) => handlePhaseChange(idx, 'subtitle', e.target.value)}
                       />
                     </div>
                     <textarea
+                      id={`prog-phase-topics-${idx}`}
+                      name={`phaseTopics-${idx}`}
                       rows="2"
+                      autoComplete="off"
+                      aria-label={`${phase.number} Topics`}
                       placeholder="Topics (one per line)"
                       value={phase.topics}
                       onChange={(e) => handlePhaseChange(idx, 'topics', e.target.value)}
                       style={{ marginTop: '6px', width: '100%' }}
                     />
                     <input
+                      id={`prog-phase-outcome-${idx}`}
+                      name={`phaseOutcome-${idx}`}
                       type="text"
+                      autoComplete="off"
+                      aria-label={`${phase.number} Outcome`}
                       placeholder="Phase Outcome (optional)"
                       value={phase.outcome || ''}
                       onChange={(e) => handlePhaseChange(idx, 'outcome', e.target.value)}
@@ -925,12 +983,12 @@ const Programs = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Display Order</label>
-                  <input type="number" name="order" value={formData.order} onChange={handleChange} />
+                  <label htmlFor="prog-order">Display Order</label>
+                  <input id="prog-order" type="number" name="order" autoComplete="off" value={formData.order} onChange={handleChange} />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
-                    <input type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} />
+                  <label htmlFor="prog-active">
+                    <input id="prog-active" type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} />
                     Active (Visible on Website)
                   </label>
                 </div>

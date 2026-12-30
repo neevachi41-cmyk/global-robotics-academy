@@ -240,9 +240,14 @@ const Students = () => {
                           </span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                          <label style={{ fontSize: '0.82rem', color: '#334155', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <label
+                            htmlFor={`stu-pct-${student._id}-${course._id || course.programSlug}`}
+                            style={{ fontSize: '0.82rem', color: '#334155', display: 'flex', alignItems: 'center', gap: '6px' }}
+                          >
                             Completion %:
                             <input
+                              id={`stu-pct-${student._id}-${course._id || course.programSlug}`}
+                              name="completionPercent"
                               type="number"
                               min={0}
                               max={100}
@@ -292,8 +297,11 @@ const Students = () => {
             </div>
             <form onSubmit={handleAssignSubmit} className="modal-form">
               <div className="form-group">
-                <label>Course *</label>
+                <label htmlFor="stu-assign-course">Course *</label>
                 <select
+                  id="stu-assign-course"
+                  name="programSlug"
+                  autoComplete="off"
                   value={selectedSlug}
                   onChange={(e) => setSelectedSlug(e.target.value)}
                   required
@@ -306,8 +314,10 @@ const Students = () => {
                 </select>
               </div>
               <div className="form-group">
-                <label>Initial Completion % (0–100)</label>
+                <label htmlFor="stu-assign-pct">Initial Completion % (0–100)</label>
                 <input
+                  id="stu-assign-pct"
+                  name="completionPercent"
                   type="number"
                   min={0}
                   max={100}
@@ -316,9 +326,12 @@ const Students = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Mentor / Enrollment Note (Optional)</label>
+                <label htmlFor="stu-assign-notes">Mentor / Enrollment Note (Optional)</label>
                 <input
+                  id="stu-assign-notes"
+                  name="notes"
                   type="text"
+                  autoComplete="off"
                   placeholder="e.g., Weekend Batch B, Kit dispatched"
                   value={assignNotes}
                   onChange={(e) => setAssignNotes(e.target.value)}

@@ -133,9 +133,9 @@ const HeroMedia = () => {
       >
         {/* Live Hero Frame Preview */}
         <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', fontWeight: 700, marginBottom: '8px' }}>
+          <span style={{ display: 'block', fontWeight: 700, marginBottom: '8px' }}>
             Live Hero Frame Preview (Desktop Framing)
-          </label>
+          </span>
           <div
             style={{
               position: 'relative',
@@ -215,12 +215,15 @@ const HeroMedia = () => {
 
         {/* Upload or URL */}
         <div className="form-group">
-          <label>Upload Video File (.mp4 / .webm, up to 7 MB) or Paste Video URL</label>
+          <label htmlFor="hero-video-url">Upload Video File (.mp4 / .webm, up to 7 MB) or Paste Video URL</label>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '10px', alignItems: 'center' }}>
             <input
               ref={fileInputRef}
+              id="hero-video-file"
+              name="heroVideoFile"
               type="file"
               accept="video/mp4,video/webm,video/*"
+              aria-label="Upload Hero Video File"
               style={{ display: 'none' }}
               onChange={handleVideoFileUpload}
             />
@@ -242,7 +245,10 @@ const HeroMedia = () => {
           </div>
           {uploadError && <span className="gra-field-error" style={{ marginBottom: '8px' }}>{uploadError}</span>}
           <input
+            id="hero-video-url"
+            name="heroVideoUrl"
             type="text"
+            autoComplete="off"
             value={heroVideoUrl.startsWith('data:video') ? '[Uploaded Video Clip Ready]' : heroVideoUrl}
             onChange={(e) => setHeroVideoUrl(e.target.value)}
             placeholder="/Mix workshops reel.mp4 or https://.../hero.mp4"
@@ -269,8 +275,10 @@ const HeroMedia = () => {
 
           <div className="form-row">
             <div className="form-group">
-              <label>Fit Mode</label>
+              <label htmlFor="hero-video-fit">Fit Mode</label>
               <select
+                id="hero-video-fit"
+                name="fit"
                 value={videoSettings.fit}
                 onChange={(e) => setVideoSettings((prev) => ({ ...prev, fit: e.target.value }))}
               >
@@ -279,8 +287,10 @@ const HeroMedia = () => {
               </select>
             </div>
             <div className="form-group">
-              <label>Video Width on Desktop: <strong>{videoSettings.widthPct}%</strong></label>
+              <label htmlFor="hero-video-width">Video Width on Desktop: <strong>{videoSettings.widthPct}%</strong></label>
               <input
+                id="hero-video-width"
+                name="widthPct"
                 type="range"
                 min="55"
                 max="100"
@@ -292,8 +302,10 @@ const HeroMedia = () => {
 
           <div className="form-row">
             <div className="form-group">
-              <label>Zoom Scale: <strong>{Math.round(videoSettings.zoom * 100)}%</strong></label>
+              <label htmlFor="hero-video-zoom">Zoom Scale: <strong>{Math.round(videoSettings.zoom * 100)}%</strong></label>
               <input
+                id="hero-video-zoom"
+                name="zoom"
                 type="range"
                 min="0.6"
                 max="1.5"
@@ -303,11 +315,13 @@ const HeroMedia = () => {
               />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="hero-video-pos-x">
                 Focus Position — Horizontal: <strong>{videoSettings.positionX}%</strong> &middot; Vertical: <strong>{videoSettings.positionY}%</strong>
               </label>
               <div style={{ display: 'flex', gap: '10px' }}>
                 <input
+                  id="hero-video-pos-x"
+                  name="positionX"
                   type="range"
                   min="0"
                   max="100"
@@ -316,12 +330,15 @@ const HeroMedia = () => {
                   title="Horizontal position"
                 />
                 <input
+                  id="hero-video-pos-y"
+                  name="positionY"
                   type="range"
                   min="0"
                   max="100"
                   value={videoSettings.positionY}
                   onChange={(e) => setVideoSettings((prev) => ({ ...prev, positionY: Number(e.target.value) }))}
                   title="Vertical position"
+                  aria-label="Vertical position"
                 />
               </div>
             </div>

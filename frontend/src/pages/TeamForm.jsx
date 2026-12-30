@@ -71,7 +71,8 @@ const TeamForm = () => {
             <input 
               id="pname" 
               name="parentName"
-              type="text" 
+              type="text"
+              autoComplete="name"
               required
               value={formData.parentName}
               onChange={handleChange}
@@ -83,6 +84,7 @@ const TeamForm = () => {
               id="school" 
               name="schoolName"
               type="text"
+              autoComplete="organization"
               value={formData.schoolName}
               onChange={handleChange}
             />
@@ -93,6 +95,7 @@ const TeamForm = () => {
               id="city" 
               name="city"
               type="text"
+              autoComplete="address-level2"
               value={formData.city}
               onChange={handleChange}
             />
@@ -103,6 +106,7 @@ const TeamForm = () => {
               id="phone" 
               name="phone"
               type="tel"
+              autoComplete="tel"
               required
               value={formData.phone}
               onChange={handleChange}
@@ -114,6 +118,7 @@ const TeamForm = () => {
               id="email" 
               name="email"
               type="email"
+              autoComplete="email"
               required
               value={formData.email}
               onChange={handleChange}
@@ -124,6 +129,7 @@ const TeamForm = () => {
             <select 
               id="area" 
               name="areaOfInterest"
+              autoComplete="off"
               value={formData.areaOfInterest}
               onChange={handleChange}
             >
@@ -141,6 +147,7 @@ const TeamForm = () => {
               id="msg" 
               name="message"
               rows="3"
+              autoComplete="off"
               value={formData.message}
               onChange={handleChange}
             ></textarea>

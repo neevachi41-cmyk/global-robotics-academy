@@ -210,7 +210,10 @@ const Users = () => {
               </p>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <input
+                  id="admin-2fa-code"
+                  name="twoFaCode"
                   type="text"
+                  autoComplete="one-time-code"
                   placeholder="Enter 6-digit code"
                   value={twoFaCode}
                   onChange={(e) => setTwoFaCode(e.target.value)}
@@ -246,7 +249,10 @@ const Users = () => {
         {me?.twoFactorEnabled && (
           <form onSubmit={handleDisable2FA} style={{ marginTop: '14px', display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
             <input
+              id="admin-2fa-disable-password"
+              name="disablePassword"
               type="password"
+              autoComplete="current-password"
               placeholder="Current password to disable 2FA"
               value={disablePassword}
               onChange={(e) => setDisablePassword(e.target.value)}
@@ -311,30 +317,36 @@ const Users = () => {
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label>Username *</label>
+                <label htmlFor="admin-user-username">Username *</label>
                 <input
+                  id="admin-user-username"
                   type="text"
                   name="username"
+                  autoComplete="username"
                   value={formData.username}
                   onChange={handleChange}
                   required
                 />
               </div>
               <div className="form-group">
-                <label>Email *</label>
+                <label htmlFor="admin-user-email">Email *</label>
                 <input
+                  id="admin-user-email"
                   type="email"
                   name="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   required
                 />
               </div>
               <div className="form-group">
-                <label>Password {editingItem ? '(leave blank to keep current)' : '*'}</label>
+                <label htmlFor="admin-user-password">Password {editingItem ? '(leave blank to keep current)' : '*'}</label>
                 <input
+                  id="admin-user-password"
                   type="password"
                   name="password"
+                  autoComplete="new-password"
                   value={formData.password}
                   onChange={handleChange}
                   required={!editingItem}
@@ -342,9 +354,11 @@ const Users = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Role *</label>
+                <label htmlFor="admin-user-role">Role *</label>
                 <select
+                  id="admin-user-role"
                   name="role"
+                  autoComplete="off"
                   value={formData.role}
                   onChange={handleChange}
                   required

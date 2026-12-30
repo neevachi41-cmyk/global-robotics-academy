@@ -73,6 +73,7 @@ const Contact = () => {
                 type="text"
                 id="parentName"
                 name="parentName"
+                autoComplete="name"
                 value={formData.parentName}
                 onChange={handleChange}
                 required
@@ -85,6 +86,7 @@ const Contact = () => {
                 type="text"
                 id="schoolName"
                 name="schoolName"
+                autoComplete="organization"
                 value={formData.schoolName}
                 onChange={handleChange}
               />
@@ -96,6 +98,7 @@ const Contact = () => {
                 type="text"
                 id="city"
                 name="city"
+                autoComplete="address-level2"
                 value={formData.city}
                 onChange={handleChange}
               />
@@ -107,6 +110,7 @@ const Contact = () => {
                 type="tel"
                 id="phone"
                 name="phone"
+                autoComplete="tel"
                 value={formData.phone}
                 onChange={handleChange}
                 required
@@ -119,6 +123,7 @@ const Contact = () => {
                 type="email"
                 id="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 required
@@ -130,6 +135,7 @@ const Contact = () => {
               <select
                 id="areaOfInterest"
                 name="areaOfInterest"
+                autoComplete="off"
                 value={formData.areaOfInterest}
                 onChange={handleChange}
               >
@@ -147,6 +153,7 @@ const Contact = () => {
               <textarea
                 id="message"
                 name="message"
+                autoComplete="off"
                 value={formData.message}
                 onChange={handleChange}
                 rows="4"

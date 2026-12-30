@@ -225,27 +225,31 @@ const Slideshows = () => {
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label>Slideshow Section *</label>
-                <select name="section" value={formData.section} onChange={handleChange} required>
+                <label htmlFor="slide-section">Slideshow Section *</label>
+                <select id="slide-section" name="section" autoComplete="off" value={formData.section} onChange={handleChange} required>
                   <option value="hero">Hero Slideshow (Home)</option>
                   <option value="momentum">Stats Slideshow (Home)</option>
                 </select>
               </div>
               <div className="form-group">
-                <label>Title / Caption</label>
+                <label htmlFor="slide-title">Title / Caption</label>
                 <input
+                  id="slide-title"
                   type="text"
                   name="title"
+                  autoComplete="off"
                   value={formData.title}
                   onChange={handleChange}
                   placeholder="e.g., Robot Competition 1"
                 />
               </div>
               <div className="form-group">
-                <label>Image Alt Text</label>
+                <label htmlFor="slide-alt">Image Alt Text</label>
                 <input
+                  id="slide-alt"
                   type="text"
                   name="alt"
+                  autoComplete="off"
                   value={formData.alt}
                   onChange={handleChange}
                   placeholder="Accessible description of image"
@@ -259,18 +263,21 @@ const Slideshows = () => {
               />
               <div className="form-row">
                 <div className="form-group">
-                  <label>Order</label>
+                  <label htmlFor="slide-order">Order</label>
                   <input
+                    id="slide-order"
                     type="number"
                     name="order"
+                    autoComplete="off"
                     value={formData.order}
                     onChange={handleChange}
                     min="0"
                   />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
+                  <label htmlFor="slide-active">
                     <input
+                      id="slide-active"
                       type="checkbox"
                       name="isActive"
                       checked={formData.isActive}

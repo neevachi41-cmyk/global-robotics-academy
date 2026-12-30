@@ -231,9 +231,12 @@ const Navbar = () => {
               </button>
               <input
                 ref={searchInputRef}
+                id="gra-nav-search"
+                name="search"
                 type="text"
                 className="gra-nav-search-input"
                 placeholder="Search Arduino, Drone, 1:1..."
+                autoComplete="off"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => {

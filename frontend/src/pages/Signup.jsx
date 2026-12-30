@@ -102,6 +102,7 @@ const Signup = () => {
                 type="text"
                 id="name"
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Student or Parent Name"
@@ -115,6 +116,7 @@ const Signup = () => {
                 type="email"
                 id="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="your@email.com"
@@ -128,6 +130,7 @@ const Signup = () => {
                 type="tel"
                 id="phone"
                 name="phone"
+                autoComplete="tel"
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="+91 98765 43210"
@@ -140,6 +143,7 @@ const Signup = () => {
                 type="text"
                 id="city"
                 name="city"
+                autoComplete="address-level2"
                 value={formData.city}
                 onChange={handleChange}
                 placeholder="Mumbai, Pune, Bengaluru..."
@@ -152,6 +156,7 @@ const Signup = () => {
                 type="password"
                 id="password"
                 name="password"
+                autoComplete="new-password"
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="Minimum 6 characters"
@@ -166,6 +171,7 @@ const Signup = () => {
                 type="password"
                 id="confirmPassword"
                 name="confirmPassword"
+                autoComplete="new-password"
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 placeholder="••••••••"
@@ -175,8 +181,8 @@ const Signup = () => {
             </div>
 
             <div className="form-options">
-              <label className="checkbox-label">
-                <input type="checkbox" required />
+              <label className="checkbox-label" htmlFor="agreeTerms">
+                <input type="checkbox" id="agreeTerms" name="agreeTerms" required />
                 <span>
                   I agree to the <Link to="/terms-and-conditions">terms and conditions</Link>
                 </span>

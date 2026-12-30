@@ -471,6 +471,8 @@ const Profile = () => {
                                   className={`profile-phase-row ${checked ? 'is-checked' : ''}`}
                                 >
                                   <input
+                                    id={`pf-phase-${course.programSlug}-${idx}`}
+                                    name={`phase-${course.programSlug}-${idx}`}
                                     type="checkbox"
                                     checked={checked}
                                     disabled={busyCourseSlug === course.programSlug}
@@ -512,7 +514,9 @@ const Profile = () => {
                     <label htmlFor="pf-name">Student Full Name</label>
                     <input
                       id="pf-name"
+                      name="name"
                       type="text"
+                      autoComplete="name"
                       value={formData.name}
                       onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
                       required
@@ -522,7 +526,9 @@ const Profile = () => {
                     <label htmlFor="pf-email">Email Address</label>
                     <input
                       id="pf-email"
+                      name="email"
                       type="email"
+                      autoComplete="email"
                       value={profile?.email || ''}
                       disabled
                     />
@@ -531,7 +537,9 @@ const Profile = () => {
                     <label htmlFor="pf-phone">Phone / WhatsApp Number</label>
                     <input
                       id="pf-phone"
+                      name="phone"
                       type="tel"
+                      autoComplete="tel"
                       placeholder="+91 98765 43210"
                       value={formData.phone}
                       onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
@@ -541,7 +549,9 @@ const Profile = () => {
                     <label htmlFor="pf-city">City</label>
                     <input
                       id="pf-city"
+                      name="city"
                       type="text"
+                      autoComplete="address-level2"
                       placeholder="Mumbai, Pune, Delhi..."
                       value={formData.city}
                       onChange={(e) => setFormData((p) => ({ ...p, city: e.target.value }))}
@@ -551,7 +561,9 @@ const Profile = () => {
                     <label htmlFor="pf-school">School / College Name</label>
                     <input
                       id="pf-school"
+                      name="school"
                       type="text"
+                      autoComplete="organization"
                       placeholder="Enter school or college name"
                       value={formData.school}
                       onChange={(e) => setFormData((p) => ({ ...p, school: e.target.value }))}
@@ -561,7 +573,9 @@ const Profile = () => {
                     <label htmlFor="pf-grade">Class / Grade / Age Group</label>
                     <input
                       id="pf-grade"
+                      name="grade"
                       type="text"
+                      autoComplete="off"
                       placeholder="e.g., Grade 8 / Engineering 1st Year"
                       value={formData.grade}
                       onChange={(e) => setFormData((p) => ({ ...p, grade: e.target.value }))}
@@ -571,7 +585,9 @@ const Profile = () => {
                     <label htmlFor="pf-parent">Parent / Guardian Name</label>
                     <input
                       id="pf-parent"
+                      name="parentName"
                       type="text"
+                      autoComplete="name"
                       placeholder="Parent or guardian full name"
                       value={formData.parentName}
                       onChange={(e) => setFormData((p) => ({ ...p, parentName: e.target.value }))}
@@ -581,7 +597,9 @@ const Profile = () => {
                     <label htmlFor="pf-bio">Robotics Interests &amp; Competition Goals</label>
                     <textarea
                       id="pf-bio"
+                      name="bio"
                       rows={3}
+                      autoComplete="off"
                       placeholder="e.g., Interested in Arduino, Drones, WRO 2026..."
                       value={formData.bio}
                       onChange={(e) => setFormData((p) => ({ ...p, bio: e.target.value }))}
@@ -597,7 +615,9 @@ const Profile = () => {
                         <label htmlFor="pf-cur-pwd">Current Password</label>
                         <input
                           id="pf-cur-pwd"
+                          name="currentPassword"
                           type="password"
+                          autoComplete="current-password"
                           placeholder="Leave blank to keep unchanged"
                           value={formData.currentPassword}
                           onChange={(e) =>
@@ -609,7 +629,9 @@ const Profile = () => {
                         <label htmlFor="pf-new-pwd">New Password</label>
                         <input
                           id="pf-new-pwd"
+                          name="newPassword"
                           type="password"
+                          autoComplete="new-password"
                           minLength={6}
                           placeholder="Minimum 6 characters"
                           value={formData.newPassword}

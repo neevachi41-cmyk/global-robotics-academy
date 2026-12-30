@@ -350,32 +350,44 @@ const CourseDetail = () => {
                 ) : (
                   <form onSubmit={handleSubmit} className="cd-enquiry-form">
                     <input
+                      id="cd-enquiry-parentName"
                       type="text"
                       name="parentName"
+                      aria-label="Student or Parent Name"
+                      autoComplete="name"
                       placeholder="Student / Parent Name *"
                       value={formData.parentName}
                       onChange={handleChange}
                       required
                     />
                     <input
+                      id="cd-enquiry-phone"
                       type="tel"
                       name="phone"
+                      aria-label="Phone or WhatsApp Number"
+                      autoComplete="tel"
                       placeholder="Phone / WhatsApp Number *"
                       value={formData.phone}
                       onChange={handleChange}
                       required
                     />
                     <input
+                      id="cd-enquiry-email"
                       type="email"
                       name="email"
+                      aria-label="Email Address"
+                      autoComplete="email"
                       placeholder="Email Address *"
                       value={formData.email}
                       onChange={handleChange}
                       required
                     />
                     <input
+                      id="cd-enquiry-city"
                       type="text"
                       name="city"
+                      aria-label="City or School Name"
+                      autoComplete="address-level2"
                       placeholder="City / School Name (Optional)"
                       value={formData.city}
                       onChange={handleChange}

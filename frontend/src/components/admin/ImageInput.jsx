@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 
 /**
  * Resize and encode an uploaded image file to a compact WebP Data URL
@@ -32,6 +32,7 @@ function compressImageFile(file, maxDimension = 1200) {
 }
 
 const ImageInput = ({ label = 'Image', value = '', onChange, required = false, placeholder = 'https://... or /image.png' }) => {
+  const inputId = useId();
   const fileInputRef = useRef(null);
   const [processing, setProcessing] = useState(false);
 
@@ -54,10 +55,13 @@ const ImageInput = ({ label = 'Image', value = '', onChange, required = false, p
 
   return (
     <div className="form-group">
-      <label>{label}{required ? ' *' : ''}</label>
+      <label htmlFor={`${inputId}-url`}>{label}{required ? ' *' : ''}</label>
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
         <input
+          id={`${inputId}-url`}
+          name="imageUrl"
           type="text"
+          autoComplete="off"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
@@ -66,8 +70,11 @@ const ImageInput = ({ label = 'Image', value = '', onChange, required = false, p
         />
         <input
           ref={fileInputRef}
+          id={`${inputId}-file`}
+          name="imageFile"
           type="file"
           accept="image/*"
+          aria-label={`Upload ${label}`}
           onChange={handleFileChange}
           style={{ display: 'none' }}
         />

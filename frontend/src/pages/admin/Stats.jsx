@@ -372,10 +372,12 @@ const Stats = () => {
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label>Number / Value *</label>
+                <label htmlFor="stat-number">Number / Value *</label>
                 <input
+                  id="stat-number"
                   type="text"
                   name="number"
+                  autoComplete="off"
                   value={formData.number}
                   onChange={handleChange}
                   placeholder="e.g., 5,000+"
@@ -383,10 +385,12 @@ const Stats = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Label *</label>
+                <label htmlFor="stat-label">Label *</label>
                 <input
+                  id="stat-label"
                   type="text"
                   name="label"
+                  autoComplete="off"
                   value={formData.label}
                   onChange={handleChange}
                   placeholder="e.g., Students Trained"
@@ -395,7 +399,7 @@ const Stats = () => {
               </div>
 
               <div className="form-group">
-                <label>Live Stat Box Preview</label>
+                <span className="form-label-heading" style={{ display: 'block', fontWeight: 600, marginBottom: '6px' }}>Live Stat Box Preview</span>
                 <div
                   style={{
                     display: 'flex',
@@ -456,18 +460,21 @@ const Stats = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Order</label>
+                  <label htmlFor="stat-order">Order</label>
                   <input
+                    id="stat-order"
                     type="number"
                     name="order"
+                    autoComplete="off"
                     value={formData.order}
                     onChange={handleChange}
                     min="1"
                   />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
+                  <label htmlFor="stat-active">
                     <input
+                      id="stat-active"
                       type="checkbox"
                       name="isActive"
                       checked={formData.isActive}

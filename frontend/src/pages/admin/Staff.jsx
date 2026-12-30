@@ -219,8 +219,11 @@ const Staff = () => {
       {/* Hidden quick-upload file input for table rows */}
       <input
         ref={rowFileInputRef}
+        id="staff-row-file"
+        name="staffRowFile"
         type="file"
         accept="image/*"
+        aria-label="Quick upload photo"
         style={{ display: 'none' }}
         onChange={handleQuickRowFileChange}
       />
@@ -392,30 +395,35 @@ const Staff = () => {
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label>Full Name *</label>
-                <input type="text" name="name" value={formData.name} onChange={handleChange} required />
+                <label htmlFor="staff-name">Full Name *</label>
+                <input id="staff-name" type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required />
               </div>
               <div className="form-group">
-                <label>Role / Designation</label>
+                <label htmlFor="staff-role">Role / Designation</label>
                 <input
+                  id="staff-role"
                   type="text"
                   name="role"
+                  autoComplete="organization-title"
                   value={formData.role}
                   onChange={handleChange}
                   placeholder="e.g., Founder & Robotics Mentor"
                 />
               </div>
               <div className="form-group">
-                <label>Short Bio</label>
-                <textarea name="bio" rows={3} value={formData.bio} onChange={handleChange} />
+                <label htmlFor="staff-bio">Short Bio</label>
+                <textarea id="staff-bio" name="bio" autoComplete="off" rows={3} value={formData.bio} onChange={handleChange} />
               </div>
 
               <div className="form-group">
-                <label>Photo</label>
+                <label htmlFor="staff-image-url">Photo</label>
                 <input
                   ref={modalFileInputRef}
+                  id="staff-modal-file"
+                  name="staffModalFile"
                   type="file"
                   accept="image/*"
+                  aria-label="Upload person photo"
                   style={{ display: 'none' }}
                   onChange={handleModalFileChange}
                 />
@@ -485,8 +493,10 @@ const Staff = () => {
                 </div>
 
                 <input
+                  id="staff-image-url"
                   type="text"
                   name="imageUrl"
+                  autoComplete="off"
                   value={formData.imageUrl}
                   onChange={handleChange}
                   placeholder="/staff-photo.jpg or paste image URL"
@@ -495,12 +505,13 @@ const Staff = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Order</label>
-                  <input type="number" name="order" value={formData.order} onChange={handleChange} min="0" />
+                  <label htmlFor="staff-order">Order</label>
+                  <input id="staff-order" type="number" name="order" autoComplete="off" value={formData.order} onChange={handleChange} min="0" />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
+                  <label htmlFor="staff-active">
                     <input
+                      id="staff-active"
                       type="checkbox"
                       name="isActive"
                       checked={formData.isActive}

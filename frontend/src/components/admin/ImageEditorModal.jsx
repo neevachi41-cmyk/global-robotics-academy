@@ -726,8 +726,11 @@ const ImageEditorModal = ({
             </span>
             <input
               ref={fallbackFileInputRef}
+              id="iem-reupload-file"
+              name="iemReuploadFile"
               type="file"
               accept="image/*"
+              aria-label="Re-upload image file"
               onChange={handleReplacementFile}
               style={{ display: 'none' }}
             />
@@ -833,6 +836,8 @@ const ImageEditorModal = ({
                   −
                 </button>
                 <input
+                  id="iem-zoom-range"
+                  name="zoom"
                   type="range"
                   className="iem-slider"
                   min={MIN_ZOOM}

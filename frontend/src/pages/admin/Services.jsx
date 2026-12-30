@@ -320,8 +320,11 @@ const AdminServices = () => {
       {/* Hidden file input for quick row "Change Image" action */}
       <input
         ref={rowFileInputRef}
+        id="srv-row-file"
+        name="serviceRowFile"
         type="file"
         accept="image/*"
+        aria-label="Quick upload service image"
         onChange={handleQuickRowFileChange}
         style={{ display: 'none' }}
       />
@@ -554,10 +557,12 @@ const AdminServices = () => {
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-row">
                 <div className="form-group">
-                  <label>Box Title *</label>
+                  <label htmlFor="srv-title">Box Title *</label>
                   <input
+                    id="srv-title"
                     type="text"
                     name="title"
+                    autoComplete="off"
                     value={formData.title}
                     onChange={handleChange}
                     placeholder="e.g., Society Residential Program"
@@ -565,10 +570,12 @@ const AdminServices = () => {
                   />
                 </div>
                 <div className="form-group">
-                  <label>Badge / Subtitle (Optional)</label>
+                  <label htmlFor="srv-subtitle">Badge / Subtitle (Optional)</label>
                   <input
+                    id="srv-subtitle"
                     type="text"
                     name="subtitle"
+                    autoComplete="off"
                     value={formData.subtitle}
                     onChange={handleChange}
                     placeholder="e.g., Popular / Ages 7-16"
@@ -586,7 +593,7 @@ const AdminServices = () => {
                   padding: '16px',
                 }}
               >
-                <label style={{ marginBottom: '10px' }}>Service Box Image / Icon</label>
+                <label htmlFor="srv-image-url" style={{ marginBottom: '10px' }}>Service Box Image / Icon</label>
 
                 <div
                   style={{
@@ -636,8 +643,11 @@ const AdminServices = () => {
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', flex: 1 }}>
                     <input
                       ref={modalFileInputRef}
+                      id="srv-modal-file"
+                      name="serviceModalFile"
                       type="file"
                       accept="image/*"
+                      aria-label="Upload service image"
                       onChange={handleModalFileUpload}
                       style={{ display: 'none' }}
                     />
@@ -696,7 +706,10 @@ const AdminServices = () => {
                 </div>
 
                 <input
+                  id="srv-image-url"
+                  name="image"
                   type="text"
+                  autoComplete="off"
                   value={formData.image.startsWith('data:') ? '' : formData.image}
                   onChange={(e) => setFormData((prev) => ({ ...prev, image: e.target.value }))}
                   placeholder={
@@ -747,9 +760,11 @@ const AdminServices = () => {
               </div>
 
               <div className="form-group">
-                <label>Short Description / Tagline (Optional)</label>
+                <label htmlFor="srv-description">Short Description / Tagline (Optional)</label>
                 <textarea
+                  id="srv-description"
                   name="description"
+                  autoComplete="off"
                   rows={2}
                   value={formData.description}
                   onChange={handleChange}
@@ -758,9 +773,11 @@ const AdminServices = () => {
               </div>
 
               <div className="form-group">
-                <label>Bullet Highlights (Optional — one per line)</label>
+                <label htmlFor="srv-bullets">Bullet Highlights (Optional — one per line)</label>
                 <textarea
+                  id="srv-bullets"
                   name="bulletsText"
+                  autoComplete="off"
                   rows={2}
                   value={formData.bulletsText}
                   onChange={handleChange}
@@ -770,10 +787,12 @@ const AdminServices = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Target Link / Route *</label>
+                  <label htmlFor="srv-link">Target Link / Route *</label>
                   <input
+                    id="srv-link"
                     type="text"
                     name="link"
+                    autoComplete="off"
                     value={formData.link}
                     onChange={handleChange}
                     placeholder="/society-program or /competitions"
@@ -781,10 +800,12 @@ const AdminServices = () => {
                   />
                 </div>
                 <div className="form-group">
-                  <label>CTA Label (Optional)</label>
+                  <label htmlFor="srv-cta">CTA Label (Optional)</label>
                   <input
+                    id="srv-cta"
                     type="text"
                     name="ctaText"
+                    autoComplete="off"
                     value={formData.ctaText}
                     onChange={handleChange}
                     placeholder="e.g., Explore →"
@@ -794,9 +815,11 @@ const AdminServices = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Hub Position Slot</label>
+                  <label htmlFor="srv-slot">Hub Position Slot</label>
                   <select
+                    id="srv-slot"
                     name="positionClass"
+                    autoComplete="off"
                     value={formData.positionClass}
                     onChange={handleChange}
                   >
@@ -811,18 +834,21 @@ const AdminServices = () => {
 
                 <div className="form-row" style={{ alignItems: 'center' }}>
                   <div className="form-group">
-                    <label>Order</label>
+                    <label htmlFor="srv-order">Order</label>
                     <input
+                      id="srv-order"
                       type="number"
                       name="order"
+                      autoComplete="off"
                       value={formData.order}
                       onChange={handleChange}
                       min="0"
                     />
                   </div>
                   <div className="form-group checkbox-group" style={{ marginTop: '18px' }}>
-                    <label>
+                    <label htmlFor="srv-active">
                       <input
+                        id="srv-active"
                         type="checkbox"
                         name="isActive"
                         checked={formData.isActive}

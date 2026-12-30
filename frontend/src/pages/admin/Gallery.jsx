@@ -443,6 +443,8 @@ const Gallery = () => {
         <h2>Our Impact & Gallery Boxes ({filteredItems.length})</h2>
         <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
           <select
+            id="gal-filter-category"
+            name="filterCategory"
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
             aria-label="Filter by category"
@@ -458,9 +460,12 @@ const Gallery = () => {
 
           <input
             ref={bulkFileInputRef}
+            id="gal-bulk-file"
+            name="bulkPhotos"
             type="file"
             accept="image/*"
             multiple
+            aria-label="Bulk upload gallery photos"
             onChange={handleBulkFilesSelect}
             style={{ display: 'none' }}
           />
@@ -600,19 +605,23 @@ const Gallery = () => {
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label>Title *</label>
+                <label htmlFor="gal-title">Title *</label>
                 <input
+                  id="gal-title"
                   type="text"
                   name="title"
+                  autoComplete="off"
                   value={formData.title}
                   onChange={handleChange}
                   required
                 />
               </div>
               <div className="form-group">
-                <label>Description *</label>
+                <label htmlFor="gal-desc">Description *</label>
                 <textarea
+                  id="gal-desc"
                   name="description"
+                  autoComplete="off"
                   value={formData.description}
                   onChange={handleChange}
                   required
@@ -620,9 +629,11 @@ const Gallery = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Category *</label>
+                <label htmlFor="gal-category">Category *</label>
                 <select
+                  id="gal-category"
                   name="category"
+                  autoComplete="off"
                   value={formData.category}
                   onChange={handleChange}
                   required
@@ -635,9 +646,11 @@ const Gallery = () => {
                 </select>
               </div>
               <div className="form-group">
-                <label>Type *</label>
+                <label htmlFor="gal-type">Type *</label>
                 <select
+                  id="gal-type"
                   name="type"
+                  autoComplete="off"
                   value={formData.type}
                   onChange={handleChange}
                   required
@@ -649,7 +662,7 @@ const Gallery = () => {
 
               {formData.type === 'image' && (
                 <div className="form-group">
-                  <label>Gallery Image *</label>
+                  <label htmlFor="gal-image-url">Gallery Image *</label>
                   <div
                     style={{
                       display: 'flex',
@@ -659,7 +672,10 @@ const Gallery = () => {
                     }}
                   >
                     <input
+                      id="gal-image-url"
+                      name="imageUrl"
                       type="text"
+                      autoComplete="off"
                       value={formData.imageUrl}
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, imageUrl: e.target.value }))
@@ -669,8 +685,11 @@ const Gallery = () => {
                     />
                     <input
                       ref={modalFileInputRef}
+                      id="gal-modal-file"
+                      name="galleryImageFile"
                       type="file"
                       accept="image/*"
+                      aria-label="Upload gallery image file"
                       onChange={handleModalFileSelect}
                       style={{ display: 'none' }}
                     />
@@ -772,10 +791,12 @@ const Gallery = () => {
 
               {formData.type === 'video' && (
                 <div className="form-group">
-                  <label>Video URL</label>
+                  <label htmlFor="gal-video-url">Video URL</label>
                   <input
+                    id="gal-video-url"
                     type="url"
                     name="videoUrl"
+                    autoComplete="url"
                     value={formData.videoUrl}
                     onChange={handleChange}
                     placeholder="https://youtube.com/watch?v=..."
@@ -785,18 +806,21 @@ const Gallery = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Order</label>
+                  <label htmlFor="gal-order">Order</label>
                   <input
+                    id="gal-order"
                     type="number"
                     name="order"
+                    autoComplete="off"
                     value={formData.order}
                     onChange={handleChange}
                     min="0"
                   />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
+                  <label htmlFor="gal-active">
                     <input
+                      id="gal-active"
                       type="checkbox"
                       name="isActive"
                       checked={formData.isActive}

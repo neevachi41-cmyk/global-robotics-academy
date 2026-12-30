@@ -168,19 +168,23 @@ const Competitions = () => {
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label>Name *</label>
+                <label htmlFor="comp-name">Name *</label>
                 <input
+                  id="comp-name"
                   type="text"
                   name="name"
+                  autoComplete="off"
                   value={formData.name}
                   onChange={handleChange}
                   required
                 />
               </div>
               <div className="form-group">
-                <label>One-Line Description *</label>
+                <label htmlFor="comp-desc">One-Line Description *</label>
                 <textarea
+                  id="comp-desc"
                   name="description"
+                  autoComplete="off"
                   value={formData.description}
                   onChange={handleChange}
                   required
@@ -194,19 +198,23 @@ const Competitions = () => {
                 placeholder="/technoxian.jpg or upload logo"
               />
               <div className="form-group">
-                <label>Official Website URL</label>
+                <label htmlFor="comp-url">Official Website URL</label>
                 <input
+                  id="comp-url"
                   type="url"
                   name="officialUrl"
+                  autoComplete="url"
                   value={formData.officialUrl}
                   onChange={handleChange}
                   placeholder="https://www.technoxian.com"
                 />
               </div>
               <div className="form-group">
-                <label>Category *</label>
+                <label htmlFor="comp-cat">Category *</label>
                 <select
+                  id="comp-cat"
                   name="category"
+                  autoComplete="off"
                   value={formData.category}
                   onChange={handleChange}
                   required
@@ -221,18 +229,21 @@ const Competitions = () => {
               </div>
               <div className="form-row">
                 <div className="form-group">
-                  <label>Order</label>
+                  <label htmlFor="comp-order">Order</label>
                   <input
+                    id="comp-order"
                     type="number"
                     name="order"
+                    autoComplete="off"
                     value={formData.order}
                     onChange={handleChange}
                     min="0"
                   />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
+                  <label htmlFor="comp-active">
                     <input
+                      id="comp-active"
                       type="checkbox"
                       name="isActive"
                       checked={formData.isActive}

@@ -92,6 +92,7 @@ const Login = () => {
                 type="email"
                 id="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="your@email.com"
@@ -105,6 +106,7 @@ const Login = () => {
                 type="password"
                 id="password"
                 name="password"
+                autoComplete="current-password"
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="••••••••"
@@ -113,8 +115,8 @@ const Login = () => {
             </div>
 
             <div className="form-options">
-              <label className="checkbox-label">
-                <input type="checkbox" />
+              <label className="checkbox-label" htmlFor="rememberMe">
+                <input type="checkbox" id="rememberMe" name="rememberMe" />
                 <span>Remember me</span>
               </label>
               <Link to="/forgot-password" className="forgot-link">Forgot password?</Link>

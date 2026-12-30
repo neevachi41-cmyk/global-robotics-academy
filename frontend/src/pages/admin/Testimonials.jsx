@@ -295,25 +295,29 @@ const Testimonials = () => {
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label>Person Name *</label>
-                <input type="text" name="name" value={formData.name} onChange={handleChange} required />
+                <label htmlFor="test-name">Person Name *</label>
+                <input id="test-name" type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required />
               </div>
               <div className="form-group">
-                <label>Role / Institution</label>
+                <label htmlFor="test-role">Role / Institution</label>
                 <input
+                  id="test-role"
                   type="text"
                   name="role"
+                  autoComplete="organization-title"
                   value={formData.role}
                   onChange={handleChange}
                   placeholder="e.g., Principal, Parent, Student"
                 />
               </div>
               <div className="form-group">
-                <label>
+                <label htmlFor="test-quote">
                   {formData.videoUrl.trim() ? 'Quote / Caption (Optional with video)' : 'Quote *'}
                 </label>
                 <textarea
+                  id="test-quote"
                   name="quote"
+                  autoComplete="off"
                   rows={3}
                   value={formData.quote}
                   onChange={handleChange}
@@ -323,11 +327,13 @@ const Testimonials = () => {
               </div>
 
               <div className="form-group">
-                <label>Review Video (Optional)</label>
+                <label htmlFor="test-video-url">Review Video (Optional)</label>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                   <input
+                    id="test-video-url"
                     type="text"
                     name="videoUrl"
+                    autoComplete="off"
                     value={isDataVideo ? '' : formData.videoUrl}
                     onChange={handleChange}
                     placeholder={
@@ -339,8 +345,11 @@ const Testimonials = () => {
                   />
                   <input
                     ref={videoFileInputRef}
+                    id="test-video-file"
+                    name="videoFile"
                     type="file"
                     accept="video/*"
+                    aria-label="Upload Review Video"
                     onChange={handleVideoFileChange}
                     style={{ display: 'none' }}
                   />
@@ -425,12 +434,12 @@ const Testimonials = () => {
               />
               <div className="form-row">
                 <div className="form-group">
-                  <label>Order</label>
-                  <input type="number" name="order" value={formData.order} onChange={handleChange} min="0" />
+                  <label htmlFor="test-order">Order</label>
+                  <input id="test-order" type="number" name="order" autoComplete="off" value={formData.order} onChange={handleChange} min="0" />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
-                    <input type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} />
+                  <label htmlFor="test-active">
+                    <input id="test-active" type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} />
                     Active
                   </label>
                 </div>

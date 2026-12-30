@@ -166,6 +166,7 @@ const DemoLectureForm = ({
               id={`${id}-name`}
               type="text"
               name="name"
+              autoComplete="name"
               placeholder="Your full name"
               value={formData.name}
               onChange={handleChange}
@@ -181,6 +182,7 @@ const DemoLectureForm = ({
               id={`${id}-email`}
               type="email"
               name="email"
+              autoComplete="email"
               placeholder="you@example.com"
               value={formData.email}
               onChange={handleChange}
@@ -199,6 +201,7 @@ const DemoLectureForm = ({
               id={`${id}-phone`}
               type="tel"
               name="phone"
+              autoComplete="tel"
               placeholder="Your mobile number"
               value={formData.phone}
               onChange={handleChange}
@@ -213,6 +216,7 @@ const DemoLectureForm = ({
             <select
               id={`${id}-city`}
               name="city"
+              autoComplete="address-level2"
               value={formData.city}
               onChange={handleChange}
               className={fieldErrors.city ? 'gra-input-invalid' : ''}
@@ -236,6 +240,7 @@ const DemoLectureForm = ({
             <select
               id={`${id}-locality`}
               name="locality"
+              autoComplete="off"
               value={formData.locality}
               onChange={handleChange}
               className={fieldErrors.locality ? 'gra-input-invalid' : ''}
@@ -259,6 +264,7 @@ const DemoLectureForm = ({
             <select
               id={`${id}-classType`}
               name="classType"
+              autoComplete="off"
               value={formData.classType}
               onChange={handleChange}
               className={fieldErrors.classType ? 'gra-input-invalid' : ''}
@@ -281,6 +287,7 @@ const DemoLectureForm = ({
             <select
               id={`${id}-grade`}
               name="grade"
+              autoComplete="off"
               value={formData.grade}
               onChange={handleChange}
               className={fieldErrors.grade ? 'gra-input-invalid' : ''}
@@ -302,6 +309,7 @@ const DemoLectureForm = ({
             <select
               id={`${id}-domain`}
               name="domain"
+              autoComplete="off"
               value={formData.domain}
               onChange={handleChange}
             >
@@ -323,6 +331,7 @@ const DemoLectureForm = ({
           <select
             id={`${id}-level`}
             name="level"
+            autoComplete="off"
             value={formData.level}
             onChange={handleChange}
           >
@@ -339,6 +348,7 @@ const DemoLectureForm = ({
           <textarea
             id={`${id}-requirements`}
             name="requirements"
+            autoComplete="off"
             rows="3"
             placeholder="Tell us about your child's interests, goals and preferred timings.."
             value={formData.requirements}

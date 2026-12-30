@@ -430,6 +430,7 @@ const PartnerWithUs = () => {
                         type="text"
                         id="organizationName"
                         name="organizationName"
+                        autoComplete="organization"
                         placeholder="e.g., Delhi Public School / Apex Tech Fest"
                         value={formData.organizationName}
                         onChange={handleChange}
@@ -444,6 +445,7 @@ const PartnerWithUs = () => {
                       <select
                         id="partnershipCategory"
                         name="partnershipCategory"
+                        autoComplete="off"
                         value={formData.partnershipCategory}
                         onChange={handleChange}
                         required
@@ -464,6 +466,7 @@ const PartnerWithUs = () => {
                         type="text"
                         id="contactName"
                         name="contactName"
+                        autoComplete="name"
                         placeholder="Full name"
                         value={formData.contactName}
                         onChange={handleChange}
@@ -477,6 +480,7 @@ const PartnerWithUs = () => {
                         type="text"
                         id="designation"
                         name="designation"
+                        autoComplete="organization-title"
                         placeholder="e.g., Principal, HOD, RWA Secretary, CSR Lead"
                         value={formData.designation}
                         onChange={handleChange}
@@ -491,6 +495,7 @@ const PartnerWithUs = () => {
                         type="email"
                         id="email"
                         name="email"
+                        autoComplete="email"
                         placeholder="you@institution.edu"
                         value={formData.email}
                         onChange={handleChange}
@@ -506,6 +511,7 @@ const PartnerWithUs = () => {
                         type="tel"
                         id="phone"
                         name="phone"
+                        autoComplete="tel"
                         placeholder="+91 98XXXXXXXX"
                         value={formData.phone}
                         onChange={handleChange}
@@ -521,6 +527,7 @@ const PartnerWithUs = () => {
                         type="text"
                         id="cityState"
                         name="cityState"
+                        autoComplete="address-level2"
                         placeholder="e.g., Mumbai, Maharashtra"
                         value={formData.cityState}
                         onChange={handleChange}
@@ -533,6 +540,7 @@ const PartnerWithUs = () => {
                       <select
                         id="audienceSize"
                         name="audienceSize"
+                        autoComplete="off"
                         value={formData.audienceSize}
                         onChange={handleChange}
                       >
@@ -577,6 +585,7 @@ const PartnerWithUs = () => {
                       <textarea
                         id="details"
                         name="details"
+                        autoComplete="off"
                         rows="4"
                         placeholder="Share preferred timeline, grades/departments involved, existing lab facilities, or competition dates..."
                         value={formData.details}

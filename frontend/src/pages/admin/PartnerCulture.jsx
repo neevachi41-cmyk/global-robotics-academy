@@ -178,15 +178,21 @@ const PartnerCulture = () => {
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <input
             ref={addFileInputRef}
+            id="pc-add-file"
+            name="addFile"
             type="file"
             accept="image/*"
+            aria-label="Upload new partner culture image"
             style={{ display: 'none' }}
             onChange={handleAddFileSelected}
           />
           <input
             ref={replaceFileInputRef}
+            id="pc-replace-file"
+            name="replaceFile"
             type="file"
             accept="image/*"
+            aria-label="Replace partner culture image"
             style={{ display: 'none' }}
             onChange={handleReplaceFileSelected}
           />
@@ -234,14 +240,20 @@ const PartnerCulture = () => {
         }}
       >
         <input
+          id="pc-url-input"
+          name="imageUrl"
           type="text"
+          autoComplete="off"
           placeholder="Or paste image URL (e.g. /P 1.jpeg or https://...)"
           value={urlInput}
           onChange={(e) => setUrlInput(e.target.value)}
           style={{ flex: '2 1 240px', padding: '9px 12px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
         />
         <input
+          id="pc-title-input"
+          name="imageTitle"
           type="text"
+          autoComplete="off"
           placeholder="Caption / Alt title (optional)"
           value={titleInput}
           onChange={(e) => setTitleInput(e.target.value)}
@@ -295,7 +307,11 @@ const PartnerCulture = () => {
                 <td>
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <input
+                      id={`pc-row-title-${idx}`}
+                      name={`rowTitle-${idx}`}
                       type="text"
+                      autoComplete="off"
+                      aria-label={`Caption for slide ${idx + 1}`}
                       value={item.title || ''}
                       onChange={(e) => handleTitleChange(idx, e.target.value)}
                       onBlur={handleSaveTitle}

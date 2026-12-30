@@ -346,10 +346,12 @@ const Pathway = () => {
             </div>
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-group">
-                <label>Title *</label>
+                <label htmlFor="pw-title">Title *</label>
                 <input
+                  id="pw-title"
                   type="text"
                   name="title"
+                  autoComplete="off"
                   value={formData.title}
                   onChange={handleChange}
                   placeholder="e.g., LEARN"
@@ -357,9 +359,11 @@ const Pathway = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Description *</label>
+                <label htmlFor="pw-description">Description *</label>
                 <textarea
+                  id="pw-description"
                   name="description"
+                  autoComplete="off"
                   value={formData.description}
                   onChange={handleChange}
                   placeholder="Short description shown inside the box"
@@ -368,10 +372,12 @@ const Pathway = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Phase (Optional)</label>
+                <label htmlFor="pw-phase">Phase (Optional)</label>
                 <input
+                  id="pw-phase"
                   type="text"
                   name="phase"
+                  autoComplete="off"
                   value={formData.phase}
                   onChange={handleChange}
                   placeholder="e.g., FOUNDATION"
@@ -379,18 +385,21 @@ const Pathway = () => {
               </div>
               <div className="form-row">
                 <div className="form-group">
-                  <label>Order</label>
+                  <label htmlFor="pw-order">Order</label>
                   <input
+                    id="pw-order"
                     type="number"
                     name="order"
+                    autoComplete="off"
                     value={formData.order}
                     onChange={handleChange}
                     min="1"
                   />
                 </div>
                 <div className="form-group checkbox-group">
-                  <label>
+                  <label htmlFor="pw-active">
                     <input
+                      id="pw-active"
                       type="checkbox"
                       name="isActive"
                       checked={formData.isActive}
