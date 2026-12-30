@@ -3,13 +3,18 @@ import { Link } from 'react-router-dom';
 import { settingsAPI } from '../services/api';
 
 const DEFAULT_HERO_VIDEO = '/Mix workshops reel.mp4';
+const DEFAULT_VIDEO_SETTINGS = {
+  fit: 'cover',
+  widthPct: 72,
+  zoom: 1,
+  positionX: 50,
+  positionY: 50,
+};
 
 const Hero = () => {
   const videoRef = useRef(null);
-  const [media, setMedia] = useState({
-    heroVideoUrl: DEFAULT_HERO_VIDEO,
-    heroPosterUrl: '/robot_image_1.webp',
-  });
+  const [heroVideoUrl, setHeroVideoUrl] = useState(DEFAULT_HERO_VIDEO);
+  const [videoSettings, setVideoSettings] = useState(DEFAULT_VIDEO_SETTINGS);
 
   useEffect(() => {
     let isMounted = true;
@@ -17,14 +22,14 @@ const Hero = () => {
       .get()
       .then((res) => {
         if (isMounted && res.data) {
-          setMedia({
-            heroVideoUrl: res.data.heroVideoUrl || DEFAULT_HERO_VIDEO,
-            heroPosterUrl: res.data.heroPosterUrl || '/robot_image_1.webp',
-          });
+          setHeroVideoUrl(res.data.heroVideoUrl || DEFAULT_HERO_VIDEO);
+          if (res.data.heroVideoSettings) {
+            setVideoSettings({ ...DEFAULT_VIDEO_SETTINGS, ...res.data.heroVideoSettings });
+          }
         }
       })
       .catch(() => {
-        // Use fallback video/poster settings silently
+        // Use fallback video settings silently
       });
     return () => {
       isMounted = false;
@@ -36,23 +41,34 @@ const Hero = () => {
       videoRef.current.muted = true;
       videoRef.current.defaultMuted = true;
     }
-  }, [media.heroVideoUrl]);
+  }, [heroVideoUrl]);
 
-  const videoSrc = (media.heroVideoUrl && media.heroVideoUrl.trim()) || DEFAULT_HERO_VIDEO;
+  const videoSrc = (heroVideoUrl && heroVideoUrl.trim()) || DEFAULT_HERO_VIDEO;
+  const widthPct = Math.min(100, Math.max(50, Number(videoSettings.widthPct) || 72));
+  const zoom = Math.min(1.6, Math.max(0.6, Number(videoSettings.zoom) || 1));
+  const posX = Math.min(100, Math.max(0, Number(videoSettings.positionX ?? 50)));
+  const posY = Math.min(100, Math.max(0, Number(videoSettings.positionY ?? 50)));
 
   return (
     <section className="hero hero-video-section" id="about">
-      {/* Background Video (strictly muted, looping) */}
+      {/* Background Video Only (strictly muted, looping, no fallback image) */}
       <div className="hero-media-bg" aria-hidden="true">
         <video
           ref={videoRef}
           className="hero-bg-video"
           src={videoSrc}
-          poster={media.heroPosterUrl || '/robot_image_1.webp'}
           autoPlay
           muted
           loop
           playsInline
+          style={{
+            left: `${100 - widthPct}%`,
+            width: `${widthPct}%`,
+            objectFit: videoSettings.fit === 'contain' ? 'contain' : 'cover',
+            objectPosition: `${posX}% ${posY}%`,
+            transform: `scale(${zoom})`,
+            transformOrigin: `${posX}% ${posY}%`,
+          }}
         />
         <div className="hero-bg-overlay" />
       </div>

@@ -6812,8 +6812,8 @@ h1, h2, h3, h4, h5, h6 {
 
   .hero-bg-video,
   .hero-bg-fallback {
-    left: 0;
-    width: 100%;
+    left: 0 !important;
+    width: 100% !important;
   }
 
   .hero-bg-overlay {

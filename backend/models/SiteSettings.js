@@ -14,8 +14,15 @@ const siteSettingsSchema = new mongoose.Schema({
   },
   heroPosterUrl: {
     type: String,
-    default: '/robot_image_1.webp',
+    default: '',
     trim: true,
+  },
+  heroVideoSettings: {
+    fit: { type: String, enum: ['cover', 'contain'], default: 'cover' },
+    widthPct: { type: Number, default: 72 },
+    zoom: { type: Number, default: 1 },
+    positionX: { type: Number, default: 50 },
+    positionY: { type: Number, default: 50 },
   },
   partnerBandImages: {
     type: [

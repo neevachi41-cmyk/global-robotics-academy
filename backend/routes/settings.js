@@ -26,13 +26,14 @@ router.get('/', async (req, res) => {
 
 router.put('/', requireAuth, async (req, res) => {
   try {
-    const { heroVideoUrl, heroPosterUrl, partnerBandImages, featureFlags } = req.body;
+    const { heroVideoUrl, heroPosterUrl, heroVideoSettings, partnerBandImages, featureFlags } = req.body;
     const settings = await SiteSettings.findOneAndUpdate(
       { key: 'main' },
       {
         $set: {
           ...(heroVideoUrl !== undefined ? { heroVideoUrl } : {}),
           ...(heroPosterUrl !== undefined ? { heroPosterUrl } : {}),
+          ...(heroVideoSettings && typeof heroVideoSettings === 'object' ? { heroVideoSettings } : {}),
           ...(Array.isArray(partnerBandImages) ? { partnerBandImages } : {}),
           ...(featureFlags && typeof featureFlags === 'object' ? { featureFlags } : {}),
           updatedAt: Date.now(),
