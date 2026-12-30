@@ -233,7 +233,7 @@ const CourseDetail = () => {
                 setShowDemoModal(true);
               }}
             >
-              Book Free Trial &rarr;
+              Book Free Trial ↗
             </button>
           </div>
           <button
@@ -255,15 +255,32 @@ const CourseDetail = () => {
 
           <div className="cd-hero-grid">
             <div className="cd-hero-copy">
+              <div className="cd-top-fee-strip">
+                <div>
+                  <span className="cd-top-fee-label">Program Fee</span>
+                  <strong className="cd-top-fee-value">{course.price || 'Fee on request'}</strong>
+                </div>
+                <button
+                  type="button"
+                  className="cd-btn-primary cd-btn-reset"
+                  onClick={() => scrollToSection('course-enquiry-form')}
+                >
+                  Enquire ↗
+                </button>
+              </div>
+
               <div className="cd-hero-badges">
                 <span className={`prog-badge ${course.variant === 'advanced' ? 'is-advanced' : ''}`}>
                   {course.badge}
                 </span>
                 <span className="cd-pill">Age group: {course.age}</span>
                 <span className="cd-pill">Duration: {course.duration}</span>
-                <span className="cd-pill cd-rating-pill">
-                  <i className="fa-solid fa-star" aria-hidden="true"></i> {course.rating || '4.9'} ({course.ratingCount || '120+'} reviews)
-                </span>
+                {course.rating && (
+                  <span className="cd-pill cd-rating-pill">
+                    <i className="fa-solid fa-star" aria-hidden="true"></i> {course.rating}
+                    {course.ratingCount ? ` (${course.ratingCount} reviews)` : ''}
+                  </span>
+                )}
               </div>
 
               <h1>{course.title}</h1>
@@ -300,12 +317,12 @@ const CourseDetail = () => {
                   className="cd-btn-primary cd-btn-reset"
                   onClick={() => scrollToSection('course-syllabus')}
                 >
-                  Explore Curriculum &darr;
+                  Explore Curriculum ↗
                 </button>
                 {loggedIn && (
                   purchasedRecord ? (
                     <Link to="/profile" className="cd-btn-outline">
-                      ✓ Enrolled ({purchasedRecord.completionPercent || 0}% Complete) · View in Profile &rarr;
+                      ✓ Enrolled ({purchasedRecord.completionPercent || 0}% Complete) · View in Profile ↗
                     </Link>
                   ) : (
                     <button
@@ -322,7 +339,7 @@ const CourseDetail = () => {
             </div>
 
             {/* Right Column: Illustration + Quick Enquiry Box */}
-            <div className="cd-enquiry-card">
+            <div className="cd-enquiry-card" id="course-enquiry-form">
               <div className="cd-hero-art-box cd-hero-art-compact">
                 <ProgramIllustration kind={course.kind} />
               </div>
@@ -493,70 +510,51 @@ const CourseDetail = () => {
         </div>
       </section>
 
-      {/* 5. Course Photos & Highlights */}
-      <section className="cd-section">
-        <div className="wrap">
-          <span className="cd-kicker">COURSE GALLERY</span>
-          <h2>Photos &amp; Project Highlights</h2>
-          <div className="cd-gallery-grid">
-            {Array.isArray(course.images) && course.images.length > 0 ? (
-              course.images.map((imgItem, idx) => {
+      {/* 5. Course Photos & Highlights (A1: only render when real photos exist) */}
+      {Array.isArray(course.images) && course.images.length > 0 && (
+        <section className="cd-section">
+          <div className="wrap">
+            <span className="cd-kicker">COURSE GALLERY</span>
+            <h2>Photos &amp; Project Highlights</h2>
+            <div className="cd-gallery-grid">
+              {course.images.map((imgItem, idx) => {
                 const imgUrl = typeof imgItem === 'string' ? imgItem : imgItem?.url;
                 const imgDesc = typeof imgItem === 'string' ? '' : imgItem?.description;
+                if (!imgUrl) return null;
                 return (
                   <div key={idx} className="cd-gallery-card">
-                    <img src={imgUrl} alt={imgDesc || `${course.title} highlight ${idx + 1}`} />
+                    <img src={imgUrl} loading="lazy" decoding="async" alt={imgDesc || `${course.title} highlight ${idx + 1}`} />
                     {imgDesc && <p className="cd-gallery-caption">{imgDesc}</p>}
                   </div>
                 );
-              })
-            ) : (
-              <>
-                <div className="cd-gallery-slot">
-                  <i className="fa-regular fa-image" aria-hidden="true"></i>
-                  <span>[PHOTO &mdash; Hands-On Session]</span>
-                </div>
-                <div className="cd-gallery-slot">
-                  <i className="fa-regular fa-image" aria-hidden="true"></i>
-                  <span>[PHOTO &mdash; Student Project Build]</span>
-                </div>
-                <div className="cd-gallery-slot">
-                  <i className="fa-regular fa-image" aria-hidden="true"></i>
-                  <span>[PHOTO &mdash; Mentor Guidance / Showcase]</span>
-                </div>
-              </>
-            )}
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* 6. Meet Your Trainer */}
-      <section className="cd-section">
-        <div className="wrap">
-          <span className="cd-kicker">MEET YOUR TRAINER</span>
-          <h2>Learn from Experienced Robotics Mentors</h2>
-          <div className="cd-trainer-card">
-            <div className="cd-trainer-media">
-              {course.trainer?.photo ? (
-                <img src={course.trainer.photo} alt={course.trainer.name || 'Course Trainer'} />
-              ) : (
-                <div className="cd-trainer-placeholder">
-                  <i className="fa-solid fa-user-tie" aria-hidden="true"></i>
-                  <span>[TRAINER PHOTO]</span>
-                </div>
-              )}
-            </div>
-            <div className="cd-trainer-info">
-              <span className="cd-trainer-role">{course.trainer?.role || 'Competition & STEM Mentor'}</span>
-              <h3>{course.trainer?.name || 'GRA Lead Robotics Mentor'}</h3>
-              <p>
-                {course.trainer?.bio ||
-                  'Experienced robotics engineer and competition mentor guiding students through hands-on builds, debugging, and real-world problem solving.'}
-              </p>
+      {/* 6. Meet Your Trainer (A1: only render photo block when real trainer photo exists) */}
+      {course.trainer?.photo && (
+        <section className="cd-section">
+          <div className="wrap">
+            <span className="cd-kicker">MEET YOUR TRAINER</span>
+            <h2>Learn from experienced robotics mentors</h2>
+            <div className="cd-trainer-card">
+              <div className="cd-trainer-media">
+                <img src={course.trainer.photo} loading="lazy" decoding="async" alt={course.trainer.name || 'Course Trainer'} />
+              </div>
+              <div className="cd-trainer-info">
+                <span className="cd-trainer-role">{course.trainer?.role || 'Competition & STEM Mentor'}</span>
+                <h3>{course.trainer?.name || 'GRA Lead Robotics Mentor'}</h3>
+                <p>
+                  {course.trainer?.bio ||
+                    'Experienced robotics engineer and competition mentor guiding students through hands-on builds, debugging, and real-world problem solving.'}
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 7. Course Hardware Kit */}
       {Array.isArray(course.addonKits) && course.addonKits.length > 0 && (
@@ -566,7 +564,7 @@ const CourseDetail = () => {
               {course.addonKits.map((kit, idx) => {
                 const boxItems = Array.isArray(course.toolkit) ? course.toolkit.slice(0, 8) : [];
                 return (
-                  <article key={kit.name || idx} className="cd-kit-showcase">
+                  <article key={kit.name || idx} className={`cd-kit-showcase ${!kit.image ? 'is-no-media' : ''}`}>
                     <div className="cd-kit-showcase-info">
                       <h3>{kit.name}</h3>
                       <p>{kit.description}</p>
@@ -593,16 +591,11 @@ const CourseDetail = () => {
                       </div>
                     </div>
 
-                    <div className="cd-kit-showcase-media">
-                      {kit.image ? (
-                        <img src={kit.image} alt={kit.name} />
-                      ) : (
-                        <div className="cd-kit-placeholder">
-                          <i className="fa-solid fa-box-open" aria-hidden="true"></i>
-                          <span>[KIT PHOTO]</span>
-                        </div>
-                      )}
-                    </div>
+                    {kit.image && (
+                      <div className="cd-kit-showcase-media">
+                        <img src={kit.image} loading="lazy" decoding="async" alt={kit.name} />
+                      </div>
+                    )}
                   </article>
                 );
               })}
@@ -656,17 +649,32 @@ const CourseDetail = () => {
               <button
                 type="button"
                 className="cd-btn-primary cd-btn-reset"
-                onClick={() => scrollToSection('course-enquiry-top')}
+                onClick={() => scrollToSection('course-enquiry-form')}
               >
-                Enquire Now &uarr;
+                Enquire Now ↗
               </button>
               <Link to="/programs" className="cd-btn-outline">
-                All Programs
+                All Programs ↗
               </Link>
             </div>
           </div>
         </div>
       </section>
+
+      {/* D6 Mobile Sticky Bottom Fee + Enquire Bar */}
+      <div className="cd-mobile-sticky-bar">
+        <div className="cd-mobile-sticky-fee">
+          <span>Course fee</span>
+          <strong>{course.price || 'Fee on request'}</strong>
+        </div>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => scrollToSection('course-enquiry-form')}
+        >
+          Enquire Now ↗
+        </button>
+      </div>
 
       <Footer />
       {showDemoModal && (

@@ -29,7 +29,7 @@ const CORE_OFFERINGS = [
     category: 'School',
     idealFor: 'Grades 1–12 & Degree Campuses',
     description:
-      'Grade-wise progressive robotics and coding curriculum delivered on your timetable by trained GRA Robo-Guides and competition mentors.',
+      'Grade-wise progressive robotics and coding curriculum delivered on your timetable by trained GRA Robo Gurus and competition mentors.',
     deliverables: [
       'Age-graded syllabus covering mechanics, Arduino/ESP32, Python & AI',
       'On-campus dedicated GRA trainers or faculty Train-the-Trainer (TTT)',
@@ -179,7 +179,7 @@ const IMPLEMENTATION_STEPS = [
     icon: 'fa-solid fa-screwdriver-wrench',
     title: 'Kit, Arena & Mentor Deployment',
     description:
-      'GRA installs plug-and-play kits or competition arenas, onboards certified Robo-Guides, and conducts orientation sessions.',
+      'GRA installs plug-and-play kits or competition arenas, onboards certified Robo Gurus, and conducts orientation sessions.',
     deliverable: 'Output: Live Lab / Arena + Deployed Mentors',
   },
   {

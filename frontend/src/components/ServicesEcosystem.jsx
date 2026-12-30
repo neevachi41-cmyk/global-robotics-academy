@@ -78,7 +78,7 @@ const isExternalUrl = (url = '') => /^(https?:\/\/|mailto:|tel:)/i.test(url);
 
 const ServicesEcosystem = () => {
   const stageRef = useRef(null);
-  const [isEntered, setIsEntered] = useState(false);
+  const [isEntered, setIsEntered] = useState(true);
   const [services, setServices] = useState(DEFAULT_SERVICES);
   const [failedImages, setFailedImages] = useState({});
 
@@ -192,6 +192,8 @@ const ServicesEcosystem = () => {
             <img
               src={rawImg}
               alt={service.title}
+              loading="lazy"
+              decoding="async"
               onError={() =>
                 setFailedImages((prev) => ({
                   ...prev,
@@ -373,7 +375,7 @@ const ServicesEcosystem = () => {
           {/* Hub Service Cards */}
           {hubCards.map((service, index) => {
             const cardKey = service._id || service.slug || `hub-${index}`;
-            const delayMs = service.delayMs ?? 3600;
+            const delayMs = service.delayMs ?? index * 60;
             return renderCardElement(
               service,
               cardKey,

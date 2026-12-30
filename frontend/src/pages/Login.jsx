@@ -131,8 +131,8 @@ const Login = () => {
             </div>
           </form>
         </div>
-        <Footer />
       </div>
+      <Footer />
     </div>
   );
 };

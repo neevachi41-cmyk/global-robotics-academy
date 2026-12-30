@@ -238,17 +238,28 @@
   display: none;
 }
 
-/* Mobile (<= 768px): Centered vertical stack with vertical arrow connectors */
+/* Mobile (<= 768px): D4 Compact 2-column centered layout (avoids 2-screen tall single-word stack) */
 @media (max-width: 768px) {
+  .roadmap-section {
+    padding: 40px 0 !important;
+    min-height: auto !important;
+  }
+
+  .roadmap-section .hero {
+    margin-bottom: 24px !important;
+    padding: 0 18px;
+  }
+
   .roadmap-section .pathway-flowchart {
-    padding: 8px 12px;
+    padding: 0 18px;
+    width: 100%;
   }
 
   .roadmap-section .pathway-flowchart .pathway-row,
   .roadmap-section .pathway-flowchart .pathway-row.is-single-card {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     width: 100% !important;
     height: auto !important;
     min-height: 0;
@@ -258,6 +269,7 @@
   .roadmap-section .pathway-flowchart .pathway-row-line,
   .roadmap-section .pathway-flowchart .pathway-step-arrow,
   .roadmap-section .pathway-flowchart .pathway-row-bridge,
+  .roadmap-section .pathway-flowchart .pathway-mobile-connector,
   .roadmap-section .pathway-flowchart .milestone .connector,
   .roadmap-section .pathway-flowchart .milestone:nth-child(n) .connector {
     display: none !important;
@@ -265,22 +277,24 @@
 
   .roadmap-section .pathway-flowchart .milestone,
   .roadmap-section .pathway-flowchart .milestone:nth-child(n) {
-    flex: 0 0 auto;
+    flex: none;
     width: 100% !important;
-    max-width: 420px;
-    height: auto !important;
-    margin: 0 auto !important;
+    max-width: none;
+    height: 100% !important;
+    margin: 0 !important;
     padding: 0 !important;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: stretch;
   }
 
   .roadmap-section .pathway-flowchart .milestone .node {
-    width: 42px;
-    height: 42px;
-    margin-bottom: 8px;
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+    margin-bottom: -16px;
+    z-index: 6;
     order: 1;
   }
 
@@ -294,36 +308,16 @@
     bottom: auto !important;
     transform: none !important;
     width: 100% !important;
-    max-width: 420px !important;
-    padding: 16px 20px;
+    max-width: none !important;
+    height: 100%;
+    padding: 22px 12px 14px;
+    text-align: center;
     order: 2;
   }
 
-  /* Vertical arrow connector STRICTLY between adjacent existing cards */
-  .roadmap-section .pathway-flowchart .pathway-mobile-connector {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 36px;
-    margin: 4px auto;
-    order: 3;
-    pointer-events: none;
-  }
-
-  .roadmap-section .pathway-flowchart .pathway-mobile-connector-line {
-    width: 2.5px;
-    height: 24px;
-    background: linear-gradient(180deg, #09d4dc 0%, #0096B9 100%);
-    border-radius: 2px;
-  }
-
-  .roadmap-section .pathway-flowchart .pathway-mobile-connector-arrow {
-    width: 0;
-    height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 9px solid #0096B9;
+  .roadmap-section .pathway-flowchart .milestone .card.journey-hover-card h2 {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
   }
 }
 

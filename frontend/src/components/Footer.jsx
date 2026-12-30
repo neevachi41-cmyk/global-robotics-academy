@@ -11,10 +11,10 @@ const Footer = () => {
         <div>
           <div className="footer-logo">
             <Link to="/">
-              <img src="/logo.png" alt="Global Robotics Academy" className="logo-image" />
+              <img src="/logo-white.png" alt="Global Robotics Academy" className="logo-image footer-logo-image" />
             </Link>
           </div>
-          <p className="footer-tag" style={{ lineHeight: '1.6', color: '#5a6067' }}>Build. Innovate. Compete. Go Global.</p>
+          <p className="footer-tag">Build. Innovate. Compete. Go Global.</p>
           <div className="footer-contact">
             <p className="contact-item"><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></p>
             <p className="contact-item"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>

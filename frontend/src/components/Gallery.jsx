@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { galleryAPI } from '../services/api';
 import { DEFAULT_GALLERY_ITEMS } from '../data/defaultGallery';
 
-const CATEGORY_ORDER = [
+const CATEGORIES = [
+  'All',
   'Team Activities',
   'Robot Testing',
   'Achievements',
@@ -11,56 +12,59 @@ const CATEGORY_ORDER = [
   'Online Workshop',
 ];
 
+const INITIAL_PAGE_SIZE = 6;
+
+const PARTNER_LOGO_URLS = new Set(['/P 1.jpeg', '/P 2.jpeg', '/P 3.jpeg', '/P 4.jpeg']);
+
 const Gallery = ({ showAll = true }) => {
   const navigate = useNavigate();
   const [galleryItems, setGalleryItems] = useState(DEFAULT_GALLERY_ITEMS);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [visibleLimit, setVisibleLimit] = useState(INITIAL_PAGE_SIZE);
   const [visibleCards, setVisibleCards] = useState(new Set());
-
-  const displayedItems = showAll ? galleryItems : galleryItems.slice(0, 3);
+  const [lightboxIndex, setLightboxIndex] = useState(-1);
 
   useEffect(() => {
     fetchGalleryItems();
   }, []);
 
-  useEffect(() => {
-    if (displayedItems.length > 0) {
-      return setupScrollAnimation();
-    }
-  }, [galleryItems, showAll]);
-
-  const setupScrollAnimation = () => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = parseInt(entry.target.dataset.index, 10);
-            setTimeout(() => {
-              setVisibleCards((prev) => new Set([...prev, index]));
-            }, (index % 3) * 70);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-
-    document.querySelectorAll('.gallery-card').forEach((card) => {
-      observer.observe(card);
-    });
-
-    return () => observer.disconnect();
-  };
-
   const fetchGalleryItems = async () => {
     try {
       const response = await galleryAPI.getAll();
       if (Array.isArray(response.data) && response.data.length > 0) {
-        setGalleryItems(
-          response.data.map((item, idx) => ({
-            ...item,
-            imageUrl: item.imageUrl || DEFAULT_GALLERY_ITEMS[idx % DEFAULT_GALLERY_ITEMS.length].imageUrl,
-          }))
-        );
+        // C23 + C24: Exclude partner logos accidentally placed in gallery and deduplicate image URLs
+        const seenImages = new Set();
+        const cleaned = [];
+        const fallbackPool = DEFAULT_GALLERY_ITEMS.map((d) => d.imageUrl);
+        let fallbackCursor = 0;
+
+        response.data.forEach((item) => {
+          let img = item.imageUrl || '';
+          if (!img || PARTNER_LOGO_URLS.has(img)) {
+            img = '';
+          }
+          if (!img || seenImages.has(img)) {
+            while (fallbackCursor < fallbackPool.length && seenImages.has(fallbackPool[fallbackCursor])) {
+              fallbackCursor += 1;
+            }
+            if (fallbackCursor < fallbackPool.length) {
+              img = fallbackPool[fallbackCursor];
+              fallbackCursor += 1;
+            }
+          }
+          if (img && !seenImages.has(img)) {
+            seenImages.add(img);
+            cleaned.push({ ...item, imageUrl: img });
+          }
+        });
+
+        if (cleaned.length > 0) {
+          // Ensure first item ("Robotics arena") uses arena photo rather than cropped portrait (C22)
+          if (cleaned[0] && String(cleaned[0].title || '').toLowerCase().includes('robotics arena') && cleaned[0].imageUrl.includes('1796717622616')) {
+            cleaned[0] = { ...cleaned[0], imageUrl: '/1796717622471.webp' };
+          }
+          setGalleryItems(cleaned);
+        }
       }
     } catch (error) {
       console.error('Error fetching gallery items:', error);
@@ -68,160 +72,210 @@ const Gallery = ({ showAll = true }) => {
     }
   };
 
-  const renderCard = (item, globalIndex) => (
-    <div
-      className={`gallery-card ${visibleCards.has(globalIndex) ? 'visible' : ''}`}
-      key={item._id || `${item.title}-${globalIndex}`}
-      data-index={globalIndex}
-    >
-      <div
-        className="gallery-thumb"
-        style={{
-          height: 'clamp(180px, 24vh, 220px)',
-          background: 'linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%)',
-          position: 'relative',
-          borderRadius: '12px 12px 0 0',
-          overflow: 'hidden',
-          flexShrink: 0,
-        }}
-      >
-        {item.imageUrl && (
-          <img
-            src={item.imageUrl}
-            alt={item.title}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              display: 'block',
-            }}
-          />
-        )}
-        <span
-          className="tag"
-          style={{
-            position: 'absolute',
-            top: '12px',
-            left: '12px',
-            background: 'rgba(0, 150, 185, 0.9)',
-            color: '#fff',
-            padding: '4px 12px',
-            borderRadius: '20px',
-            fontSize: '12px',
-            fontWeight: '600',
-            letterSpacing: '0.05em',
-            zIndex: 2,
-          }}
-        >
-          GRA / {String(globalIndex + 1).padStart(2, '0')}
-        </span>
-      </div>
-      <div className="gallery-body">
-        <h4
-          style={{
-            color: '#12181c',
-            fontWeight: '800',
-            lineHeight: '1.25',
-            marginBottom: '8px',
-          }}
-        >
-          {item.title}
-        </h4>
-        <p
-          style={{
-            color: '#5a6067',
-            lineHeight: '1.6',
-          }}
-        >
-          {item.description}
-        </p>
-        <span className="cat">{item.category}</span>
-      </div>
-    </div>
-  );
-
-  // Build ordered category groups when showing full gallery / Our Impact page
-  const groupedSections = (() => {
-    if (!showAll) return [];
-    let runningIndex = 0;
-    const sections = [];
-
-    CATEGORY_ORDER.forEach((category) => {
-      const items = galleryItems.filter(
-        (item) => String(item.category || '').toLowerCase() === category.toLowerCase()
-      );
-      if (items.length > 0) {
-        sections.push({
-          category,
-          items: items.map((item) => ({ item, globalIndex: runningIndex++ })),
-        });
-      }
-    });
-
-    const knownSet = new Set(CATEGORY_ORDER.map((c) => c.toLowerCase()));
-    const remaining = galleryItems.filter(
-      (item) => !knownSet.has(String(item.category || '').toLowerCase())
+  const filteredItems = useMemo(() => {
+    if (!showAll) return galleryItems.slice(0, 3);
+    if (selectedCategory === 'All') return galleryItems;
+    return galleryItems.filter(
+      (item) => String(item.category || '').toLowerCase() === selectedCategory.toLowerCase()
     );
-    if (remaining.length > 0) {
-      sections.push({
-        category: 'More Highlights',
-        items: remaining.map((item) => ({ item, globalIndex: runningIndex++ })),
-      });
-    }
+  }, [galleryItems, showAll, selectedCategory]);
 
-    return sections;
-  })();
+  const displayedItems = useMemo(() => {
+    if (!showAll) return filteredItems;
+    return filteredItems.slice(0, visibleLimit);
+  }, [filteredItems, showAll, visibleLimit]);
+
+  useEffect(() => {
+    if (displayedItems.length === 0) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = parseInt(entry.target.dataset.index, 10);
+            setTimeout(() => {
+              setVisibleCards((prev) => new Set([...prev, index]));
+            }, (index % 3) * 50);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+
+    document.querySelectorAll('.gallery-card').forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [displayedItems]);
+
+  useEffect(() => {
+    if (lightboxIndex < 0) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(-1);
+      else if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) => (prev + 1) % filteredItems.length);
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex, filteredItems.length]);
+
+  const activeLightboxItem = lightboxIndex >= 0 ? filteredItems[lightboxIndex] : null;
 
   return (
     <section className="gallery" id="gallery">
       <div className="wrap">
-        <div className="gallery-top">
-          <div>
-            <h2
-              style={{
-                color: '#12181c',
-                fontWeight: '800',
-                lineHeight: '1.15',
-                marginBottom: 'clamp(16px, 2.5vw, 24px)',
-              }}
-            >
-              See the Teams in Action.
-            </h2>
-            <p className="lede" style={{ lineHeight: '1.6', color: '#5a6067' }}>
-              Training, robot building, testing and competition stories from the academy ecosystem.
-            </p>
+        {!showAll && (
+          <div className="gallery-top">
+            <div>
+              <h2>See the teams in action.</h2>
+              <p className="lede">
+                Training, robot building, testing and competition stories from the academy ecosystem.
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
-        {showAll ? (
-          <div className="gallery-categories-stack">
-            {groupedSections.map((section) => (
-              <div className="gallery-category-group" key={section.category}>
-                <div className="gallery-category-header">
-                  <h3>{section.category}</h3>
-                </div>
-                <div className="gallery-grid">
-                  {section.items.map(({ item, globalIndex }) =>
-                    renderCard(item, globalIndex)
-                  )}
-                </div>
-              </div>
+        {/* C26: Interactive category filter pills replace redundant category tags */}
+        {showAll && (
+          <div className="gallery-filter-pills" role="tablist" aria-label="Filter gallery by category">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={selectedCategory === cat}
+                className={`gallery-filter-pill ${selectedCategory === cat ? 'is-active' : ''}`}
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setVisibleLimit(INITIAL_PAGE_SIZE);
+                  setLightboxIndex(-1);
+                }}
+              >
+                {cat}
+              </button>
             ))}
           </div>
-        ) : (
-          <div className="gallery-grid">
-            {displayedItems.map((item, index) => renderCard(item, index))}
+        )}
+
+        <div className="gallery-grid">
+          {displayedItems.map((item, idx) => (
+            <article
+              className={`gallery-card gallery-card-clickable ${visibleCards.has(idx) ? 'visible' : ''}`}
+              key={item._id || `${item.title}-${idx}`}
+              data-index={idx}
+            >
+              <button
+                type="button"
+                className="gallery-thumb gallery-thumb-btn"
+                onClick={() => setLightboxIndex(idx)}
+                aria-label={`View full size photo: ${item.title}`}
+              >
+                {item.imageUrl && (
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: item.imagePosition || 'center center',
+                      display: 'block',
+                    }}
+                  />
+                )}
+                <span className="tag">
+                  GRA / {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="gallery-zoom-hint" aria-hidden="true">
+                  <i className="fa-solid fa-expand"></i>
+                </span>
+              </button>
+              <div className="gallery-body">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* D3: Load More on full Gallery to avoid 15-screen endless scroll on mobile */}
+        {showAll && visibleLimit < filteredItems.length && (
+          <div className="gallery-load-more-wrap">
+            <button
+              type="button"
+              className="btn outline"
+              onClick={() => setVisibleLimit((prev) => prev + INITIAL_PAGE_SIZE)}
+            >
+              Load More Photos ({filteredItems.length - visibleLimit} remaining)
+            </button>
           </div>
         )}
 
         {!showAll && galleryItems.length > 3 && (
-          <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '8px' }}>
-            <button className="see-more-btn" onClick={() => navigate('/impact')}>
-              See More
+          <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '24px' }}>
+            <button type="button" className="see-more-btn" onClick={() => navigate('/gallery')}>
+              See More Photos ↗
             </button>
           </div>
         )}
       </div>
+
+      {/* C25: Full-screen Photo Lightbox Viewer */}
+      {activeLightboxItem && (
+        <div
+          className="gra-lightbox-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeLightboxItem.title}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setLightboxIndex(-1);
+          }}
+        >
+          <button
+            type="button"
+            className="gra-lightbox-close"
+            onClick={() => setLightboxIndex(-1)}
+            aria-label="Close photo viewer"
+          >
+            &times;
+          </button>
+
+          {filteredItems.length > 1 && (
+            <button
+              type="button"
+              className="gra-lightbox-nav is-prev"
+              onClick={() =>
+                setLightboxIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length)
+              }
+              aria-label="Previous photo"
+            >
+              <i className="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+          )}
+
+          <div className="gra-lightbox-content">
+            <img src={activeLightboxItem.imageUrl} alt={activeLightboxItem.title} />
+            <div className="gra-lightbox-caption">
+              <h3>{activeLightboxItem.title}</h3>
+              {activeLightboxItem.description && <p>{activeLightboxItem.description}</p>}
+            </div>
+          </div>
+
+          {filteredItems.length > 1 && (
+            <button
+              type="button"
+              className="gra-lightbox-nav is-next"
+              onClick={() => setLightboxIndex((prev) => (prev + 1) % filteredItems.length)}
+              aria-label="Next photo"
+            >
+              <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          )}
+        </div>
+      )}
     </section>
   );
 };

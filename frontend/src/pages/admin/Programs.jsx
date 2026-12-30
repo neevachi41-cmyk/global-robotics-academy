@@ -65,10 +65,10 @@ const Programs = () => {
     description: '',
     ageGroup: '10+',
     duration: '1 Week',
-    price: '₹1,999',
+    price: 'Fee on request',
     priceNote: 'Live sessions & certificate',
-    rating: '4.9',
-    ratingCount: '120+',
+    rating: '',
+    ratingCount: '',
     highlights: '',
     overview: '',
     studentGains: '',
@@ -130,8 +130,8 @@ const Programs = () => {
           duration: c.duration,
           price: c.price,
           priceNote: c.priceNote,
-          rating: c.rating || '4.9',
-          ratingCount: c.ratingCount || '120+',
+          rating: c.rating || '',
+          ratingCount: c.ratingCount || '',
           highlights: c.highlights,
           overview: c.overview,
           studentGains: c.studentGains,
@@ -188,8 +188,8 @@ const Programs = () => {
         duration: item.duration || norm.duration,
         price: item.price || norm.price,
         priceNote: item.priceNote || norm.priceNote,
-        rating: item.rating || norm.rating || '4.9',
-        ratingCount: item.ratingCount || norm.ratingCount || '120+',
+        rating: item.rating || norm.rating || '',
+        ratingCount: item.ratingCount || norm.ratingCount || '',
         highlights: (norm.highlights || []).join(', '),
         overview: (norm.overview || []).join('\n\n'),
         studentGains: (norm.studentGains || []).join('\n'),
@@ -227,10 +227,10 @@ const Programs = () => {
         description: '',
         ageGroup: '10+',
         duration: '1 Week',
-        price: '₹1,999',
+        price: 'Fee on request',
         priceNote: 'Live sessions & certificate',
-        rating: '4.9',
-        ratingCount: '120+',
+        rating: '',
+        ratingCount: '',
         highlights: 'Hands-On Projects, Live Mentor Support, Certified Program',
         overview: '',
         studentGains: '',
@@ -400,8 +400,8 @@ const Programs = () => {
         duration: formData.duration.trim(),
         price: formData.price.trim(),
         priceNote: formData.priceNote.trim(),
-        rating: formData.rating.trim() || '4.9',
-        ratingCount: formData.ratingCount.trim() || '120+',
+        rating: formData.rating.trim(),
+        ratingCount: formData.ratingCount.trim(),
         highlights: splitComma(formData.highlights),
         overview: formData.overview
           .split(/\r?\n\s*\r?\n/)
@@ -537,7 +537,7 @@ const Programs = () => {
                 <td>{program.section || program.category || '-'}</td>
                 <td>{program.badge || '-'}</td>
                 <td>{program.price || '-'}</td>
-                <td>★ {program.rating || '4.9'}</td>
+                <td>{program.rating ? `★ ${program.rating}` : '—'}</td>
                 <td>{program.duration || '-'}</td>
                 <td>{program.ageGroup || program.age || '-'}</td>
                 <td>

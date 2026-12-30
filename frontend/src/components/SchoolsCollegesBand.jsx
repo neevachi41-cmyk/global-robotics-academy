@@ -28,7 +28,7 @@ const CAMPUS_CAPABILITIES = [
   },
 ];
 
-const SchoolsCollegesBand = () => {
+const SchoolsCollegesBand = ({ onPage = false }) => {
   return (
     <section className="schools-colleges-band" id="schools-colleges">
       <div className="wrap">
@@ -36,11 +36,24 @@ const SchoolsCollegesBand = () => {
           <div className="schools-band-copy">
             <span className="schools-eyebrow">FOR SCHOOLS &amp; COLLEGES</span>
             <h2>Host a professional robotics competition on your campus.</h2>
-            <p className="schools-subtitle">Partner With Us and We will bring Everything</p>
-            <div className="schools-band-cta">
-              <Link className="btn schools-host-btn" to="/schools-colleges">
-                Host a Competition
+            <p className="schools-subtitle">Partner with us and we will bring everything.</p>
+            <div className="schools-band-cta" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+              <Link
+                className="btn schools-host-btn"
+                to="/partner-with-us#partnership-form"
+                state={{
+                  preselectedCategory: 'Event / Competition Partner',
+                  preselectedService: 'Campus Competition Hosting',
+                  scrollToForm: true,
+                }}
+              >
+                Host a Competition ↗
               </Link>
+              {!onPage && (
+                <Link className="btn outline" to="/schools-colleges">
+                  Explore School Programs ↗
+                </Link>
+              )}
             </div>
           </div>
 

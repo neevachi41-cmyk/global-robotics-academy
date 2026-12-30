@@ -72,11 +72,10 @@ const PartnerBand = () => {
           </h2>
           <Link
             className="btn"
-            to="/partner-with-us"
+            to="/partner-with-us#partnership-form"
+            state={{ scrollToForm: true }}
             style={{
-              backgroundColor: '#0096B9',
-              color: '#FFFFFF',
-              display: 'inline-block',
+              display: 'inline-flex',
               marginTop: 'clamp(16px, 2.5vw, 20px)',
             }}
           >
@@ -122,20 +121,29 @@ const PartnerBand = () => {
               >
                 <div
                   style={{
-                    width: '100%',
-                    height: 'clamp(150px, 25vh, 220px)',
+                    width: '240px',
+                    height: '150px',
                     borderRadius: 'clamp(8px, 1.5vw, 12px)',
                     overflow: 'hidden',
-                    backgroundColor: '#f5f5f5',
+                    backgroundColor: '#ffffff',
+                    padding: '14px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                   }}
                 >
                   <img
                     src={item.image}
                     alt={item.title || 'Robotics Culture'}
+                    loading="lazy"
+                    decoding="async"
                     style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
+                      maxWidth: '100%',
+                      maxHeight: '100%',
+                      width: 'auto',
+                      height: 'auto',
+                      objectFit: 'contain',
+                      display: 'block',
                     }}
                   />
                 </div>

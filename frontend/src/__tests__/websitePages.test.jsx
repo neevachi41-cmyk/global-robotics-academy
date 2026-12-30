@@ -380,4 +380,58 @@ describe('Website Full Feature & Page Tests', () => {
       unmount();
     }
   });
+
+  it('Enforces design review fixes (A1, A2, A6, A7, A8, B5, B8, B12, C13, C33, C35)', () => {
+    // A8 + B8: Navbar routes Start Your Journey -> /programs, has Login -> /login & Contact -> /contact
+    const navRender = renderWithProviders(<Navbar />);
+    const startJourneyLinks = screen.getAllByRole('link', { name: /Start Your Journey/i });
+    startJourneyLinks.forEach((link) => expect(link).toHaveAttribute('href', '/programs'));
+    expect(screen.getAllByRole('link', { name: /^Login$/i })[0]).toHaveAttribute('href', '/login');
+    expect(screen.getByRole('link', { name: /^Contact$/i })).toHaveAttribute('href', '/contact');
+    navRender.unmount();
+
+    // B5: Footer uses transparent white logo
+    const footerRender = renderWithProviders(<Footer />);
+    expect(document.querySelector('footer img[src="/logo-white.png"]')).toBeInTheDocument();
+    footerRender.unmount();
+
+    // A1 + C13 + C14: Programs shows fees, removes placeholders & fake 4.9 ratings
+    const progRender = renderWithProviders(<Programs />);
+    expect(progRender.container.textContent).not.toMatch(/\[PHOTO|\[TRAINER PHOTO\]|\[KIT PHOTO\]/i);
+    expect(progRender.container.textContent).not.toContain('120+ reviews');
+    progRender.unmount();
+
+    // A6: Long-term program defaults to Fee on request (never ₹1,999)
+    const longTermRender = renderWithProviders(
+      <Routes>
+        <Route path="/programs/:slug" element={<CourseDetail />} />
+      </Routes>,
+      ['/programs/competition-team-training']
+    );
+    expect(screen.getAllByText('Fee on request').length).toBeGreaterThan(0);
+    expect(longTermRender.container.textContent).not.toMatch(/\[PHOTO|\[TRAINER PHOTO\]/i);
+    longTermRender.unmount();
+
+    // A2 + C27 + C29: Guidance has no raw entity text, no broken fa-sparkles, active Mumbai tab
+    const guidanceRender = renderWithProviders(<Guidance />);
+    expect(guidanceRender.container.textContent).not.toMatch(/&nearr;|&rarr;|&rsaquo;/);
+    expect(guidanceRender.container.querySelector('.fa-sparkles')).toBeNull();
+    expect(screen.getByRole('tab', { name: /Mumbai/i })).toBeInTheDocument();
+    guidanceRender.unmount();
+
+    // A7: Corrected team names
+    const teamsRender = renderWithProviders(<TeamsPage />);
+    expect(teamsRender.container.querySelector('h1')).toBeInTheDocument();
+    expect(screen.getByText('Team Aviot-o-Virtue')).toBeInTheDocument();
+    expect(screen.getByText('Team Kalki Robotics')).toBeInTheDocument();
+    expect(screen.getByText('Team Automatrix')).toBeInTheDocument();
+    teamsRender.unmount();
+
+    // B12: All secondary pages have semantic H1
+    for (const pg of [<CompetitionsPage />, <SchoolsColleges />, <GalleryPage />, <Impact />, <Videos />, <ContactPage />]) {
+      const { container, unmount } = renderWithProviders(pg);
+      expect(container.querySelector('h1')).toBeInTheDocument();
+      unmount();
+    }
+  });
 });

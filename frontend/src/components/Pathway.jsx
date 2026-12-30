@@ -200,9 +200,9 @@ const Pathway = ({ dataSection, items, isPreview = false }) => {
         {!isPreview && (
           <div className="hero">
             <span className="journey-eyebrow">THE JOURNEY</span>
-            <h1 style={{ fontWeight: '800', lineHeight: '1.15', color: '#12181c' }}>
-              FROM FIRST BUILD<br />TO COMPETITION DAY.
-            </h1>
+            <h2>
+              From first build to competition day.
+            </h2>
           </div>
         )}
 

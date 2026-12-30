@@ -193,10 +193,13 @@ const GRA_DIFFERENCE = [
 const NEIGHBOURHOODS = {
   Pune: ['Baner', 'Hinjewadi', 'Wakad', 'Moshi', 'Bhosari', 'Akurdi', 'Hadapsar'],
   Nashik: ['College Road', 'Gangapur Road', 'Indira Nagar', 'Nashik Road', 'Panchavati', 'Cidco', 'Satpur'],
+  Mumbai: ['Powai', 'Andheri', 'Bandra', 'Thane', 'Navi Mumbai', 'Dadar', 'Borivali'],
 };
 
 const Guidance = () => {
   const [selectedCity, setSelectedCity] = useState('Pune');
+  const cities = Object.keys(NEIGHBOURHOODS);
+  const selectedCityIndex = Math.max(0, cities.indexOf(selectedCity));
 
   const scrollToId = (id) => {
     const el = document.getElementById(id);
@@ -232,14 +235,14 @@ const Guidance = () => {
                   className="g11-btn-primary"
                   onClick={() => scrollToId('guidance-demo-form')}
                 >
-                  Book a Free Demo &nearr;
+                  Book a Free Demo ↗
                 </button>
                 <button
                   type="button"
                   className="g11-btn-ghost"
                   onClick={() => scrollToId('guidance-services')}
                 >
-                  Explore our guidance &rarr;
+                  Explore our guidance ↗
                 </button>
               </div>
               <div className="g11-hero-trust">
@@ -296,7 +299,7 @@ const Guidance = () => {
                 </svg>
                 <div className="g11-hero-float-card">
                   <span className="g11-float-icon">
-                    <i className="fa-solid fa-sparkles" aria-hidden="true"></i>
+                    <i className="fa-solid fa-star" aria-hidden="true"></i>
                   </span>
                   <div>
                     <strong>Small steps. Big discoveries.</strong>
@@ -418,7 +421,7 @@ const Guidance = () => {
                 className="g11-btn-primary"
                 onClick={() => scrollToId('guidance-demo-form')}
               >
-                Find your child&rsquo;s Robo Guru &nearr;
+                Find your child&rsquo;s Robo Guru ↗
               </button>
             </div>
           </div>
@@ -476,7 +479,7 @@ const Guidance = () => {
           <div className="g11-section-head">
             <span className="g11-kicker">LEARNING, A LITTLE CLOSER TO HOME</span>
             <h2>Find us in your neighbourhood.</h2>
-            <p>Personalized offline guidance in Pune and Nashik. Online learning, wherever you are.</p>
+            <p>Personalized offline guidance in Pune, Nashik and Mumbai. Online learning, wherever you are.</p>
           </div>
 
           <div className="g11-city-tabs">
@@ -485,11 +488,11 @@ const Guidance = () => {
                 className="gra-glide-indicator"
                 aria-hidden="true"
                 style={{
-                  width: 'calc(50% - 5px)',
-                  transform: selectedCity === 'Pune' ? 'translateX(0)' : 'translateX(100%)',
+                  width: `calc(${100 / cities.length}% - 4px)`,
+                  transform: `translateX(${selectedCityIndex * 100}%)`,
                 }}
               />
-              {Object.keys(NEIGHBOURHOODS).map((city) => (
+              {cities.map((city) => (
                 <button
                   key={city}
                   type="button"
@@ -521,7 +524,7 @@ const Guidance = () => {
           </div>
 
           <p className="g11-coming-soon">
-            <strong>Coming soon:</strong> Mumbai &middot; Shirpur &middot; Dhule &middot; Nagpur &middot; Surat &middot; Ahmedabad &middot; Hyderabad &middot; Solapur &middot; &amp; more
+            <strong>Coming soon:</strong> Shirpur &middot; Dhule &middot; Nagpur &middot; Surat &middot; Ahmedabad &middot; Hyderabad &middot; Solapur &middot; &amp; more
           </p>
         </div>
       </section>

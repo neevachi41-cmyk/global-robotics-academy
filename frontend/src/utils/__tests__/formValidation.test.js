@@ -14,19 +14,25 @@ describe('formValidation helpers', () => {
     expect(validatePhone('+91 9922552891')).toBe('');
   });
 
-  it('validates DemoLectureForm required fields', () => {
+  it('validates DemoLectureForm required fields (name, phone, city, grade)', () => {
     const emptyErrors = validateDemoForm({});
-    expect(Object.keys(emptyErrors).length).toBeGreaterThan(0);
+    expect(Object.keys(emptyErrors).sort()).toEqual(['city', 'grade', 'name', 'phone']);
 
-    const validErrors = validateDemoForm({
+    const validMinimal = validateDemoForm({
       name: 'Riya Sharma',
-      email: 'riya@example.com',
       phone: '9876543210',
       city: 'Pune',
-      locality: 'Baner',
-      classType: 'Online',
-      grade: 'Grade 7',
+      grade: 'Secondary (Grade 6–8)',
     });
-    expect(validErrors).toEqual({});
+    expect(validMinimal).toEqual({});
+
+    const badOptionalEmail = validateDemoForm({
+      name: 'Riya Sharma',
+      phone: '9876543210',
+      city: 'Pune',
+      grade: 'Secondary (Grade 6–8)',
+      email: 'invalid-email',
+    });
+    expect(badOptionalEmail.email).toBeTruthy();
   });
 });

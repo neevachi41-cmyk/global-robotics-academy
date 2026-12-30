@@ -14,6 +14,18 @@ const teamSchema = new mongoose.Schema({
     enum: ['Junior', 'Senior', 'College', 'Professional'],
     required: true
   },
+  city: {
+    type: String,
+    default: ''
+  },
+  specialty: {
+    type: String,
+    default: ''
+  },
+  bestResult: {
+    type: String,
+    default: ''
+  },
   achievements: [{
     type: String
   }],

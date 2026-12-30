@@ -52,11 +52,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 8px;
   padding: 13px 26px;
   border: none;
   border-radius: 999px;
-  background: #0096B9;
+  background: #006E8A;
   color: #ffffff;
   font-family: inherit;
   font-size: 0.94rem;
@@ -66,9 +67,9 @@
 }
 
 .g11-btn-primary:hover {
-  background: #0284c7;
+  background: #005870;
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(0, 150, 185, 0.35);
+  box-shadow: 0 12px 26px rgba(0, 110, 138, 0.35);
 }
 
 .g11-btn-ghost {

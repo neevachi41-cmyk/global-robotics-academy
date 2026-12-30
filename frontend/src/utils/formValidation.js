@@ -8,6 +8,13 @@ export function validateEmail(email = '') {
   return '';
 }
 
+export function validateOptionalEmail(email = '') {
+  const trimmed = String(email).trim();
+  if (!trimmed) return '';
+  if (!EMAIL_REGEX.test(trimmed)) return 'Please enter a valid email address (e.g. name@example.com).';
+  return '';
+}
+
 export function validatePhone(phone = '') {
   const trimmed = String(phone).trim();
   if (!trimmed) return 'Phone number is required.';
@@ -28,23 +35,17 @@ export function validateDemoForm(data = {}) {
   const nameErr = validateRequired(data.name, 'Parent / student name');
   if (nameErr) errors.name = nameErr;
 
-  const emailErr = validateEmail(data.email);
-  if (emailErr) errors.email = emailErr;
-
   const phoneErr = validatePhone(data.phone);
   if (phoneErr) errors.phone = phoneErr;
 
   const cityErr = validateRequired(data.city, 'City');
   if (cityErr) errors.city = cityErr;
 
-  const localityErr = validateRequired(data.locality, 'Locality');
-  if (localityErr) errors.locality = localityErr;
-
-  const classTypeErr = validateRequired(data.classType, 'Class type');
-  if (classTypeErr) errors.classType = classTypeErr;
-
   const gradeErr = validateRequired(data.grade, 'Class / grade');
   if (gradeErr) errors.grade = gradeErr;
+
+  const emailErr = validateOptionalEmail(data.email);
+  if (emailErr) errors.email = emailErr;
 
   return errors;
 }

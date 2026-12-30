@@ -335,7 +335,7 @@ const Profile = () => {
                   </p>
                 </div>
                 <Link to="/programs" className="btn">
-                  Browse All Courses &rsaquo;
+                  Browse All Courses ↗
                 </Link>
               </div>
 
@@ -352,10 +352,10 @@ const Profile = () => {
                   </p>
                   <div className="profile-empty-actions">
                     <Link to="/programs" className="btn">
-                      Explore Programs &rsaquo;
+                      Explore Programs ↗
                     </Link>
                     <Link to="/guidance" className="profile-btn-outline-dark">
-                      Book Free 1:1 Trial &rsaquo;
+                      Book Free 1:1 Trial ↗
                     </Link>
                   </div>
                 </div>
@@ -454,7 +454,7 @@ const Profile = () => {
                             to={`/programs/${course.programSlug}`}
                             className="profile-course-link"
                           >
-                            Open Course Page &rsaquo;
+                            Open Course Page ↗
                           </Link>
                         </div>
 

@@ -77,7 +77,7 @@ const About = () => {
       <section className="about-banner about-banner-clean" data-section="hero">
         <div
           className="about-banner-bg"
-          style={{ backgroundImage: "url('/about-hero-team.jpg')" }}
+          style={{ backgroundImage: "url('/about-hero-team.webp')" }}
           aria-hidden="true"
         />
         <div className="about-banner-overlay" aria-hidden="true" />
@@ -96,22 +96,55 @@ const About = () => {
         </div>
       </section>
 
-      {/* Know GRA First (PDF Pages 9-10) */}
+      {/* Know GRA First (C7: <= 700px wide, scannable subheads + icons; C9: STEMSAGE brand blue) */}
       <section className="about-story-section" data-section="know-gra">
         <div className="wrap">
           <div className={`about-story-grid about-know-gra ${visibleSections.has('know-gra') ? 'visible' : ''}`}>
             <div className="about-story-copy">
-              <h2>Know GRA First</h2>
-              <p>
+              <span className="about-eyebrow">KNOW GRA FIRST</span>
+              <h2>A complete robotics learning &amp; competition ecosystem</h2>
+              <p className="about-know-lead">
                 Global Robotics Academy (GRA) is a part of{' '}
-                <strong className="stemsage-highlight">STEMSAGE TECHWORLD LLP</strong>, a complete ecosystem for Robotics, STEM, and Competitive Innovation, empowering students to move beyond learning and become creators, builders, and competitors. We believe robotics is not just about assembling machines or learning to code; it is about exploring possibilities, solving real-world challenges, experimenting with ideas, and developing the confidence to innovate. GRA brings together a community of 5,000+ students, 20+ professional robotics teams, and 11+ schools and institutes, creating a platform where aspiring innovators learn, collaborate, and compete at national and international levels.
+                <strong className="stemsage-highlight">STEMSAGE TECHWORLD LLP</strong>, bringing together 5,000+ students, 20+ robotics teams, and 11+ partner schools and institutes to collaborate and compete at national and international levels.
               </p>
-              <p>
-                Through our interactive and gamified online learning platform, DIY Plug-and-Play Robotics and Electronics Kits, and guided hands-on learning experiences, we enable students to explore technology both inside and outside the classroom. Our Robo Guides empower students to build, experiment, break, rebuild, and innovate independently, transforming learning into an exciting journey of discovery. We also provide structured, yearlong STEM, Robotics, and Innovation programs for schools and educational institutions, nurturing practical skills, creativity, problem-solving abilities, and engineering mindsets through continuous hands-on learning.
-              </p>
-              <p>
-                Beyond education, GRA partners with schools, colleges, and organisations to organise professional robotics competitions on their campuses, providing expert jury members, professional competition arenas, technical infrastructure, and complete event execution support. We aim to create opportunities where students can showcase their engineering capabilities, experience real competitive challenges, and connect with the larger robotics community. At GRA, we don&apos;t just teach robotics; we build the ecosystem where young innovators learn, create, compete, and shape the future.
-              </p>
+
+              <div className="about-know-pillars">
+                <div className="about-know-pillar">
+                  <span className="about-know-icon" aria-hidden="true">
+                    <i className="fa-solid fa-microchip"></i>
+                  </span>
+                  <div>
+                    <h3>Interactive Learning &amp; DIY Robotics Kits</h3>
+                    <p>
+                      Through our gamified online platform, DIY Plug-and-Play Robotics Kits, and dedicated Robo Gurus, students learn to build, test, break, and innovate both inside and outside the classroom.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="about-know-pillar">
+                  <span className="about-know-icon" aria-hidden="true">
+                    <i className="fa-solid fa-school"></i>
+                  </span>
+                  <div>
+                    <h3>Yearlong School &amp; Campus Programs</h3>
+                    <p>
+                      We deliver structured yearlong STEM, Robotics, and Innovation programs that nurture practical engineering mindsets, creativity, and problem-solving through continuous hands-on building.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="about-know-pillar">
+                  <span className="about-know-icon" aria-hidden="true">
+                    <i className="fa-solid fa-trophy"></i>
+                  </span>
+                  <div>
+                    <h3>Turnkey Campus Robotics Competitions</h3>
+                    <p>
+                      GRA partners with schools, colleges, and organisations to organise professional campus robotics competitions with expert jury panels, standardised arenas, and end-to-end event execution.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -141,7 +174,7 @@ const About = () => {
               </div>
 
               <div className="about-our-story-media">
-                <img src="/our-story-team.jpg" alt="Global Robotics Academy founding team with trophies and medals" />
+                <img src="/our-story-team.webp" loading="lazy" decoding="async" alt="Global Robotics Academy founding team with trophies and medals" />
               </div>
             </div>
 
@@ -191,7 +224,7 @@ const About = () => {
               <div className="about-person-card" key={member._id || idx}>
                 <div className="about-person-photo">
                   {member.imageUrl ? (
-                    <img src={member.imageUrl} alt={member.name} />
+                    <img src={member.imageUrl} loading="lazy" decoding="async" alt={member.name} />
                   ) : (
                     <div className="about-person-placeholder" aria-hidden="true">
                       <i className="fa-solid fa-user"></i>
@@ -199,7 +232,20 @@ const About = () => {
                   )}
                 </div>
                 <div className="about-person-info">
-                  <h4>{member.name}</h4>
+                  <div className="about-person-headrow">
+                    <h4>{member.name}</h4>
+                    {member.linkedinUrl && (
+                      <a
+                        href={member.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="about-person-linkedin"
+                        aria-label={`${member.name} LinkedIn profile`}
+                      >
+                        <i className="fa-brands fa-linkedin" aria-hidden="true"></i>
+                      </a>
+                    )}
+                  </div>
                   {member.role && <span className="about-person-role">{member.role}</span>}
                   {member.bio && <p>{member.bio}</p>}
                 </div>

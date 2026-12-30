@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import PageHero from '../components/PageHero.jsx';
 import SchoolsCollegesBand from '../components/SchoolsCollegesBand.jsx';
 import PartnerBand from '../components/PartnerBand.jsx';
 import Footer from '../components/Footer.jsx';
@@ -40,13 +41,44 @@ const DELIVERABLES = [
 const SchoolsColleges = () => {
   return (
     <div className="page">
-      <SchoolsCollegesBand />
+      <PageHero
+        variant="simple"
+        eyebrow="FOR SCHOOLS & COLLEGES"
+        title="Bring robotics labs and campus championships to your institution."
+        subtitle="Partner with us and we will bring everything — STEM curriculum, DIY robotics kits, neutral jury panels, and complete event execution."
+      >
+        <div className="hero-ctas" style={{ marginTop: '24px', flexWrap: 'wrap' }}>
+          <Link
+            className="btn"
+            to="/partner-with-us#partnership-form"
+            state={{
+              preselectedCategory: 'School',
+              preselectedService: 'Campus Competition Hosting',
+              scrollToForm: true,
+            }}
+          >
+            Host a Competition ↗
+          </Link>
+          <Link className="btn outline" to="/services-partnership">
+            Services Partnership Models ↗
+          </Link>
+          <Link
+            className="btn outline"
+            to="/partner-with-us#partnership-form"
+            state={{ preselectedCategory: 'School', scrollToForm: true }}
+          >
+            Partner With Us ↗
+          </Link>
+        </div>
+      </PageHero>
+
+      <SchoolsCollegesBand onPage={true} />
 
       <section className="service-detail-section">
         <div className="wrap">
           <div className="service-detail-header">
             <span className="schools-eyebrow">CAMPUS PARTNERSHIPS</span>
-            <h2>Everything You Need to Host &amp; Run STEM Events</h2>
+            <h2>Everything you need to host &amp; run STEM events.</h2>
             <p className="lede">
               Beyond yearlong institutional STEM &amp; Robotics labs, GRA manages turnkey inter-school and college robotics tournaments on your campus.
             </p>
@@ -58,15 +90,26 @@ const SchoolsColleges = () => {
                 <span className="service-deliverable-icon" aria-hidden="true">
                   <i className={item.icon}></i>
                 </span>
-                <h4>{item.title}</h4>
+                <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </div>
             ))}
           </div>
 
           <div className="service-detail-cta">
-            <Link className="btn" to="/contact" state={{ subject: 'Host Campus Competition' }}>
-              Request Campus Partnership &rsaquo;
+            <Link
+              className="btn"
+              to="/partner-with-us#partnership-form"
+              state={{
+                preselectedCategory: 'School',
+                preselectedService: 'STEM / Robotics Lab Setup',
+                scrollToForm: true,
+              }}
+            >
+              Request Campus Partnership ↗
+            </Link>
+            <Link className="btn outline" to="/services-partnership">
+              Compare Delivery Models ↗
             </Link>
           </div>
         </div>

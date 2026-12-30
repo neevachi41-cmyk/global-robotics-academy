@@ -5,6 +5,7 @@ import './index.css';
 import './components/MicroInteractions.css';
 import Navbar from './components/Navbar.jsx';
 import SkeletonLoader from './components/SkeletonLoader.jsx';
+import { getCourseBySlug } from './data/courseDetails';
 import Hero from './components/Hero.jsx';
 import KnowGraBand from './components/KnowGraBand.jsx';
 import ServicesEcosystem from './components/ServicesEcosystem.jsx';
@@ -110,6 +111,14 @@ const pageMetadata = {
     title: 'Schools & Partners — Global Robotics Academy',
     description: 'Partner with Global Robotics Academy to bring world-class robotics education to your school or organization.'
   },
+  '/services-partnership': {
+    title: 'Services Partnership — Global Robotics Academy',
+    description: 'Turnkey robotics labs, STEM curriculum, society clubs, and campus robotics competition hosting with Global Robotics Academy.'
+  },
+  '/partner-with-us': {
+    title: 'Partner With Us — Global Robotics Academy',
+    description: 'Collaborate with Global Robotics Academy to launch robotics labs, workshops, and championships on your campus or in your society.'
+  },
   '/gallery': {
     title: 'Gallery — Global Robotics Academy',
     description: 'View photos and highlights from our robotics competitions, training sessions, and team achievements.'
@@ -186,7 +195,34 @@ function PageMetadata() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const metadata = pageMetadata[pathname] || pageMetadata['/'];
+    let metadata = pageMetadata[pathname];
+
+    if (!metadata && pathname.startsWith('/programs/')) {
+      const slug = pathname.replace('/programs/', '').split('/')[0];
+      const matchedCourse = getCourseBySlug(slug);
+      const formattedSlug = slug
+        .split('-')
+        .filter(Boolean)
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
+      const titleName = matchedCourse?.title || formattedSlug || 'Program Details';
+      metadata = {
+        title: `${titleName} — Global Robotics Academy`,
+        description:
+          matchedCourse?.description ||
+          `Explore ${titleName} syllabus, kits, and batch details at Global Robotics Academy.`,
+      };
+    }
+
+    if (!metadata) {
+      metadata = pathname.startsWith('/admin')
+        ? pageMetadata['/admin']
+        : {
+            title: 'Global Robotics Academy — From Classroom to Competition',
+            description: pageMetadata['/'].description,
+          };
+    }
+
     document.title = metadata.title;
 
     // Update or create meta description
@@ -242,24 +278,19 @@ function MaintenanceNotice() {
   );
 }
 
-function App() {
-  useEffect(() => {
-    attachGlobalErrorTracking();
-  }, []);
+function AppShell() {
+  const { pathname } = useLocation();
+  const isAdminRoute = pathname.startsWith('/admin');
 
   return (
-    <ErrorBoundary>
-      <ToastProvider>
-        <FeatureFlagsProvider>
-          <Router>
-            <div className="App">
-              <ScrollToTop />
-              <PageMetadata />
-              <MaintenanceNotice />
-              <Navbar />
-              <main className="main-content">
-                <Suspense fallback={<PageLoader />}>
-                  <Routes>
+    <div className="App">
+      <ScrollToTop />
+      <PageMetadata />
+      {!isAdminRoute && <MaintenanceNotice />}
+      {!isAdminRoute && <Navbar />}
+      <main className="main-content">
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
                     <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<About />} />
             <Route path="/programs" element={<Programs />} />
@@ -405,10 +436,24 @@ function App() {
               </ProtectedRoute>
             } />
             <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </Suspense>
-              </main>
-            </div>
+          </Routes>
+        </Suspense>
+      </main>
+    </div>
+  );
+}
+
+function App() {
+  useEffect(() => {
+    attachGlobalErrorTracking();
+  }, []);
+
+  return (
+    <ErrorBoundary>
+      <ToastProvider>
+        <FeatureFlagsProvider>
+          <Router>
+            <AppShell />
           </Router>
         </FeatureFlagsProvider>
       </ToastProvider>

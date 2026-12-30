@@ -185,7 +185,7 @@ const Navbar = () => {
           </Link>
         </div>
 
-        <nav className={`links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
+        <nav className={`links ${isMobileMenuOpen ? 'mobile-open' : ''}`} aria-label="Main navigation">
           <Link to="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMobileMenu}>About</Link>
           <Link to="/programs" className={isActive('/programs') ? 'active' : ''} onClick={closeMobileMenu}>Programs</Link>
           <Link to="/competitions" className={isActive('/competitions') ? 'active' : ''} onClick={closeMobileMenu}>Competitions</Link>
@@ -193,6 +193,7 @@ const Navbar = () => {
           <Link to="/teams" className={isActive('/teams') ? 'active' : ''} onClick={closeMobileMenu}>Teams</Link>
           <Link to="/gallery" className={isActive('/gallery') ? 'active' : ''} onClick={closeMobileMenu}>Gallery</Link>
           <Link to="/guidance" className={isActive('/guidance') ? 'active' : ''} onClick={closeMobileMenu}>1:1 Guidance</Link>
+          <Link to="/contact" className={isActive('/contact') ? 'active' : ''} onClick={closeMobileMenu}>Contact</Link>
           {isAuthenticated && (
             <Link to="/team-form" className={`special-link nav-mobile-only-link ${isActive('/team-form') ? 'active' : ''}`} onClick={closeMobileMenu}>Build Your Team</Link>
           )}
@@ -203,15 +204,18 @@ const Navbar = () => {
                   <span className="nav-user-avatar" aria-hidden="true">
                     <img src="/user-solid-full.svg" alt="" className="nav-user-symbol-img" />
                   </span>
-                  <span className="nav-user-name">{displayFirstName} &middot; My Profile</span>
+                  <span className="nav-user-name">{displayFirstName} · My Profile</span>
                   <span className="nav-user-pct">{overallCompletion}%</span>
                 </Link>
                 <button type="button" className="btn nav-mobile-logout-btn" onClick={handleLogout}>
-                  Logout &rarr;
+                  Logout ↗
                 </button>
               </div>
             ) : (
-              <Link className="btn" to="/login" onClick={closeMobileMenu}>Start Your Journey ↗</Link>
+              <div className="nav-mobile-auth-stack">
+                <Link className="btn" to="/programs" onClick={closeMobileMenu}>Start Your Journey ↗</Link>
+                <Link className="nav-login-link nav-login-link-mobile" to="/login" onClick={closeMobileMenu}>Login</Link>
+              </div>
             )}
           </div>
         </nav>
@@ -317,7 +321,10 @@ const Navbar = () => {
               </button>
             </div>
           ) : (
-            <Link className="btn nav-start-corner-btn" to="/login">Start Your Journey ↗</Link>
+            <div className="nav-guest-actions">
+              <Link className="nav-login-link" to="/login" onClick={closeMobileMenu}>Login</Link>
+              <Link className="btn nav-start-corner-btn" to="/programs" onClick={closeMobileMenu}>Start Your Journey ↗</Link>
+            </div>
           )}
 
           <button

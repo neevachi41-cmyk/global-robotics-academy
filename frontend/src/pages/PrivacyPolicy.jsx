@@ -84,10 +84,10 @@ const PrivacyPolicy = () => {
             </p>
             <div className="prog-hero-pills">
               <Link to="/terms-and-conditions" className="legal-hero-link">
-                Read Terms &amp; Conditions &rarr;
+                Read Terms &amp; Conditions ↗
               </Link>
               <Link to="/contact" className="legal-hero-link">
-                Data / Privacy Request &rarr;
+                Data / Privacy Request ↗
               </Link>
             </div>
           </div>
@@ -135,7 +135,7 @@ const PrivacyPolicy = () => {
                 Terms &amp; Conditions
               </Link>
               <Link to="/contact" className="cd-btn-primary">
-                Contact Us &rarr;
+                Contact Us ↗
               </Link>
             </div>
           </div>

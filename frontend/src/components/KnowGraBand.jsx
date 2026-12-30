@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { statsAPI } from '../services/api';
 import { DEFAULT_STATS } from '../data/defaultStats';
 import AutoFitText, { AutoFitGroup } from './AutoFitText.jsx';
@@ -36,11 +37,11 @@ const KnowGraBand = () => {
                 <span className="accent">We build the ecosystem.</span>
               </h2>
               <p>
-                Global Robotics Academy (GRA) is a complete ecosystem for Robotics, STEM, and Competitive Innovation, empowering students to move beyond learning and become creators, builders, and competitors, creating opportunities to learn, collaborate, innovate, and compete at national and international levels. Through our interactive and gamified online learning platform, DIY Plug-and-Play Robotics and Electronics Kits, and guided hands-on learning experiences, we enable students to explore technology both inside and outside the classroom.
+                Global Robotics Academy empowers students with hands-on DIY kits, guided STEM mentorship, and competition-grade arenas — moving young innovators from their first circuit to national and global stages.
               </p>
-              <p>
-                GRA also partners with schools, colleges, and organisations to conduct professional robotics competitions on their campuses, providing expert jury members, competition arenas, and complete event support. Alongside this, we deliver structured, yearlong STEM, Robotics, and Innovation programs for educational institutions, nurturing practical skills, engineering mindsets, and a spirit of innovation from an early age. At GRA, we don&apos;t just teach robotics; we build the ecosystem where young innovators learn, create, compete, and shape the future.
-              </p>
+              <Link className="know-gra-about-link" to="/about">
+                Read our full story ↗
+              </Link>
             </div>
 
             <AutoFitGroup>

@@ -129,7 +129,7 @@ export const ONLINE_COURSES = [
         name: 'Complete Arduino Learning Kit',
         price: '₹1,499',
         description: 'Official STEMSAGE Complete Arduino Learning Kit with Arduino UNO R3, sensors, servo, OLED display, breadboard, jumper wires, and power supply.',
-        image: '/kit-arduino.png',
+        image: '/kit-arduino.webp',
       },
     ],
   },
@@ -144,7 +144,7 @@ export const ONLINE_COURSES = [
     tagline: 'Connect Sensors, Devices & Smart Automation to the Cloud.',
     description: 'Connect sensors and devices to the internet and build smart, connected projects.',
     age: '14+',
-    duration: '2 Week',
+    duration: '2 weeks',
     price: '₹2,999',
     priceNote: 'Live sessions & certificate',
     highlights: ['Smart Home Projects', 'Wi-Fi & Cloud', 'Live Telemetry', 'Certified Program'],
@@ -202,7 +202,7 @@ export const ONLINE_COURSES = [
         name: 'Embedded System & IoT Starter Kit',
         price: '₹1,999',
         description: 'Complete IoT starter kit with Wi-Fi development board, environment sensors, relay module, breadboard, and wiring accessories for building connected smart projects.',
-        image: '/kit-iot.png',
+        image: '/kit-iot.webp',
       },
     ],
     toolkit: [
@@ -225,7 +225,7 @@ export const ONLINE_COURSES = [
     tagline: 'Design, Code & Publish Your Own Playable Games.',
     description: 'Design, code and publish your own playable games.',
     age: '10+',
-    duration: '2 Week',
+    duration: '2 weeks',
     price: '₹2,999',
     priceNote: 'Live sessions & certificate',
     highlights: ['Playable 2D Games', 'Game Physics & Logic', 'Level Design', 'Certified Program'],
@@ -571,7 +571,7 @@ export const ONLINE_COURSES = [
         name: 'Complete Arduino Learning Kit',
         price: '₹2,499',
         description: 'Complete Arduino embedded hardware kit with microcontroller board, sensors, motor drivers, display module, and wiring accessories.',
-        image: '/kit-arduino.png',
+        image: '/kit-arduino.webp',
       },
     ],
   },
@@ -644,7 +644,7 @@ export const ONLINE_COURSES = [
         name: 'Embedded System & IoT Starter Kit',
         price: '₹2,999',
         description: 'Advanced IoT hardware kit with ESP32 Wi-Fi + BLE board, multi-sensor pack, optocoupler relay module, and cloud dashboard sandbox access.',
-        image: '/kit-iot.png',
+        image: '/kit-iot.webp',
       },
     ],
     toolkit: [
@@ -1316,10 +1316,138 @@ export const SPECIAL_PROGRAMS = [
       { sr: 3, name: 'Hardware Kit Guidance & Simulation Tools', qty: 'Included' },
       { sr: 4, name: 'Regular Parent Progress Reports & Certificate', qty: 'Included' },
     ],
+    images: [
+      { url: '/one-on-one-mentoring.webp', description: 'Personalized 1:1 robotics mentoring tailored to your child.' },
+    ],
   },
 ];
 
-export const ALL_COURSES = [...ONLINE_COURSES, ...OFFLINE_WORKSHOPS, ...SPECIAL_PROGRAMS];
+export const LONG_TERM_PROGRAMS = [
+  {
+    slug: 'robotics-competition-preparation',
+    section: 'Long-Term Competition Programs',
+    kind: 'roborace',
+    icon: 'fa-solid fa-robot',
+    badge: 'Long-Term · Competition',
+    variant: 'offline',
+    title: 'Robotics Competition Preparation',
+    tagline: 'Comprehensive Training for School & National Robotics Championships.',
+    description: 'Comprehensive training for school and national robotics championships, covering mechanical design, electronics, programming, and competition strategy.',
+    age: '10–18',
+    duration: '6–12 months',
+    price: 'Fee on request',
+    priceNote: 'Institutional & long-term cohort fee schedule',
+    highlights: ['Mechanical Design', 'Electronics & Circuits', 'Programming & Logic', 'Competition Strategy'],
+    overview: [
+      'A structured multi-month engineering track preparing school teams for national and international robotics arenas.',
+      'Students master CAD-inspired chassis assembly, actuator selection, embedded control, and timed match reliability.',
+    ],
+    ...buildStandardEducation('competition robotics systems', 'WRO, Technoxian, and National Robotics Leagues'),
+  },
+  {
+    slug: 'drone-competition-preparation',
+    section: 'Long-Term Competition Programs',
+    kind: 'drone',
+    icon: 'fa-solid fa-helicopter',
+    badge: 'Long-Term · Aerial',
+    variant: 'offline',
+    title: 'Drone Competition Preparation',
+    tagline: 'Aerodynamics, Flight Control & Precision Aerial Missions.',
+    description: 'Specialized program for drone racing, surveillance, and payload competitions, focusing on aerodynamics, flight control, and precision piloting.',
+    age: '12–18',
+    duration: '4–8 months',
+    price: 'Fee on request',
+    priceNote: 'Institutional & long-term cohort fee schedule',
+    highlights: ['Aerodynamics', 'Flight Control Systems', 'Precision Piloting', 'Payload Missions'],
+    overview: [
+      'Trains student squads to assemble, calibrate, and pilot competition multi-rotors across obstacle courses and payload drops.',
+      'Combines simulator stick training with safe field flight calibration and mission telemetry.',
+    ],
+    ...buildStandardEducation('drone aerodynamics and flight controllers', 'Aerial Robotics and Autonomous UAV Leagues'),
+  },
+  {
+    slug: 'ai-and-coding-competition-preparation',
+    section: 'Long-Term Competition Programs',
+    kind: 'aiml',
+    icon: 'fa-solid fa-laptop-code',
+    badge: 'Long-Term · AI & Coding',
+    variant: 'advanced',
+    title: 'AI & Coding Competition Preparation',
+    tagline: 'Algorithms, Computer Vision & Hackathon Engineering.',
+    description: 'Training for hackathons, AI challenges, and coding competitions with emphasis on algorithms, machine learning, and software development.',
+    age: '13–18',
+    duration: '6–10 months',
+    price: 'Fee on request',
+    priceNote: 'Institutional & long-term cohort fee schedule',
+    highlights: ['Algorithms & Data Structures', 'Machine Learning', 'Software Development', 'Hackathon Strategy'],
+    overview: [
+      'Builds algorithmic problem-solving, Python/C++ fluency, and applied AI workflows for national coding olympiads and hardware-software hackathons.',
+    ],
+    ...buildStandardEducation('applied algorithms and machine learning', 'AI Olympiads and National Innovation Hackathons'),
+  },
+  {
+    slug: 'innovation-challenge-preparation',
+    section: 'Long-Term Competition Programs',
+    kind: 'iot',
+    icon: 'fa-solid fa-lightbulb',
+    badge: 'Long-Term · Innovation',
+    variant: 'online',
+    title: 'Innovation Challenge Preparation',
+    tagline: 'Design Thinking, Rapid Prototyping & Jury Pitching.',
+    description: 'Program focused on creative problem-solving, prototyping, and presentation skills for innovation and design thinking competitions.',
+    age: '11–18',
+    duration: '4–6 months',
+    price: 'Fee on request',
+    priceNote: 'Institutional & long-term cohort fee schedule',
+    highlights: ['Design Thinking', 'Rapid Prototyping', 'Problem Solving', 'Jury Pitching'],
+    overview: [
+      'Guides student innovators from identifying real community problems to building functional IoT/sensor prototypes and defending their engineering decisions before competition juries.',
+    ],
+    ...buildStandardEducation('design thinking and IoT prototyping', 'ATL Marathon, IRIS, and WRO Future Innovators'),
+  },
+  {
+    slug: 'advanced-robotics-and-automation',
+    section: 'Long-Term Competition Programs',
+    kind: 'autonomous',
+    icon: 'fa-solid fa-gears',
+    badge: 'Long-Term · Advanced',
+    variant: 'advanced',
+    title: 'Advanced Robotics & Automation',
+    tagline: 'Autonomous Navigation, Computer Vision & Industrial Automation.',
+    description: 'Advanced program for experienced students focusing on autonomous systems, computer vision, and industrial automation concepts.',
+    age: '14–18',
+    duration: '8–14 months',
+    price: 'Fee on request',
+    priceNote: 'Institutional & long-term cohort fee schedule',
+    highlights: ['Computer Vision', 'Autonomous Systems', 'Industrial Automation', 'ROS Foundations'],
+    overview: [
+      'Prepares senior and college-bound builders for autonomous robotics tracks using vision sensors, PID navigation, and multi-actuator automation architectures.',
+    ],
+    ...buildStandardEducation('autonomous robotics and vision systems', 'Autonomous Mobile Robotics and Industrial Systems'),
+  },
+  {
+    slug: 'competition-team-training',
+    section: 'Long-Term Competition Programs',
+    kind: 'robosoccer',
+    icon: 'fa-solid fa-users',
+    badge: 'Long-Term · Squad',
+    variant: 'offline',
+    title: 'Competition Team Training',
+    tagline: 'Full Squad Formation, Role Definition & Arena Simulation.',
+    description: 'Complete team development program for forming and training competition-ready robotics teams with defined roles and responsibilities.',
+    age: '12–18',
+    duration: '12–18 months',
+    price: 'Fee on request',
+    priceNote: 'Institutional & long-term cohort fee schedule',
+    highlights: ['Team Formation', 'Role Definition', 'Match Simulation', 'Global Pathways'],
+    overview: [
+      'Develops cohesive 3–5 member school and college robotics squads with dedicated mechanical, electrical, programming, and pit-crew responsibilities trained under competition simulation.',
+    ],
+    ...buildStandardEducation('team robotics engineering', 'WRO, Technoxian, FIRST, and National Team Leagues'),
+  },
+];
+
+export const ALL_COURSES = [...ONLINE_COURSES, ...OFFLINE_WORKSHOPS, ...SPECIAL_PROGRAMS, ...LONG_TERM_PROGRAMS];
 
 export const getCourseBySlug = (slug) => ALL_COURSES.find((c) => c.slug === slug);
 
@@ -1333,26 +1461,73 @@ export const slugifyCourseTitle = (text = '') =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
+const formatCompactAge = (rawAge = '10+') => {
+  const cleaned = String(rawAge)
+    .replace(/\byears?\b/gi, '')
+    .replace(/\byrs?\b/gi, '')
+    .replace(/-/g, '–')
+    .trim();
+  return cleaned || '10+';
+};
+
 export const normalizeCourseRecord = (item) => {
   if (!item) return null;
   const title = item.title || item.name || 'Untitled Course';
   const slug = item.slug || slugifyCourseTitle(title);
   const baseMatch = ALL_COURSES.find((c) => c.slug === slug || c.title.toLowerCase() === title.toLowerCase());
 
-  const badge = item.badge || baseMatch?.badge || (item.section === 'Offline Competitive Robotics Workshops' ? 'Offline' : 'Online');
+  const badge =
+    item.badge ||
+    baseMatch?.badge ||
+    (item.section === 'Offline Competitive Robotics Workshops'
+      ? 'Offline'
+      : item.section === 'Long-Term Competition Programs'
+        ? 'Long-Term'
+        : 'Online');
   const variant =
     item.variant ||
     baseMatch?.variant ||
     (badge.toLowerCase().includes('advanced') ? 'advanced' : badge.toLowerCase().includes('offline') ? 'offline' : 'online');
 
+  const durationRaw = String(item.duration || baseMatch?.duration || '1 week').replace(/\b2 Week\b/i, '2 weeks');
+  const isLongTerm =
+    Boolean(item.section === 'Long-Term Competition Programs') ||
+    Boolean(baseMatch?.section === 'Long-Term Competition Programs') ||
+    /month/i.test(durationRaw);
+
   const section =
     item.section ||
     baseMatch?.section ||
-    (variant === 'offline' ? 'Offline Competitive Robotics Workshops' : 'Online Courses');
+    (isLongTerm
+      ? 'Long-Term Competition Programs'
+      : variant === 'offline'
+        ? 'Offline Competitive Robotics Workshops'
+        : 'Online Courses');
 
-  const age = item.age || item.ageGroup || baseMatch?.age || '10+';
-  const duration = item.duration || baseMatch?.duration || '1 Week';
+  const age = formatCompactAge(item.age || item.ageGroup || baseMatch?.age || '10+');
+  const duration = durationRaw;
   const defaultEdu = buildStandardEducation(title, 'Robotics, AI, and Automation');
+
+  // Fix A6: Never apply 1-week ₹1,999 fee fallback to long-term multi-month programs
+  const defaultFee = isLongTerm ? 'Fee on request' : baseMatch?.price || 'Fee on request';
+  const resolvedPrice =
+    item.price && !(isLongTerm && String(item.price).trim() === '₹1,999')
+      ? item.price
+      : defaultFee;
+  const resolvedPriceNote =
+    item.priceNote ||
+    baseMatch?.priceNote ||
+    (isLongTerm ? 'Institutional & long-term cohort fee schedule' : 'Live sessions & certificate');
+
+  // Fix C13: Remove unverified placeholder "4.9 (120+ reviews)" unless a real non-placeholder rating exists
+  const rawRating = String(item.rating || '').trim();
+  const rawCount = String(item.ratingCount || '').trim();
+  const isPlaceholderRating = !rawRating || (rawRating === '4.9' && (!rawCount || rawCount === '120+'));
+  const verifiedRating = isPlaceholderRating ? '' : rawRating;
+  const verifiedRatingCount = isPlaceholderRating ? '' : rawCount;
+
+  const baseImages = Array.isArray(baseMatch?.images) ? baseMatch.images : [];
+  const rawImages = Array.isArray(item.images) && item.images.length > 0 ? item.images : baseImages;
 
   return {
     ...baseMatch,
@@ -1370,10 +1545,10 @@ export const normalizeCourseRecord = (item) => {
     age,
     ageGroup: age,
     duration,
-    price: item.price || baseMatch?.price || '₹1,999',
-    priceNote: item.priceNote || baseMatch?.priceNote || 'Live sessions & certificate',
-    rating: item.rating || baseMatch?.rating || '4.9',
-    ratingCount: item.ratingCount || baseMatch?.ratingCount || '120+',
+    price: resolvedPrice,
+    priceNote: resolvedPriceNote,
+    rating: verifiedRating,
+    ratingCount: verifiedRatingCount,
     highlights:
       Array.isArray(item.highlights) && item.highlights.length > 0
         ? item.highlights
@@ -1433,8 +1608,8 @@ export const normalizeCourseRecord = (item) => {
       batchSize: item.implementation?.batchSize || baseMatch?.implementation?.batchSize || 'Mentored Small Batches',
       mode: item.implementation?.mode || baseMatch?.implementation?.mode || (variant === 'offline' ? 'On-Campus / GRA Lab' : 'Online'),
     },
-    images: Array.isArray(item.images)
-      ? item.images
+    images: Array.isArray(rawImages)
+      ? rawImages
           .map((img) =>
             typeof img === 'string'
               ? { url: img.trim(), description: '' }
@@ -1444,25 +1619,22 @@ export const normalizeCourseRecord = (item) => {
           )
           .filter((img) => img && img.url)
       : [],
-    trainer: {
-      name: item.trainer?.name || 'GRA Lead Robotics Mentor',
-      role: item.trainer?.role || 'Competition & STEM Mentor',
-      bio:
-        item.trainer?.bio ||
-        'Experienced robotics engineer and competition mentor guiding students through hands-on builds, debugging, and real-world problem solving.',
-      photo: item.trainer?.photo || '',
-    },
+    trainer: item.trainer?.photo
+      ? {
+          name: item.trainer?.name || 'GRA Lead Robotics Mentor',
+          role: item.trainer?.role || 'Competition & STEM Mentor',
+          bio:
+            item.trainer?.bio ||
+            'Experienced robotics engineer and competition mentor guiding students through hands-on builds, debugging, and real-world problem solving.',
+          photo: item.trainer?.photo,
+        }
+      : baseMatch?.trainer?.photo
+        ? baseMatch.trainer
+        : null,
     addonKits:
       Array.isArray(item.addonKits) && item.addonKits.length > 0
         ? item.addonKits
-        : baseMatch?.addonKits || [
-            {
-              name: `${title} Project Kit`,
-              price: variant === 'offline' ? '₹2,499' : variant === 'advanced' ? '₹2,999' : '₹1,499',
-              description: `Complete hands-on hardware kit curated specifically for all ${title} builds, sensors, and final project demonstrations.`,
-              image: '',
-            },
-          ],
+        : baseMatch?.addonKits || [],
     toolkit:
       Array.isArray(item.toolkit) && item.toolkit.length > 0
         ? item.toolkit

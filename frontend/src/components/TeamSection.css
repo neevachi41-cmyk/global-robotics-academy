@@ -324,21 +324,177 @@
 
 .team-image-wrapper {
   position: relative;
-
   height: 160px;
-
   overflow: hidden;
+  background: #ffffff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
 
-  background: #ffffff;
+.team-image-wrapper.has-background {
+  background: #ffffff !important;
+}
 
+/* C21: Interactive team button reset + modal styles */
+.team-card-interactive {
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+  padding: 0;
+}
+
+.team-card-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.team-category-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #006E8A;
+  background: #e0f4fa;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.team-view-more-hint {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #006E8A;
+}
+
+.gra-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  background: rgba(9, 19, 34, 0.72);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
 
-.team-image-wrapper.has-background {
-  background: #f0f0f0;
+.gra-team-modal {
+  position: relative;
+  width: min(600px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: 0 24px 60px rgba(2, 8, 23, 0.35);
+}
+
+.gra-team-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.gra-team-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-right: 34px;
+}
+
+.gra-team-modal-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gra-team-modal-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.gra-team-modal-head h3 {
+  margin: 4px 0 4px;
+  font-size: 1.35rem;
+  color: #091322;
+}
+
+.gra-team-modal-city {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.gra-team-modal-block {
+  margin-bottom: 16px;
+}
+
+.gra-team-modal-block strong {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #006E8A;
+  margin-bottom: 6px;
+}
+
+.gra-team-modal-block p,
+.gra-team-modal-block ul {
+  margin: 0;
+  font-size: 1rem;
+  color: #1e293b;
+  line-height: 1.55;
+}
+
+.gra-team-modal-block ul {
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.gra-team-roles-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gra-team-role-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.gra-team-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
 }
 
 .team-image {

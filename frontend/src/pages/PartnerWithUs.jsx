@@ -13,7 +13,7 @@ const WHO_CAN_PARTNER = [
     defaultService: 'STEM / Robotics Lab Setup',
     description:
       'CBSE, ICSE, IB, and State Board schools seeking NEP 2020 & ATL-aligned robotics labs, graded curriculum, and inter-school teams.',
-    tag: 'Select School Track',
+    tag: 'School Track',
   },
   {
     icon: 'fa-solid fa-graduation-cap',
@@ -22,7 +22,7 @@ const WHO_CAN_PARTNER = [
     defaultService: 'Tech-Fest & Competitive Bootcamps',
     description:
       'Universities and polytechnics hosting RoboWars, Drone & Autonomous bootcamps, robotics clubs, and flagship tech-fest arenas.',
-    tag: 'Select College Track',
+    tag: 'College Track',
   },
   {
     icon: 'fa-solid fa-building-user',
@@ -31,7 +31,7 @@ const WHO_CAN_PARTNER = [
     defaultService: 'Residential Society Robotics Club',
     description:
       'Gated communities and RWAs bringing weekend hands-on robotics clubs and free discovery trials right inside their clubhouse.',
-    tag: 'Select Society Track',
+    tag: 'Society Track',
   },
   {
     icon: 'fa-solid fa-seedling',
@@ -40,7 +40,7 @@ const WHO_CAN_PARTNER = [
     defaultService: 'Corporate CSR & STEM Outreach',
     description:
       'Corporate CSR teams and NGOs funding high-impact STEM innovation labs, teacher enablement, and district showcases.',
-    tag: 'Select CSR Track',
+    tag: 'CSR Track',
   },
   {
     icon: 'fa-solid fa-globe',
@@ -49,7 +49,7 @@ const WHO_CAN_PARTNER = [
     defaultService: 'Campus Competition Hosting',
     description:
       'Tournament organisers, EdTech platforms, and robotics mentors collaborating on championships, arenas, and regional centres.',
-    tag: 'Select Collaborator Track',
+    tag: 'Collaborator Track',
   },
 ];
 
@@ -348,9 +348,8 @@ const PartnerWithUs = () => {
                   type="button"
                   onClick={() => scrollToFormWithTrack(partner.category, partner.defaultService)}
                   className="part-card-pill-link"
-                  style={{ width: 'fit-content', cursor: 'pointer' }}
                 >
-                  {partner.tag} <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  {partner.tag} ↗
                 </button>
               </article>
             ))}

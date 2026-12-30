@@ -159,6 +159,7 @@ const DemoLectureForm = ({
       </div>
 
       <form className="dlf-form" onSubmit={handleSubmit} noValidate>
+        {/* C28: Primary 4 required fields first — Name, Phone, City, Grade */}
         <div className="dlf-row">
           <div className="dlf-field">
             <label htmlFor={`${id}-name`}>Parent / student name *</label>
@@ -177,25 +178,6 @@ const DemoLectureForm = ({
             {fieldErrors.name && <span className="gra-field-error">{fieldErrors.name}</span>}
           </div>
           <div className="dlf-field">
-            <label htmlFor={`${id}-email`}>Email address *</label>
-            <input
-              id={`${id}-email`}
-              type="email"
-              name="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              value={formData.email}
-              onChange={handleChange}
-              className={fieldErrors.email ? 'gra-input-invalid' : ''}
-              aria-invalid={Boolean(fieldErrors.email)}
-              required
-            />
-            {fieldErrors.email && <span className="gra-field-error">{fieldErrors.email}</span>}
-          </div>
-        </div>
-
-        <div className="dlf-row">
-          <div className="dlf-field">
             <label htmlFor={`${id}-phone`}>Phone number *</label>
             <input
               id={`${id}-phone`}
@@ -211,6 +193,9 @@ const DemoLectureForm = ({
             />
             {fieldErrors.phone && <span className="gra-field-error">{fieldErrors.phone}</span>}
           </div>
+        </div>
+
+        <div className="dlf-row">
           <div className="dlf-field">
             <label htmlFor={`${id}-city`}>City *</label>
             <select
@@ -232,56 +217,6 @@ const DemoLectureForm = ({
             </select>
             {fieldErrors.city && <span className="gra-field-error">{fieldErrors.city}</span>}
           </div>
-        </div>
-
-        <div className="dlf-row">
-          <div className="dlf-field">
-            <label htmlFor={`${id}-locality`}>Locality *</label>
-            <select
-              id={`${id}-locality`}
-              name="locality"
-              autoComplete="off"
-              value={formData.locality}
-              onChange={handleChange}
-              className={fieldErrors.locality ? 'gra-input-invalid' : ''}
-              aria-invalid={Boolean(fieldErrors.locality)}
-              required
-            >
-              <option value="">Select your locality</option>
-              {localityOptions.map((loc) => (
-                <option key={loc} value={loc}>
-                  {loc}
-                </option>
-              ))}
-              {!formData.city && (
-                <option value="Online / Any Locality">Online / Any Locality</option>
-              )}
-            </select>
-            {fieldErrors.locality && <span className="gra-field-error">{fieldErrors.locality}</span>}
-          </div>
-          <div className="dlf-field">
-            <label htmlFor={`${id}-classType`}>Class type *</label>
-            <select
-              id={`${id}-classType`}
-              name="classType"
-              autoComplete="off"
-              value={formData.classType}
-              onChange={handleChange}
-              className={fieldErrors.classType ? 'gra-input-invalid' : ''}
-              aria-invalid={Boolean(fieldErrors.classType)}
-              required
-            >
-              <option value="">Online or offline?</option>
-              <option value="Online 1:1 Live">Online (1:1 Live)</option>
-              <option value="Offline at Home">Offline (At Home)</option>
-              <option value="Society Residential Batch">Society Residential Batch</option>
-              <option value="Either Online or Offline">Either Online or Offline</option>
-            </select>
-            {fieldErrors.classType && <span className="gra-field-error">{fieldErrors.classType}</span>}
-          </div>
-        </div>
-
-        <div className="dlf-row">
           <div className="dlf-field">
             <label htmlFor={`${id}-grade`}>Class / grade *</label>
             <select
@@ -304,57 +239,120 @@ const DemoLectureForm = ({
             </select>
             {fieldErrors.grade && <span className="gra-field-error">{fieldErrors.grade}</span>}
           </div>
-          <div className="dlf-field">
-            <label htmlFor={`${id}-domain`}>Robotics domain</label>
-            <select
-              id={`${id}-domain`}
-              name="domain"
-              autoComplete="off"
-              value={formData.domain}
-              onChange={handleChange}
-            >
-              <option value="">What interests your child?</option>
-              <option value="Arduino & Electronics">Arduino &amp; Electronics</option>
-              <option value="IoT & Smart Systems">IoT &amp; Smart Systems</option>
-              <option value="Scratch & Block Coding">Scratch &amp; Block Coding</option>
-              <option value="Game Development">Game Development</option>
-              <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
-              <option value="Competitive Robotics (WRO / Technoxian)">Competitive Robotics (WRO / Technoxian)</option>
-              <option value="Drones & Autonomous Bots">Drones &amp; Autonomous Bots</option>
-              <option value="Space Robotics">Space Robotics</option>
-            </select>
+        </div>
+
+        {/* Optional preferences */}
+        <details className="dlf-optional-details">
+          <summary>Additional preferences (optional — email, locality, mode &amp; domain)</summary>
+          <div className="dlf-optional-body">
+            <div className="dlf-row">
+              <div className="dlf-field">
+                <label htmlFor={`${id}-email`}>Email address</label>
+                <input
+                  id={`${id}-email`}
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  className={fieldErrors.email ? 'gra-input-invalid' : ''}
+                  aria-invalid={Boolean(fieldErrors.email)}
+                />
+                {fieldErrors.email && <span className="gra-field-error">{fieldErrors.email}</span>}
+              </div>
+              <div className="dlf-field">
+                <label htmlFor={`${id}-locality`}>Locality</label>
+                <select
+                  id={`${id}-locality`}
+                  name="locality"
+                  autoComplete="off"
+                  value={formData.locality}
+                  onChange={handleChange}
+                >
+                  <option value="">Select your locality</option>
+                  {localityOptions.map((loc) => (
+                    <option key={loc} value={loc}>
+                      {loc}
+                    </option>
+                  ))}
+                  {!formData.city && (
+                    <option value="Online / Any Locality">Online / Any Locality</option>
+                  )}
+                </select>
+              </div>
+            </div>
+
+            <div className="dlf-row">
+              <div className="dlf-field">
+                <label htmlFor={`${id}-classType`}>Class type</label>
+                <select
+                  id={`${id}-classType`}
+                  name="classType"
+                  autoComplete="off"
+                  value={formData.classType}
+                  onChange={handleChange}
+                >
+                  <option value="">Online or offline?</option>
+                  <option value="Online 1:1 Live">Online (1:1 Live)</option>
+                  <option value="Offline at Home">Offline (At Home)</option>
+                  <option value="Society Residential Batch">Society Residential Batch</option>
+                  <option value="Either Online or Offline">Either Online or Offline</option>
+                </select>
+              </div>
+              <div className="dlf-field">
+                <label htmlFor={`${id}-domain`}>Robotics domain</label>
+                <select
+                  id={`${id}-domain`}
+                  name="domain"
+                  autoComplete="off"
+                  value={formData.domain}
+                  onChange={handleChange}
+                >
+                  <option value="">What interests your child?</option>
+                  <option value="Arduino & Electronics">Arduino &amp; Electronics</option>
+                  <option value="IoT & Smart Systems">IoT &amp; Smart Systems</option>
+                  <option value="Scratch & Block Coding">Scratch &amp; Block Coding</option>
+                  <option value="Game Development">Game Development</option>
+                  <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+                  <option value="Competitive Robotics (WRO / Technoxian)">Competitive Robotics (WRO / Technoxian)</option>
+                  <option value="Drones & Autonomous Bots">Drones &amp; Autonomous Bots</option>
+                  <option value="Space Robotics">Space Robotics</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="dlf-field">
+              <label htmlFor={`${id}-level`}>Current robotics learning level</label>
+              <select
+                id={`${id}-level`}
+                name="level"
+                autoComplete="off"
+                value={formData.level}
+                onChange={handleChange}
+              >
+                <option value="">Select current learning level</option>
+                <option value="Complete Beginner">Complete Beginner (No prior experience)</option>
+                <option value="Basic Exposure">Basic Exposure (School labs / DIY kits)</option>
+                <option value="Intermediate">Intermediate (Built projects / coded before)</option>
+                <option value="Competition Level">Competition Level (Preparing for tournaments)</option>
+              </select>
+            </div>
+
+            <div className="dlf-field">
+              <label htmlFor={`${id}-requirements`}>Your specific requirements</label>
+              <textarea
+                id={`${id}-requirements`}
+                name="requirements"
+                autoComplete="off"
+                rows="3"
+                placeholder="Tell us about your child's interests, goals and preferred timings..."
+                value={formData.requirements}
+                onChange={handleChange}
+              />
+            </div>
           </div>
-        </div>
-
-        <div className="dlf-field">
-          <label htmlFor={`${id}-level`}>Current robotics learning level</label>
-          <select
-            id={`${id}-level`}
-            name="level"
-            autoComplete="off"
-            value={formData.level}
-            onChange={handleChange}
-          >
-            <option value="">Select current learning level</option>
-            <option value="Complete Beginner">Complete Beginner (No prior experience)</option>
-            <option value="Basic Exposure">Basic Exposure (School labs / DIY kits)</option>
-            <option value="Intermediate">Intermediate (Built projects / coded before)</option>
-            <option value="Competition Level">Competition Level (Preparing for tournaments)</option>
-          </select>
-        </div>
-
-        <div className="dlf-field">
-          <label htmlFor={`${id}-requirements`}>Your specific requirements</label>
-          <textarea
-            id={`${id}-requirements`}
-            name="requirements"
-            autoComplete="off"
-            rows="3"
-            placeholder="Tell us about your child's interests, goals and preferred timings.."
-            value={formData.requirements}
-            onChange={handleChange}
-          />
-        </div>
+        </details>
 
         {status.message && (
           <div className={`dlf-status ${status.type === 'success' ? 'is-success' : 'is-error'}`}>
@@ -371,7 +369,7 @@ const DemoLectureForm = ({
             ? 'Submitting Request...'
             : status.type === 'success'
             ? '✓ Free Demo Booked!'
-            : 'Book a Free Demo Class \u2197'}
+            : 'Book a Free Demo Class ↗'}
         </button>
       </form>
     </div>

@@ -21,6 +21,11 @@ const staffMemberSchema = new mongoose.Schema({
     default: '',
     trim: true,
   },
+  linkedinUrl: {
+    type: String,
+    default: '',
+    trim: true,
+  },
   order: {
     type: Number,
     default: 0,

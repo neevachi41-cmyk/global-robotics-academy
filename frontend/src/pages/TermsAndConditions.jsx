@@ -113,10 +113,10 @@ const TermsAndConditions = () => {
             </p>
             <div className="prog-hero-pills">
               <Link to="/privacy-policy" className="legal-hero-link">
-                Read Privacy Policy &rarr;
+                Read Privacy Policy ↗
               </Link>
               <Link to="/contact" className="legal-hero-link">
-                Contact Legal / Support &rarr;
+                Contact Legal / Support ↗
               </Link>
             </div>
           </div>
@@ -164,7 +164,7 @@ const TermsAndConditions = () => {
                 Privacy Policy
               </Link>
               <Link to="/contact" className="cd-btn-primary">
-                Contact Us &rarr;
+                Contact Us ↗
               </Link>
             </div>
           </div>

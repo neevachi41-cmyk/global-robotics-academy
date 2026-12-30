@@ -79,21 +79,19 @@ const Hero = () => {
             NATIONAL &amp; INTERNATIONAL COMPETITION PREPARATION
           </div>
           <h1>
-            FROM
+            From classroom
             <br />
-            CLASSROOM
-            <br />
-            <span className="hero-accent">TO COMPETITION.</span>
+            <span className="hero-accent">to competition.</span>
           </h1>
           <p className="hero-subtitle">
             Global Robotics Academy prepares students for national and international robotics, STEM, AI, coding, innovation and technology competitions.
           </p>
           <div className="hero-ctas">
             <Link className="btn hero-btn-primary" to="/programs">
-              For Students &amp; Parents &rsaquo;
+              For Students &amp; Parents ↗
             </Link>
             <Link className="btn hero-btn-outline" to="/schools-colleges">
-              For Schools &amp; Colleges &rsaquo;
+              For Schools &amp; Colleges ↗
             </Link>
           </div>
         </div>

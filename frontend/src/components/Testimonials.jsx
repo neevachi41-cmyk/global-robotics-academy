@@ -78,6 +78,8 @@ const TestimonialCard = ({ item }) => {
           <img
             src={item.imageUrl}
             alt={item.name}
+            loading="lazy"
+            decoding="async"
             className="testimonial-avatar-img"
           />
         ) : (
@@ -248,7 +250,7 @@ const Testimonials = () => {
                 aria-label="Previous reviews"
               >
                 <span className="testimonials-scroll-arrow" aria-hidden="true">
-                  &larr;
+                  ←
                 </span>
                 <span>Prev</span>
               </button>
@@ -278,7 +280,7 @@ const Testimonials = () => {
               >
                 <span>Next</span>
                 <span className="testimonials-scroll-arrow" aria-hidden="true">
-                  &rarr;
+                  →
                 </span>
               </button>
             </div>

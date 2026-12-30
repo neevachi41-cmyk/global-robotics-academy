@@ -1,16 +1,17 @@
 import React from 'react';
+import PageHero from '../components/PageHero.jsx';
 import Contact from '../components/Contact.jsx';
 import Footer from '../components/Footer.jsx';
 
 const ContactPage = () => {
   return (
     <div className="page">
-      <section className="contact-page-header">
-        <div className="wrap">
-          <h1>Contact Us</h1>
-          <p className="lede">Have questions about our programs? We'd love to hear from you.</p>
-        </div>
-      </section>
+      <PageHero
+        variant="simple"
+        eyebrow="CONTACT US"
+        title="Start a conversation."
+        subtitle="Have questions about our programs, 1:1 mentoring, or competition training? Reach out using the form or contact us directly."
+      />
       <Contact />
       <Footer />
     </div>
