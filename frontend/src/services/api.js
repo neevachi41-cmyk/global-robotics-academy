@@ -1,17 +1,28 @@
 import axios from 'axios';
 
+const DEFAULT_REMOTE_API = 'https://global-robotics-academy-1.onrender.com/api';
+
 function normalizeApiBaseUrl(raw) {
-  const base = (raw || 'http://localhost:5000/api').trim().replace(/\/+$/, '');
+  const base = (raw || DEFAULT_REMOTE_API).trim().replace(/\/+$/, '');
   return base.endsWith('/api') ? base : `${base}/api`;
 }
 
-// On Vercel deployments, route through same-origin /api rewrite (eliminates CORS & preflights completely)
-const isVercelHost =
-  typeof window !== 'undefined' && /\.vercel\.app$/i.test(window.location.hostname);
+// On Vercel deployments, route through same-origin /api rewrite (eliminates CORS & preflights completely).
+// On local Vite dev/preview when VITE_API_URL is unset or points to localhost:5000, also route through /api
+// so Vite's smart proxy uses localhost:5000 if running or seamlessly forwards to Render without ERR_CONNECTION_REFUSED.
+const host = typeof window !== 'undefined' ? window.location.hostname : '';
+const isVercelHost = /\.vercel\.app$/i.test(host);
+const isLocalHost =
+  host === 'localhost' ||
+  host === '127.0.0.1' ||
+  /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+const rawEnvApi = (import.meta.env.VITE_API_URL || '').trim();
+const pointsToLocal5000 = /^https?:\/\/(localhost|127\.0\.0\.1):5000(\/|$)/i.test(rawEnvApi);
 
-export const API_BASE_URL = isVercelHost
-  ? '/api'
-  : normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
+export const API_BASE_URL =
+  isVercelHost || (isLocalHost && (!rawEnvApi || pointsToLocal5000))
+    ? '/api'
+    : normalizeApiBaseUrl(rawEnvApi);
 
 const api = axios.create({
   baseURL: API_BASE_URL,
