@@ -9,7 +9,7 @@ function normalizeApiBaseUrl(raw) {
 const isVercelHost =
   typeof window !== 'undefined' && /\.vercel\.app$/i.test(window.location.hostname);
 
-const API_BASE_URL = isVercelHost
+export const API_BASE_URL = isVercelHost
   ? '/api'
   : normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
 

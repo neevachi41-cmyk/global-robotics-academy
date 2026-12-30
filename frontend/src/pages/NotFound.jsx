@@ -1,12 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 
 const NotFound = () => {
   return (
     <div className="page">
-      <Navbar />
       <section className="hero" style={{ minHeight: 'calc(100vh - 70px)', padding: 'clamp(40px, 8vw, 80px) 0', display: 'flex', alignItems: 'center' }}>
         <div className="wrap" style={{ textAlign: 'center', width: '100%' }}>
           <div style={{

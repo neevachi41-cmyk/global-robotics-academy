@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { contactAPI } from '../services/api';
-import Navbar from '../components/Navbar.jsx';
+import { isStudentLoggedIn } from '../utils/studentAuth';
 import Footer from '../components/Footer.jsx';
 
 const TeamForm = () => {
@@ -19,8 +19,7 @@ const TeamForm = () => {
   const [submitStatus, setSubmitStatus] = useState('');
 
   useEffect(() => {
-    const auth = localStorage.getItem('isAuthenticated');
-    if (auth !== 'true') {
+    if (!isStudentLoggedIn()) {
       navigate('/login');
     }
   }, [navigate]);
@@ -59,12 +58,11 @@ const TeamForm = () => {
 
   return (
     <div className="team-form-page">
-      <Navbar />
       <div className="wrap">
         <div className="form-container">
           <div className="form-header">
             <h1>Build Your Team</h1>
-            <p>Start your journey to competition success</p>
+            <p>Register your robotics team for upcoming national and international competitions.</p>
           </div>
           <form className="form-card" onSubmit={handleSubmit}>
           <div className="form-top"><span>Start a Conversation</span><span>01 — 05</span></div>

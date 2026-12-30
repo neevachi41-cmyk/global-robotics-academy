@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getDashboardStats } from '../../services/adminService';
+import { API_BASE_URL } from '../../services/api';
 import './Dashboard.css';
 
 const Dashboard = () => {
@@ -15,6 +16,7 @@ const Dashboard = () => {
     testimonials: 0,
     staff: 0,
     contact: 0,
+    students: 0,
   });
   const [loading, setLoading] = useState(true);
 
@@ -43,6 +45,7 @@ const Dashboard = () => {
     { title: 'Teams', value: stats.teams, icon: '👥', color: '#16c79a' },
     { title: 'Gallery Items', value: stats.gallery, icon: '🖼️', color: '#f39c12' },
     { title: 'Contact Messages', value: stats.contact, icon: '📧', color: '#9b59b6' },
+    { title: 'Students', value: stats.students || 0, icon: '🎓', color: '#0284c7' },
   ];
 
   if (loading) {
@@ -112,7 +115,7 @@ const Dashboard = () => {
         <h3>System Information</h3>
         <div className="info-card">
           <p><strong>Admin Panel Version:</strong> 1.0.0</p>
-          <p><strong>Backend API:</strong> {import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}</p>
+          <p><strong>Backend API:</strong> {API_BASE_URL}</p>
           <p><strong>Status:</strong> <span className="status-online">Online</span></p>
         </div>
       </div>
