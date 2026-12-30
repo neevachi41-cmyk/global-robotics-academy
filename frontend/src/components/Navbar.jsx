@@ -1,11 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { ALL_COURSES } from '../data/courseDetails';
+
+const QUICK_PAGES = [
+  { title: 'Online & Offline Programs', meta: 'All robotics & coding tracks', to: '/programs', badge: 'Programs' },
+  { title: '1:1 Robotics Guidance', meta: 'Personal Robo Guru + Free Demo', to: '/guidance', badge: '1:1 Live' },
+  { title: 'Society Residential Program', meta: 'In-society robotics labs + Free Trial', to: '/programs/society-residential-program', badge: 'In-Society' },
+  { title: 'Services Partnership', meta: 'School & College STEM labs & events', to: '/services-partnership', badge: 'Partners' },
+  { title: 'Partner With Us', meta: 'Submit institutional partnership enquiry', to: '/partner-with-us', badge: 'Enquiry' },
+  { title: 'Competitions & Arenas', meta: 'WRO, Technoxian & national events', to: '/competitions', badge: 'Events' },
+  { title: 'Contact GRA Team', meta: 'Phone, WhatsApp & Mumbai office', to: '/contact', badge: 'Support' },
+];
 
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // 1. Search Expand state
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchWrapRef = useRef(null);
+  const searchInputRef = useRef(null);
 
   useEffect(() => {
     const checkAuth = () => {
@@ -14,36 +31,69 @@ const Navbar = () => {
     };
 
     checkAuth();
-
-    // Listen for storage changes (for multi-tab support)
     window.addEventListener('storage', checkAuth);
     return () => window.removeEventListener('storage', checkAuth);
   }, []);
 
-  // Close menu when clicking outside
+  // Close mobile menu or search dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (isMobileMenuOpen && !event.target.closest('.nav')) {
         setIsMobileMenuOpen(false);
       }
+      if (searchOpen && searchWrapRef.current && !searchWrapRef.current.contains(event.target)) {
+        setSearchOpen(false);
+      }
     };
 
     if (isMobileMenuOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
     }
 
+    document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.body.style.overflow = 'unset';
     };
-  }, [isMobileMenuOpen]);
+  }, [isMobileMenuOpen, searchOpen]);
 
-  const isActive = (path) => {
-    return location.pathname === path;
-  };
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) {
+      return [
+        ...ALL_COURSES.slice(0, 4).map((c) => ({
+          title: c.title,
+          meta: `${c.section} · Age ${c.age} · ${c.duration}`,
+          to: `/programs/${c.slug}`,
+          badge: c.badge,
+        })),
+        ...QUICK_PAGES.slice(0, 2),
+      ];
+    }
+
+    const courseHits = ALL_COURSES.filter(
+      (c) =>
+        c.title.toLowerCase().includes(q) ||
+        c.section.toLowerCase().includes(q) ||
+        (c.description || '').toLowerCase().includes(q) ||
+        String(c.age || '').toLowerCase().includes(q)
+    ).map((c) => ({
+      title: c.title,
+      meta: `${c.section} · Age ${c.age} · ${c.duration}`,
+      to: `/programs/${c.slug}`,
+      badge: c.badge,
+    }));
+
+    const pageHits = QUICK_PAGES.filter(
+      (p) => p.title.toLowerCase().includes(q) || p.meta.toLowerCase().includes(q)
+    );
+
+    return [...courseHits, ...pageHits].slice(0, 8);
+  }, [searchQuery]);
+
+  const isActive = (path) => location.pathname === path;
 
   const handleLogout = () => {
     localStorage.removeItem('isAuthenticated');
@@ -62,6 +112,16 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   };
 
+  const handleOpenSearch = () => {
+    setSearchOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        window.setTimeout(() => searchInputRef.current?.focus(), 90);
+      }
+      return next;
+    });
+  };
+
   return (
     <header className="nav">
       <div className="nav-inner">
@@ -71,17 +131,89 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          className={`mobile-menu-btn ${isMobileMenuOpen ? 'open' : ''}`}
-          onClick={toggleMobileMenu}
-          aria-label="Toggle menu"
-          aria-expanded={isMobileMenuOpen}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        {/* Search Expand + Mobile Menu */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="gra-nav-search-wrap" ref={searchWrapRef}>
+            <div className={`gra-nav-search-box ${searchOpen ? 'is-open' : ''}`}>
+              <button
+                type="button"
+                className="gra-nav-search-trigger"
+                onClick={handleOpenSearch}
+                aria-label="Search courses and pages"
+                aria-expanded={searchOpen}
+              >
+                <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              </button>
+              <input
+                ref={searchInputRef}
+                type="text"
+                className="gra-nav-search-input"
+                placeholder="Search Arduino, Drone, 1:1..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    setSearchOpen(false);
+                  } else if (e.key === 'Enter' && searchResults.length > 0) {
+                    navigate(searchResults[0].to);
+                    setSearchOpen(false);
+                    setSearchQuery('');
+                  }
+                }}
+              />
+              {searchOpen && searchQuery && (
+                <button
+                  type="button"
+                  className="gra-nav-search-clear"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                >
+                  &times;
+                </button>
+              )}
+            </div>
+
+            {searchOpen && (
+              <div className="gra-origin-menu" role="listbox" aria-label="Search results">
+                {searchResults.length > 0 ? (
+                  searchResults.map((item) => (
+                    <Link
+                      key={`${item.to}-${item.title}`}
+                      to={item.to}
+                      className="gra-search-result"
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setSearchQuery('');
+                        closeMobileMenu();
+                      }}
+                    >
+                      <span>
+                        <span className="gra-search-result-title">{item.title}</span>
+                        <span className="gra-search-result-meta">{item.meta}</span>
+                      </span>
+                      <span className="gra-search-badge">{item.badge}</span>
+                    </Link>
+                  ))
+                ) : (
+                  <div style={{ padding: '14px', textAlign: 'center', color: '#64748b', fontSize: '0.86rem' }}>
+                    No matching courses found for &ldquo;{searchQuery}&rdquo;
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <button
+            className={`mobile-menu-btn ${isMobileMenuOpen ? 'open' : ''}`}
+            onClick={toggleMobileMenu}
+            aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
 
         <nav className={`links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
           <Link to="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMobileMenu}>About</Link>

@@ -352,8 +352,16 @@ const DemoLectureForm = ({
           </div>
         )}
 
-        <button type="submit" className="dlf-submit-btn" disabled={submitting}>
-          {submitting ? 'Booking Free Demo...' : 'Book a Free Demo Class \u2197'}
+        <button
+          type="submit"
+          className={`dlf-submit-btn gra-btn-progress ${submitting ? 'is-loading' : status.type === 'success' ? 'is-done' : ''}`}
+          disabled={submitting}
+        >
+          {submitting
+            ? 'Submitting Request...'
+            : status.type === 'success'
+            ? '✓ Free Demo Booked!'
+            : 'Book a Free Demo Class \u2197'}
         </button>
       </form>
     </div>

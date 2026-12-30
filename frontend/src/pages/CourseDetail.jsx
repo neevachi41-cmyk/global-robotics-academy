@@ -302,8 +302,12 @@ const CourseDetail = () => {
                     {submitStatus === 'error' && (
                       <p className="cd-form-error">Could not submit right now. Please try again or use the Contact page.</p>
                     )}
-                    <button type="submit" className="cd-btn-primary cd-submit-btn" disabled={isSubmitting}>
-                      {isSubmitting ? 'Submitting...' : 'Request Call Back →'}
+                    <button
+                      type="submit"
+                      className={`cd-btn-primary cd-submit-btn gra-btn-progress ${isSubmitting ? 'is-loading' : submitStatus === 'success' ? 'is-done' : ''}`}
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? 'Submitting Request...' : 'Request Call Back →'}
                     </button>
                   </form>
                 )}

@@ -1,0 +1,327 @@
+/* =========================================================
+   Purposeful UX Micro-Interactions (GRA Design System)
+   1. Search Expand  2. Skeleton Handoff  3. Tab Pill Glide
+   4. Toggle Squash  5. Origin-Aware Menu 7. Button to Progress
+========================================================= */
+
+/* 1. Search Expand + 5. Origin-Aware Menu */
+.gra-nav-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.gra-nav-search-box {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  width: 38px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  overflow: hidden;
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.gra-nav-search-box.is-open {
+  width: clamp(210px, 22vw, 270px);
+  border-color: #0096B9;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 150, 185, 0.14);
+}
+
+.gra-nav-search-trigger {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.gra-nav-search-box.is-open .gra-nav-search-trigger {
+  color: #0096B9;
+}
+
+.gra-nav-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: #0f172a;
+  padding-right: 10px;
+}
+
+.gra-nav-search-clear {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0 10px 0 4px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+@keyframes graOriginUnfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.gra-origin-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(340px, 88vw);
+  max-height: 360px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(9, 19, 34, 0.18);
+  padding: 8px;
+  z-index: 2000;
+  transform-origin: top right;
+  animation: graOriginUnfold 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gra-search-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+  color: #0f172a;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.gra-search-result:hover {
+  background: #eff7ff;
+}
+
+.gra-search-result-title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.gra-search-result-meta {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.gra-search-badge {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+/* 5. Origin-Aware Mobile Menu */
+@media (max-width: 960px) {
+  .links.mobile-open {
+    transform-origin: top right;
+    animation: graOriginUnfold 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .gra-nav-search-box.is-open {
+    width: clamp(160px, 42vw, 230px);
+  }
+}
+
+/* 2. Skeleton Handoff */
+@keyframes graShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gra-skeleton-page {
+  min-height: 70vh;
+  background: #ffffff;
+  animation: graOriginUnfold 0.2s ease;
+}
+
+.gra-skeleton-hero {
+  background: #091322;
+  padding: 88px 0 64px;
+}
+
+.gra-skeleton-bar {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: graShimmer 1.4s ease-in-out infinite;
+}
+
+.gra-skeleton-bar.is-dark {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.14) 25%, rgba(148, 163, 184, 0.28) 50%, rgba(148, 163, 184, 0.14) 75%);
+  background-size: 200% 100%;
+}
+
+.gra-skeleton-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 48px 0;
+}
+
+.gra-skeleton-card {
+  height: 220px;
+  border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+  .gra-skeleton-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3. Tab Pill Glide */
+.gra-glide-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px;
+  border-radius: 999px;
+  background: #eff7ff;
+  border: 1px solid #bae6fd;
+}
+
+.gra-glide-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  border-radius: 999px;
+  background: #0096B9;
+  box-shadow: 0 6px 16px rgba(0, 150, 185, 0.28);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.gra-glide-tab {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.gra-glide-tab.is-active {
+  color: #ffffff;
+}
+
+/* 4. Toggle Squash (Tactile Spring Switch) */
+.gra-squash-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 56px;
+  height: 30px;
+  padding: 3px;
+  border: none;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.gra-squash-switch.is-on {
+  background: #0096B9;
+}
+
+.gra-squash-switch:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.gra-squash-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.24);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              width 0.16s ease;
+}
+
+.gra-squash-switch:active .gra-squash-thumb {
+  width: 30px;
+}
+
+.gra-squash-switch.is-on .gra-squash-thumb {
+  transform: translateX(26px);
+}
+
+/* 7. Button to Progress */
+@keyframes graBtnProgressSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.gra-btn-progress {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, background-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.gra-btn-progress.is-loading {
+  background: linear-gradient(90deg, #0096B9 0%, #38bdf8 50%, #0096B9 100%) !important;
+  background-size: 200% 100% !important;
+  animation: graBtnProgressSweep 1.15s linear infinite !important;
+  color: #ffffff !important;
+  cursor: wait !important;
+}
+
+.gra-btn-progress.is-done {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}

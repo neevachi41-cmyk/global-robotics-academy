@@ -2,7 +2,9 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './index.css';
+import './components/MicroInteractions.css';
 import Navbar from './components/Navbar.jsx';
+import SkeletonLoader from './components/SkeletonLoader.jsx';
 import Hero from './components/Hero.jsx';
 import KnowGraBand from './components/KnowGraBand.jsx';
 import ServicesEcosystem from './components/ServicesEcosystem.jsx';
@@ -194,21 +196,7 @@ function PageMetadata() {
   return null;
 }
 
-const PageLoader = () => (
-  <div
-    style={{
-      minHeight: '55vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: '#0096B9',
-      fontWeight: 700,
-      fontSize: '0.95rem',
-    }}
-  >
-    Loading...
-  </div>
-);
+const PageLoader = () => <SkeletonLoader />;
 
 function HomePage() {
   const { isEnabled } = useFeatureFlags();

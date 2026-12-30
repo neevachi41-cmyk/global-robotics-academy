@@ -110,12 +110,14 @@ const FeatureFlags = () => {
                   <td>
                     <button
                       type="button"
-                      className={enabled ? 'btn-delete' : 'btn-primary'}
+                      role="switch"
+                      aria-checked={enabled}
+                      aria-label={`Toggle ${item.label}`}
+                      className={`gra-squash-switch ${enabled ? 'is-on' : ''}`}
                       disabled={savingKey === item.key}
                       onClick={() => handleToggle(item.key)}
-                      style={{ minWidth: '104px' }}
                     >
-                      {savingKey === item.key ? 'Saving...' : enabled ? 'Turn OFF' : 'Turn ON'}
+                      <span className="gra-squash-thumb" />
                     </button>
                   </td>
                 </tr>

@@ -480,16 +480,28 @@ const Guidance = () => {
           </div>
 
           <div className="g11-city-tabs">
-            {Object.keys(NEIGHBOURHOODS).map((city) => (
-              <button
-                key={city}
-                type="button"
-                className={`g11-city-tab ${selectedCity === city ? 'is-active' : ''}`}
-                onClick={() => setSelectedCity(city)}
-              >
-                <i className="fa-solid fa-location-dot" aria-hidden="true"></i> {city}
-              </button>
-            ))}
+            <div className="gra-glide-tabs" role="tablist" aria-label="Choose city">
+              <span
+                className="gra-glide-indicator"
+                aria-hidden="true"
+                style={{
+                  width: 'calc(50% - 5px)',
+                  transform: selectedCity === 'Pune' ? 'translateX(0)' : 'translateX(100%)',
+                }}
+              />
+              {Object.keys(NEIGHBOURHOODS).map((city) => (
+                <button
+                  key={city}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCity === city}
+                  className={`gra-glide-tab ${selectedCity === city ? 'is-active' : ''}`}
+                  onClick={() => setSelectedCity(city)}
+                >
+                  <i className="fa-solid fa-location-dot" aria-hidden="true"></i> {city}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="g11-city-card">
