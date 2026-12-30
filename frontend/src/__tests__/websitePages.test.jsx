@@ -221,10 +221,10 @@ describe('Website Full Feature & Page Tests', () => {
     });
 
     const profileLinks = screen.getAllByRole('link', { name: /student profile/i });
-    expect(profileLinks.length).toBeGreaterThanOrEqual(2); // mobile top bar + desktop bar
+    expect(profileLinks.length).toBeGreaterThanOrEqual(1); // top-right corner profile symbol
     profileLinks.forEach((link) => expect(link).toHaveAttribute('href', '/profile'));
     const userIcons = document.querySelectorAll('img[src="/user-solid-full.svg"]');
-    expect(userIcons.length).toBeGreaterThanOrEqual(2);
+    expect(userIcons.length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('75%').length).toBeGreaterThan(0);
     expect(screen.getByText('Aarav')).toBeInTheDocument();
 

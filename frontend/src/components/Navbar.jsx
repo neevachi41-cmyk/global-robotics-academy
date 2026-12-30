@@ -185,8 +185,39 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* Search Expand + Mobile Profile Symbol + Mobile Menu */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <nav className={`links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
+          <Link to="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMobileMenu}>About</Link>
+          <Link to="/programs" className={isActive('/programs') ? 'active' : ''} onClick={closeMobileMenu}>Programs</Link>
+          <Link to="/competitions" className={isActive('/competitions') ? 'active' : ''} onClick={closeMobileMenu}>Competitions</Link>
+          <Link to="/schools-colleges" className={isActive('/schools-colleges') ? 'active' : ''} onClick={closeMobileMenu}>For Schools/Colleges</Link>
+          <Link to="/teams" className={isActive('/teams') ? 'active' : ''} onClick={closeMobileMenu}>Teams</Link>
+          <Link to="/gallery" className={isActive('/gallery') ? 'active' : ''} onClick={closeMobileMenu}>Gallery</Link>
+          <Link to="/guidance" className={isActive('/guidance') ? 'active' : ''} onClick={closeMobileMenu}>1:1 Guidance</Link>
+          {isAuthenticated && (
+            <Link to="/team-form" className={`special-link nav-mobile-only-link ${isActive('/team-form') ? 'active' : ''}`} onClick={closeMobileMenu}>Build Your Team</Link>
+          )}
+          <div className="mobile-auth">
+            {isAuthenticated ? (
+              <div className="nav-mobile-auth-stack">
+                <Link className="nav-user-pill nav-user-pill-mobile" to="/profile" onClick={closeMobileMenu}>
+                  <span className="nav-user-avatar" aria-hidden="true">
+                    <img src="/user-solid-full.svg" alt="" className="nav-user-symbol-img" />
+                  </span>
+                  <span className="nav-user-name">{displayFirstName} &middot; My Profile</span>
+                  <span className="nav-user-pct">{overallCompletion}%</span>
+                </Link>
+                <button type="button" className="btn nav-mobile-logout-btn" onClick={handleLogout}>
+                  Logout &rarr;
+                </button>
+              </div>
+            ) : (
+              <Link className="btn" to="/login" onClick={closeMobileMenu}>Start Your Journey ↗</Link>
+            )}
+          </div>
+        </nav>
+
+        {/* Right Corner Controls — Search + Profile Symbol (when logged in) / Start Your Journey (when logged out) + Mobile Menu */}
+        <div className="nav-right-corner">
           <div className="gra-nav-search-wrap" ref={searchWrapRef}>
             <div className={`gra-nav-search-box ${searchOpen ? 'is-open' : ''}`}>
               <button
@@ -257,19 +288,33 @@ const Navbar = () => {
             )}
           </div>
 
-          {isAuthenticated && (
-            <Link
-              to="/profile"
-              className="nav-mobile-user-btn"
-              onClick={closeMobileMenu}
-              title={`Profile & Course Completion (${overallCompletion}%)`}
-              aria-label={`Open student profile (${overallCompletion}% course completion)`}
-            >
-              <span className="nav-user-avatar" aria-hidden="true">
-                <img src="/user-solid-full.svg" alt="" className="nav-user-symbol-img" />
-              </span>
-              <span className="nav-user-pct">{overallCompletion}%</span>
-            </Link>
+          {isAuthenticated ? (
+            <div className="nav-user-actions">
+              <Link
+                to="/profile"
+                onClick={closeMobileMenu}
+                className={`nav-user-pill ${isActive('/profile') ? 'is-active' : ''}`}
+                title="View My Profile, Purchased Courses & Completion %"
+                aria-label={`Student Profile (${initials}) — ${overallCompletion}% course completion`}
+              >
+                <span className="nav-user-avatar" aria-hidden="true">
+                  <img src="/user-solid-full.svg" alt="" className="nav-user-symbol-img" />
+                </span>
+                <span className="nav-user-name nav-corner-name">{displayFirstName}</span>
+                <span className="nav-user-pct">{overallCompletion}%</span>
+              </Link>
+              <button
+                type="button"
+                className="nav-logout-icon nav-corner-logout"
+                onClick={handleLogout}
+                title="Sign Out"
+                aria-label="Sign Out"
+              >
+                <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+              </button>
+            </div>
+          ) : (
+            <Link className="btn nav-start-corner-btn" to="/login">Start Your Journey ↗</Link>
           )}
 
           <button
@@ -282,68 +327,6 @@ const Navbar = () => {
             <span></span>
             <span></span>
           </button>
-        </div>
-
-        <nav className={`links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
-          <Link to="/about" className={isActive('/about') ? 'active' : ''} onClick={closeMobileMenu}>About</Link>
-          <Link to="/programs" className={isActive('/programs') ? 'active' : ''} onClick={closeMobileMenu}>Programs</Link>
-          <Link to="/competitions" className={isActive('/competitions') ? 'active' : ''} onClick={closeMobileMenu}>Competitions</Link>
-          <Link to="/schools-colleges" className={isActive('/schools-colleges') ? 'active' : ''} onClick={closeMobileMenu}>For Schools/Colleges</Link>
-          <Link to="/teams" className={isActive('/teams') ? 'active' : ''} onClick={closeMobileMenu}>Teams</Link>
-          <Link to="/gallery" className={isActive('/gallery') ? 'active' : ''} onClick={closeMobileMenu}>Gallery</Link>
-          <Link to="/guidance" className={isActive('/guidance') ? 'active' : ''} onClick={closeMobileMenu}>1:1 Guidance</Link>
-          {isAuthenticated && (
-            <Link to="/team-form" className={`special-link ${isActive('/team-form') ? 'active' : ''}`} onClick={closeMobileMenu}>Build Your Team</Link>
-          )}
-          <div className="mobile-auth">
-            {isAuthenticated ? (
-              <div className="nav-mobile-auth-stack">
-                <Link className="nav-user-pill nav-user-pill-mobile" to="/profile" onClick={closeMobileMenu}>
-                  <span className="nav-user-avatar" aria-hidden="true">
-                    <img src="/user-solid-full.svg" alt="" className="nav-user-symbol-img" />
-                  </span>
-                  <span className="nav-user-name">{displayFirstName} &middot; My Profile</span>
-                  <span className="nav-user-pct">{overallCompletion}%</span>
-                </Link>
-                <button type="button" className="btn nav-mobile-logout-btn" onClick={handleLogout}>
-                  Logout &rarr;
-                </button>
-              </div>
-            ) : (
-              <Link className="btn" to="/login" onClick={closeMobileMenu}>Start Your Journey ↗</Link>
-            )}
-          </div>
-        </nav>
-
-        {/* Desktop auth button — User Symbol when logged in, Start Your Journey ONLY when logged out */}
-        <div className="desktop-auth">
-          {isAuthenticated ? (
-            <div className="nav-user-actions">
-              <Link
-                to="/profile"
-                className={`nav-user-pill ${isActive('/profile') ? 'is-active' : ''}`}
-                title="View My Profile, Purchased Courses & Completion %"
-                aria-label={`Student Profile (${initials}) — ${overallCompletion}% course completion`}
-              >
-                <span className="nav-user-avatar" aria-hidden="true">
-                  <img src="/user-solid-full.svg" alt="" className="nav-user-symbol-img" />
-                </span>
-                <span className="nav-user-name">{displayFirstName}</span>
-                <span className="nav-user-pct">{overallCompletion}%</span>
-              </Link>
-              <button
-                type="button"
-                className="nav-logout-icon"
-                onClick={handleLogout}
-                title="Sign Out"
-                aria-label="Sign Out"
-              >
-                <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-              </button>
-            </div>
-          ) : (
-            <Link className="btn" to="/login">Start Your Journey ↗</Link>
-          )}
         </div>
       </div>
     </header>

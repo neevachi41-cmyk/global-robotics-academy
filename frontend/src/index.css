@@ -492,21 +492,21 @@ header.nav{
 
   background:#fff;
 
-  position:sticky;top:0;z-index:50;
+  position:sticky;top:0;z-index:1000;
 
 }
 
 .nav-inner{
 
-  max-width:1400px;margin:0 auto;padding:0 clamp(1.5rem, 4vw, 4rem);
+  max-width:1400px;margin:0 auto;padding:0 clamp(1rem, 2.2vw, 2.5rem);
 
-  display:flex;align-items:center;justify-content:space-between;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
 
   height:clamp(60px, 8vh, 70px);
 
 }
 
-.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:14px;line-height:1.15;text-transform:uppercase;letter-spacing:0.02em;font-family:var(--font-mono);}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;font-weight:500;font-size:14px;line-height:1.15;text-transform:uppercase;letter-spacing:0.02em;font-family:var(--font-mono);}
 
 .logo-image{
 
@@ -532,7 +532,13 @@ header.nav{
 
 }
 
-nav.links{display:flex;gap:clamp(10px, 1.3vw, 20px);font-size:var(--font-size-xs);font-weight:600;letter-spacing:0.04em;text-transform:uppercase;font-family:var(--font-site);}
+nav.links{display:flex;gap:clamp(8px, 1vw, 18px);font-size:clamp(11px, 0.78vw, 13px);font-weight:600;letter-spacing:0.04em;text-transform:uppercase;font-family:var(--font-site);min-width:0;flex-shrink:1;}
+
+.nav-mobile-only-link{display:none;}
+
+.nav-right-corner{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto;}
+
+.nav-start-corner-btn{font-size:var(--font-size-xs);padding:10px 16px;white-space:nowrap;}
 
 nav.links a{opacity:0.8;transition:opacity .2s;white-space:nowrap;position:relative;padding-bottom:4px;}
 
@@ -607,13 +613,13 @@ nav.links .special-link::after{background:var(--teal);}
 }
 
 /* Mobile menu styles */
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .mobile-menu-btn {
     display: flex;
   }
 
-  .desktop-auth {
-    display: none;
+  .nav-mobile-only-link {
+    display: block;
   }
 
   nav.links {
@@ -9050,8 +9056,15 @@ textarea,
   justify-content: center;
 }
 
-@media (max-width: 1120px) {
-  .nav-mobile-user-btn {
-    display: inline-flex;
+@media (max-width: 640px) {
+  .nav-start-corner-btn,
+  .nav-corner-name,
+  .nav-corner-logout {
+    display: none;
+  }
+
+  .nav-user-pill {
+    padding: 4px 10px 4px 4px;
+    gap: 6px;
   }
 }
