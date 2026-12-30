@@ -144,11 +144,22 @@ app.use('/api/errors', errorsRoute);
 // Health Checks (liveness + readiness for Railway / orchestrator auto-restart)
 const DB_STATES = { 0: 'disconnected', 1: 'connected', 2: 'connecting', 3: 'disconnecting' };
 
-app.get('/api/health/live', (req, res) => {
-  res.status(200).json({ status: 'ALIVE', uptimeSeconds: Math.round(process.uptime()) });
+app.get(['/api/health/live', '/api/health'], (req, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
+  res.status(200).json({
+    status: dbReady ? 'OK' : 'DEGRADED',
+    message: dbReady ? 'Global Robotics Academy API is healthy' : 'API alive; database connecting or disconnected',
+    dbState: DB_STATES[mongoose.connection.readyState] || 'unknown',
+    hasMongoUri: Boolean((process.env.MONGODB_URI || '').trim()),
+    ...(!dbReady && lastDbHint ? { dbHint: lastDbHint } : {}),
+    uptimeSeconds: Math.round(process.uptime()),
+    memoryMb: Math.round(process.memoryUsage().rss / (1024 * 1024)),
+    env: process.env.NODE_ENV || 'development',
+    timestamp: new Date().toISOString(),
+  });
 });
 
-app.get(['/api/health', '/api/health/ready'], (req, res) => {
+app.get('/api/health/ready', (req, res) => {
   const dbReady = mongoose.connection.readyState === 1;
   const payload = {
     status: dbReady ? 'OK' : 'DEGRADED',
