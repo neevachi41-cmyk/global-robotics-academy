@@ -9,6 +9,9 @@ let seedPromise = null;
  * Seed default slideshow images once when the collection is empty.
  */
 async function ensureDefaultSlides() {
+  // Remove legacy wireframe robot_image_*.webp slides if present in DB
+  await Slide.deleteMany({ imageUrl: { $regex: /^\/?robot_image_\d+\.webp$/i } });
+
   const count = await Slide.countDocuments();
   if (count > 0) return;
 

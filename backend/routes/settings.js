@@ -9,8 +9,11 @@ async function getOrCreateSettings() {
     settings = await SiteSettings.create({
       key: 'main',
       heroVideoUrl: '/Mix workshops reel.mp4',
-      heroPosterUrl: '/robot_image_1.webp',
+      heroPosterUrl: '',
     });
+  } else if (/^\/?robot_image_\d+\.webp$/i.test(settings.heroPosterUrl || '')) {
+    settings.heroPosterUrl = '';
+    await settings.save();
   }
   return settings;
 }

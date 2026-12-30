@@ -128,7 +128,7 @@ const TeamSection = ({ showAll = false }) => {
               {/* TEAM IMAGE */}
               <div className={`team-image-wrapper ${team.hasBackground ? 'has-background' : ''}`}>
                 <img
-                  src={team.image || DEFAULT_IMAGE_MAP[team.name] || '/robot_image_1.webp'}
+                  src={team.image || DEFAULT_IMAGE_MAP[team.name] || '/our-story-team.jpg'}
                   alt={team.name}
                   className="team-image"
                 />

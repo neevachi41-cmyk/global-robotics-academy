@@ -4,6 +4,13 @@ import { useSlideshow } from '../hooks/useSlideshow';
 
 const Slideshow = () => {
   const { slides, current } = useSlideshow('hero', DEFAULT_HERO_SLIDES);
+  const visibleSlides = (slides || []).filter(
+    (s) => s?.imageUrl && !/^\/?robot_image_\d+\.webp$/i.test(s.imageUrl)
+  );
+
+  if (visibleSlides.length === 0) {
+    return null;
+  }
 
   return (
     <div className="slideshow-container">
@@ -11,7 +18,7 @@ const Slideshow = () => {
         <div className="stage-outer">
           <div className="diamond">
             <div className="stage">
-              {slides.map((slide, index) => (
+              {visibleSlides.map((slide, index) => (
                 <div
                   key={slide._id || slide.imageUrl || index}
                   className={`slide ${index === current ? 'active' : ''}`}
